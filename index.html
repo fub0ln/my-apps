@@ -15,21 +15,21 @@
     :root {
       --bg: #f2f2f7;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --primary: #1d4ed8;
-      --primary-tint: #eff6ff;
-      --emerald: #047857;
-      --emerald-bright: #059669;
-      --emerald-tint: #ecfdf5;
-      --amber: #b45309;
-      --amber-tint: #fef3c7;
-      --danger: #dc2626;
-      --danger-tint: #fef2f2;
-      --text: #0f172a;
-      --text-2: #475569;
-      --muted: #64748b;
-      --line: rgba(15, 23, 42, 0.08);
-      --line-strong: rgba(15, 23, 42, 0.14);
+      --surface-secondary: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-tertiary: #8e8e93;
+      --blue: #007aff;
+      --blue-soft: rgba(0, 122, 255, 0.1);
+      --green: #10b981;
+      --green-dark: #047857;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, 0.1);
+      --separator: rgba(60, 60, 67, 0.12);
+      --border: rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -41,476 +41,522 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       padding-top: env(safe-area-inset-top);
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
-    .num {
+    .tabular {
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.3px;
     }
 
-    /* Top Navigation Bar */
-    .topbar {
+    /* Sticky Compact Nav Bar */
+    .nav-bar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(242, 242, 247, 0.86);
+      height: 48px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(242, 242, 247, 0.82);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      padding: 10px 16px;
-      border-bottom: 0.5px solid var(--line-strong);
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .nav-bar.scrolled {
+      border-bottom-color: var(--separator);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .nav-left {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 0.5px solid var(--line-strong);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-    }
-
-    .sync-row {
-      display: flex;
+    .sync-pill {
+      display: inline-flex;
       align-items: center;
       gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.05);
       font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
+      font-weight: 600;
+      color: var(--ink-secondary);
     }
 
-    .dot {
+    .sync-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #10b981;
-      flex-shrink: 0;
+      background: var(--green);
     }
-    .dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
-    .dot.err { background: #ef4444; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .sync-dot.loading { background: #f59e0b; animation: blink 1s infinite; }
+    .sync-dot.err { background: var(--red); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    .top-actions {
+    .nav-compact-title {
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .nav-bar.scrolled .nav-compact-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .nav-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 0.5px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--text);
+    .circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.12s ease;
     }
-    .nav-icon-btn:active { transform: scale(0.93); background: #e2e8f0; }
-    .nav-icon-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
+    .circle-btn:active { transform: scale(0.92); background: rgba(15, 23, 42, 0.12); }
+    .circle-btn.accent {
+      background: var(--blue);
       color: #fff;
     }
-    .nav-icon-btn.emerald {
-      background: var(--emerald-bright);
-      border-color: var(--emerald-bright);
+    .circle-btn.accent-green {
+      background: var(--green-dark);
       color: #fff;
     }
 
-    .container {
+    /* Main Container & Large Title */
+    .page {
       max-width: 520px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 4px 16px 16px;
+    }
+
+    .large-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      padding: 2px 2px 0;
+    }
+
+    .large-title {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .large-sub {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     .view { display: none; }
-    .view.active { display: block; animation: viewIn 0.16s ease-out; }
-    @keyframes viewIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .view.active { display: block; animation: fadeSlide 0.16s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    /* Summary Cards */
-    .summary-card {
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 0.5px solid var(--line);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-
-    .summary-top {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 10px 12px;
-      border: 0.5px solid var(--line);
-    }
-
-    .stat-lbl {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 19px;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
-    .prog-track {
-      margin-top: 12px;
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 999px;
+    /* Obsidian Wallet Card (Tab 1) */
+    .wallet-card {
+      background: linear-gradient(145deg, #111827 0%, #1e293b 55%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      position: relative;
       overflow: hidden;
     }
 
-    .prog-fill {
-      height: 100%;
-      background: var(--emerald-bright);
-      border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .wallet-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+      pointer-events: none;
     }
 
-    .prog-meta {
+    .wallet-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 7px;
-      font-size: 11.5px;
-      color: var(--muted);
+      align-items: flex-start;
     }
 
-    /* Search & Toolbar */
-    .search-wrap {
+    .wallet-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .wallet-main-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-top: 3px;
+      color: #ffffff;
+    }
+
+    .wallet-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .wallet-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .wm-lbl { font-size: 11px; color: rgba(255, 255, 255, 0.6); }
+    .wm-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+    .wallet-bar {
+      margin-top: 12px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wallet-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Quick Action Dock */
+    .quick-dock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dock-btn {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    }
+    .dock-btn:active { transform: scale(0.97); background: #f8fafc; }
+
+    .dock-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Search & Segmented Controls */
+    .search-field {
       position: relative;
       margin-bottom: 10px;
     }
-
-    .search-ico {
+    .search-field svg {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
+      color: var(--ink-tertiary);
       pointer-events: none;
-      display: flex;
     }
-
-    .search-input {
+    .search-field input {
       width: 100%;
-      padding: 9px 12px 9px 36px;
-      border-radius: 12px;
-      border: 0.5px solid var(--line-strong);
-      background: var(--surface);
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border-radius: 11px;
+      border: none;
+      background: rgba(118, 118, 128, 0.12);
       font-size: 15px;
-      color: var(--text);
+      color: var(--ink);
       outline: none;
     }
-    .search-input:focus { border-color: var(--primary); }
-
-    /* iOS Segmented Control */
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(118, 118, 128, 0.12);
-      padding: 2.5px;
-      border-radius: 10px;
-      margin-bottom: 12px;
+    .search-field input:focus {
+      background: var(--surface);
+      box-shadow: 0 0 0 1.5px var(--blue);
     }
 
-    .seg-item {
+    .seg-control {
+      display: flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 2.5px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .seg-tab {
+      flex: 1;
       text-align: center;
       padding: 6px 4px;
       font-size: 12.5px;
       font-weight: 600;
-      border-radius: 8px;
-      color: var(--text-2);
+      color: var(--ink-secondary);
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .seg-item.active {
+    .seg-tab.active {
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
     }
 
-    .section-bar {
+    /* Section Header */
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 4px 2px 8px;
+      padding: 4px 4px 7px;
     }
-
-    .section-title {
+    .sec-lbl {
       font-size: 12px;
       font-weight: 600;
+      color: var(--ink-tertiary);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: var(--muted);
     }
-
-    .link-btn {
-      border: none;
-      background: none;
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 2px 4px;
+    .sec-toggle {
       display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 7px;
+      padding: 2px;
+    }
+    .sec-toggle span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: var(--ink-secondary);
       cursor: pointer;
     }
+    .sec-toggle span.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
 
-    /* Item Cards */
-    .card {
+    /* iOS Inset Grouped List */
+    .ios-group {
       background: var(--surface);
       border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      border: 0.5px solid var(--line);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.025);
+      overflow: hidden;
+      border: 0.5px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
+      margin-bottom: 14px;
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .person-wrap {
+    .ios-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-bottom: 0.5px solid var(--separator);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .ios-row:last-child { border-bottom: none; }
+    .ios-row:active { background: #f1f5f9; }
+
+    .status-strip {
+      width: 3.5px;
+      height: 34px;
+      border-radius: 999px;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+    .status-strip.done { background: var(--green); }
+    .status-strip.unmatched { background: #cbd5e1; }
+
+    .row-main {
+      flex: 1;
       min-width: 0;
     }
 
-    .avatar-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--primary-tint);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .avatar-circle.ok { background: var(--emerald-tint); color: var(--emerald); }
-
-    .item-title {
+    .row-title {
       font-size: 15px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .item-sub {
-      font-size: 12.5px;
-      color: var(--muted);
+    .row-sub {
+      font-size: 12px;
+      color: var(--ink-tertiary);
       margin-top: 2px;
-      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .code-tag {
-      display: inline-block;
+    .mono-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
       background: #f1f5f9;
-      color: var(--text-2);
-      padding: 1px 6px;
-      border-radius: 5px;
-      border: 0.5px solid var(--line-strong);
+      color: var(--ink-secondary);
+      border: 0.5px solid var(--separator);
     }
 
-    .amount-col {
-      text-align: right;
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .amount-val {
-      font-size: 15.5px;
+    .row-amt {
+      text-align: right;
+    }
+    .row-amt-val {
+      font-size: 15px;
       font-weight: 700;
     }
+    .row-amt-st {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
 
-    .badge {
+    .quick-settle-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      cursor: pointer;
+    }
+    .quick-settle-btn:active { transform: scale(0.94); background: var(--green); color: #fff; }
+
+    /* Badminton Session Cards */
+    .court-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 0.5px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
+    }
+
+    .court-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .court-date-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      margin-top: 4px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
     }
-    .badge-wait { background: var(--amber-tint); color: var(--amber); }
-    .badge-ok { background: var(--emerald-tint); color: var(--emerald); }
 
-    .card-actions {
+    .court-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-secondary);
+      border: 0.5px solid var(--border);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .court-grid b {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .court-footer {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 0.5px solid var(--line);
+      gap: 8px;
+      margin-top: 10px;
     }
 
+    /* Buttons */
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12.5px;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; pointer-events: none; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green-dark); color: #fff; }
+    .btn-soft-blue { background: var(--blue-soft); color: var(--blue); }
+    .btn-soft-green { background: var(--green-soft); color: var(--green-dark); }
+    .btn-gray { background: #f1f5f9; color: var(--ink); }
+    .btn-red-soft { background: var(--red-soft); color: var(--red); }
 
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-emerald { background: var(--emerald-bright); color: #fff; }
-    .btn-tint-blue { background: var(--primary-tint); color: var(--primary); }
-    .btn-tint-green { background: var(--emerald-tint); color: var(--emerald); }
-    .btn-ghost { background: #f1f5f9; color: var(--text-2); }
-    .btn-danger-ghost { background: var(--danger-tint); color: var(--danger); padding: 8px 9px; }
-
-    /* Badminton Metrics Strip */
-    .cl-breakdown {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      background: var(--surface-2);
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 0.5px solid var(--line);
-      font-size: 11.5px;
-      color: var(--text-2);
-    }
-    .cl-breakdown b { display: block; color: var(--text); font-size: 12.5px; margin-top: 1px; }
-
-    /* Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      background: #f1f5f9;
-      color: var(--text);
-      border: 0.5px solid var(--line-strong);
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip.selected {
-      background: var(--emerald-bright);
-      color: #fff;
-      border-color: var(--emerald-bright);
-      font-weight: 600;
-    }
-
-    /* Split Player Row */
-    .split-row {
-      background: var(--surface-2);
-      border: 0.5px solid var(--line-strong);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-
-    .split-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .split-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-
-    .mini-pill {
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 0.5px solid var(--line-strong);
-      color: var(--text-2);
-      cursor: pointer;
-    }
-    .mini-pill:active { background: #e2e8f0; }
-
-    /* iOS Switch */
-    .toggle-lbl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-2);
-      cursor: pointer;
-    }
-    .toggle-lbl input { accent-color: var(--primary); width: 16px; height: 16px; }
-
-    /* Bottom iOS Tab Bar */
-    .tabbar {
+    /* Bottom Tab Bar */
+    .tab-bar {
       position: fixed;
       bottom: 0;
       left: 0;
@@ -519,55 +565,53 @@
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-top: 0.5px solid var(--line-strong);
+      border-top: 0.5px solid var(--separator);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding-top: 6px;
       padding-bottom: calc(6px + env(safe-area-inset-bottom));
     }
 
-    .tab-btn {
+    .tab-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 10px;
       font-weight: 600;
-      color: #8e8e93;
+      color: var(--ink-tertiary);
       cursor: pointer;
       padding: 2px 0;
     }
-
-    .tab-btn.active { color: var(--primary); }
-    .tab-btn.active.green-tab { color: var(--emerald-bright); }
+    .tab-item.active { color: var(--blue); }
+    .tab-item.active.cl-active { color: var(--green-dark); }
 
     /* Bottom Sheet Modals */
-    .modal {
+    .sheet-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
       z-index: 60;
+      background: rgba(15, 23, 42, 0.44);
+      backdrop-filter: blur(2px);
       align-items: flex-end;
       justify-content: center;
     }
-    .modal.open { display: flex; }
+    .sheet-backdrop.open { display: flex; }
 
-    .sheet {
+    .sheet-box {
       background: var(--surface);
       width: 100%;
       max-width: 520px;
       border-radius: 22px 22px 0 0;
-      padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+      padding: 8px 16px calc(22px + env(safe-area-inset-bottom));
       max-height: 92vh;
       overflow-y: auto;
-      animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: slideSheet 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes slideSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-    .sheet-handle {
+    .grabber {
       width: 36px;
       height: 4px;
       border-radius: 999px;
@@ -575,1421 +619,47 @@
       margin: 0 auto 12px;
     }
 
-    .sheet-header {
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
     }
-
     .sheet-title {
       font-size: 17px;
       font-weight: 700;
       margin: 0;
     }
 
+    /* Form Controls (16px font prevents iOS Safari zoom) */
     .field { margin-bottom: 11px; }
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-2);
+      color: var(--ink-secondary);
       margin-bottom: 4px;
     }
     .field input {
       width: 100%;
-      padding: 10px 12px;
-      border: 0.5px solid var(--line-strong);
+      height: 42px;
+      padding: 0 12px;
       border-radius: 11px;
+      border: 0.5px solid var(--separator);
+      background: var(--surface-secondary);
       font-size: 16px;
-      background: var(--surface-2);
-      color: var(--text);
+      color: var(--ink);
       outline: none;
     }
     .field input:focus {
       background: var(--surface);
-      border-color: var(--primary);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue-soft);
     }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .qr-frame {
-      text-align: center;
-      background: var(--surface-2);
-      border: 0.5px solid var(--line-strong);
-      border-radius: 16px;
-      padding: 14px;
-      margin: 8px 0;
-    }
-    .qr-frame img {
-      width: 220px;
-      height: 220px;
-      border-radius: 12px;
-      background: #fff;
-      padding: 6px;
-      border: 0.5px solid var(--line);
-    }
-
-    .skeleton {
-      height: 82px;
-      border-radius: 16px;
-      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      margin-bottom: 10px;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--muted);
-      font-size: 13.5px;
-      background: var(--surface);
-      border-radius: 16px;
-      border: 0.5px solid var(--line);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      display: none;
-      max-width: 90vw;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    }
-  </style>
-</head>
-<body>
-  <div id="toast" class="toast"></div>
-
-  <!-- Top Navigation Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <img class="brand-avatar" src="https://i.postimg.cc/pV0YHjGd/IMG-1073.jpg" alt="Logo">
-      <div>
-        <div class="brand-title" id="headerTitle">Thu tiền & Đối soát</div>
-        <div class="sync-row">
-          <span class="dot loading" id="syncDot"></span>
-          <span id="subStatus">Đang đồng bộ...</span>
-        </div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button class="nav-icon-btn" title="Tạo QR nhanh" onclick="openQuickQrModal()" id="btnQuickTop"></button>
-      <button class="nav-icon-btn" title="Làm mới dữ liệu" onclick="refreshAll()" id="btnRefreshTop"></button>
-      <button class="nav-icon-btn primary" title="Thêm mới" onclick="handlePrimaryAdd()" id="btnAddTop"></button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- TAB 1: THU TIỀN & ĐỐI SOÁT QR -->
-    <section id="view-qr" class="view active">
-      <div class="summary-card">
-        <div class="summary-top">
-          <div class="stat-box">
-            <div class="stat-lbl">Đã thu thành công</div>
-            <div class="stat-val num" style="color:var(--emerald)" id="qrSumOk">0 đ</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Đang chờ chuyển</div>
-            <div class="stat-val num" style="color:var(--amber)" id="qrSumWait">0 đ</div>
-          </div>
-        </div>
-        <div class="prog-track">
-          <div class="prog-fill" id="qrProgBar" style="width:0%"></div>
-        </div>
-        <div class="prog-meta">
-          <span id="qrProgTxt">0/0 khoản hoàn tất</span>
-          <span class="num" style="font-weight:700;color:var(--text)" id="qrProgPct">0%</span>
-        </div>
-      </div>
-
-      <div class="search-wrap">
-        <span class="search-ico" id="icoSearchQr"></span>
-        <input id="qrSearch" class="search-input" placeholder="Tìm tên, mã đơn, ghi chú..." oninput="renderQr()">
-      </div>
-
-      <div class="segmented">
-        <div class="seg-item active" onclick="setQrFilter('wait', this)">Chờ thu (<span id="cntWait">0</span>)</div>
-        <div class="seg-item" onclick="setQrFilter('done', this)">Đã thu (<span id="cntDone">0</span>)</div>
-        <div class="seg-item" onclick="setQrFilter('all', this)">Tất cả</div>
-      </div>
-
-      <div class="section-bar">
-        <span class="section-title" id="qrListLabel">Danh sách khoản thu</span>
-        <button class="link-btn" onclick="copyAllPending()" id="btnCopyPending">Copy DS chưa đóng</button>
-      </div>
-
-      <div id="qrList">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: SỔ CẦU LÔNG & CHIA TIỀN -->
-    <section id="view-cl" class="view">
-      <div class="summary-card">
-        <div class="summary-top">
-          <div class="stat-box">
-            <div class="stat-lbl">Trung bình / người</div>
-            <div class="stat-val num" style="color:var(--emerald)" id="clAvg">0 đ</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Tổng chi (<span id="clCnt">0</span> buổi)</div>
-            <div class="stat-val num" id="clTotal">0 đ</div>
-          </div>
-        </div>
-        <div class="prog-meta" style="margin-top:10px;">
-          <span>Tổng cầu đã dùng: <b id="clShuttlesTotal">0 quả</b></span>
-          <span>Quy cách: <b id="clTubeSpec">12 quả/ống</b></span>
-        </div>
-      </div>
-
-      <div class="section-bar">
-        <span class="section-title">Lịch sử các buổi đánh</span>
-        <button class="link-btn" style="color:var(--emerald)" onclick="openAddSession()">+ Thêm buổi mới</button>
-      </div>
-
-      <div id="clList">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: BIẾN ĐỘNG SEPAY -->
-    <section id="view-his" class="view">
-      <div class="summary-card">
-        <div class="summary-top">
-          <div class="stat-box">
-            <div class="stat-lbl">Tổng tiền vào (40 GD gần nhất)</div>
-            <div class="stat-val num" style="color:var(--emerald)" id="hisSumIn">0 đ</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Tỷ lệ khớp đơn tự động</div>
-            <div class="stat-val num" style="color:var(--primary)" id="hisMatchRate">0%</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="segmented">
-        <div class="seg-item active" onclick="setHisFilter('all', this)">Tất cả</div>
-        <div class="seg-item" onclick="setHisFilter('matched', this)">Đã khớp đơn</div>
-        <div class="seg-item" onclick="setHisFilter('unmatched', this)">Chưa khớp</div>
-      </div>
-
-      <div id="hisList">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: TIỆN ÍCH & CẤU HÌNH -->
-    <section id="view-tools" class="view">
-      <div class="section-bar">
-        <span class="section-title">Tài khoản nhận tiền mặc định</span>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <div class="item-title" id="accTitle">MBBank • 1115868686</div>
-            <div class="item-sub">Tự động nhận diện giao dịch qua Webhook SePay</div>
-          </div>
-          <button class="btn btn-tint-blue" onclick="copyBankAccount()">Copy STK</button>
-        </div>
-        <div class="card-actions">
-          <button class="btn btn-primary" style="flex:1" onclick="openQuickQrModal()">Mở mã QR nhận tiền nhanh</button>
-          <button class="btn btn-ghost" onclick="testNtfy()" id="btnTestNtfyCard">Test chuông ntfy</button>
-        </div>
-      </div>
-
-      <div class="section-bar">
-        <span class="section-title">Danh bạ thành viên nhóm (<span id="memCount">0</span>)</span>
-      </div>
-      <div class="card">
-        <div class="item-sub" style="margin-bottom:8px;">Chạm dấu × để xóa hoặc thêm người mới để chọn nhanh khi chia tiền sân.</div>
-        <div style="display:flex;gap:6px;margin-bottom:10px;">
-          <input id="newMemberInput" placeholder="Nhập họ tên thành viên mới..." style="flex:1;padding:9px 11px;border:0.5px solid var(--line-strong);border-radius:10px;font-size:15px;background:var(--surface-2);outline:none;">
-          <button class="btn btn-emerald" onclick="addSavedMember()">Thêm</button>
-        </div>
-        <div class="chips" id="manageMemberChips"></div>
-      </div>
-
-      <div class="section-bar">
-        <span class="section-title">Kết nối Google Apps Script</span>
-      </div>
-      <div class="card">
-        <div class="field">
-          <label>Endpoint Web App Đối soát QR</label>
-          <input id="cfgQrUrl">
-        </div>
-        <div class="field">
-          <label>Endpoint Web App Cầu Lông</label>
-          <input id="cfgClUrl">
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn btn-primary" style="flex:1" onclick="saveConfig()">Lưu cấu hình</button>
-          <button class="btn btn-ghost" onclick="resetDefaultConfig()">Khôi phục gốc</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- iOS Bottom Tab Bar -->
-  <nav class="tabbar">
-    <div class="tab-btn active" onclick="switchView('qr', this)">
-      <span id="tabIcoQr"></span>
-      <span>Thu tiền</span>
-    </div>
-    <div class="tab-btn" onclick="switchView('cl', this)">
-      <span id="tabIcoCl"></span>
-      <span>Cầu lông</span>
-    </div>
-    <div class="tab-btn" onclick="switchView('his', this)">
-      <span id="tabIcoHis"></span>
-      <span>Biến động</span>
-    </div>
-    <div class="tab-btn" onclick="switchView('tools', this)">
-      <span id="tabIcoTools"></span>
-      <span>Tiện ích</span>
-    </div>
-  </nav>
-
-  <!-- MODAL 1: TẠO KHOẢN THU MỚI -->
-  <div id="modalCreateQr" class="modal" onclick="if(event.target===this)closeModal('modalCreateQr')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title">Tạo yêu cầu chuyển khoản</h3>
-        <button class="nav-icon-btn" onclick="closeModal('modalCreateQr')" id="closeCreateQr"></button>
-      </div>
-      <div class="field">
-        <label>Chọn nhanh thành viên</label>
-        <div class="chips" id="qrMemberChips"></div>
-      </div>
-      <div class="field">
-        <label>Người chuyển khoản</label>
-        <input id="inSender" placeholder="VD: Nguyễn Đình Anh">
-      </div>
-      <div class="field">
-        <label>Số tiền cần thu (VNĐ)</label>
-        <input id="inAmount" type="number" inputmode="numeric" placeholder="50000">
-        <div class="chips">
-          <div class="chip" onclick="setInputVal('inAmount', 25000)">25k</div>
-          <div class="chip" onclick="setInputVal('inAmount', 30000)">30k</div>
-          <div class="chip" onclick="setInputVal('inAmount', 40000)">40k</div>
-          <div class="chip" onclick="setInputVal('inAmount', 50000)">50k</div>
-          <div class="chip" onclick="setInputVal('inAmount', 100000)">100k</div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Ghi chú hiển thị</label>
-          <input id="inNote" placeholder="VD: Cầu lông 06/12">
-        </div>
-        <div class="field">
-          <label>Mã nội dung CK</label>
-          <input id="inCode" placeholder="Tự sinh nếu bật dưới">
-        </div>
-      </div>
-      <div style="margin-bottom:14px;">
-        <label class="toggle-lbl">
-          <input type="checkbox" id="inAutoCode" checked>
-          Tự gắn mã đơn (TT...) để SePay khớp tự động 100%
-        </label>
-      </div>
-      <button id="btnSubmitQr" class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px;" onclick="submitCreateQr()">Tạo đơn & Hiển thị QR</button>
-    </div>
-  </div>
-
-  <!-- MODAL 2: HIỂN THỊ MÃ QR & CHIA SẺ -->
-  <div id="modalShowQr" class="modal" onclick="if(event.target===this)closeModal('modalShowQr')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <div>
-          <h3 class="sheet-title" id="showQrTitle">Mã QR Thanh Toán</h3>
-          <div class="item-sub" id="showQrSub" style="color:var(--primary);font-weight:600;"></div>
-        </div>
-        <button class="nav-icon-btn" onclick="closeModal('modalShowQr')" id="closeShowQr"></button>
-      </div>
-      <div class="qr-frame">
-        <img id="showQrImg" src="" alt="QR Code">
-        <div class="item-sub" style="margin-top:8px;" id="showQrAccInfo">MBBank • 1115868686</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-        <button class="btn btn-ghost" style="padding:11px;" onclick="copyRemindCurrent()">Copy lời nhắc</button>
-        <button class="btn btn-primary" style="padding:11px;" onclick="shareCurrentQr()">Chia sẻ / Lưu QR</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: QR NHANH TẠI CHỖ -->
-  <div id="modalQuickQr" class="modal" onclick="if(event.target===this)closeModal('modalQuickQr')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title">Mã QR Nhận Tiền Nhanh</h3>
-        <button class="nav-icon-btn" onclick="closeModal('modalQuickQr')" id="closeQuickQr"></button>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Số tiền (VNĐ)</label>
-          <input id="qAmt" type="number" inputmode="numeric" placeholder="0" oninput="genQuickQr()">
-        </div>
-        <div class="field">
-          <label>Nội dung CK</label>
-          <input id="qDes" placeholder="VD: Tra tien nuoc" oninput="genQuickQr()">
-        </div>
-      </div>
-      <div class="chips" style="margin-bottom:10px;">
-        <div class="chip" onclick="setQuickAmt(0)">Tự nhập</div>
-        <div class="chip" onclick="setQuickAmt(20000)">20k</div>
-        <div class="chip" onclick="setQuickAmt(30000)">30k</div>
-        <div class="chip" onclick="setQuickAmt(50000)">50k</div>
-        <div class="chip" onclick="setQuickAmt(100000)">100k</div>
-      </div>
-      <div class="qr-frame">
-        <img id="quickQrImg" src="" alt="Quick QR">
-        <div class="item-sub" style="margin-top:8px;" id="quickQrAccInfo">MBBank • 1115868686</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button class="btn btn-ghost" style="padding:11px;" onclick="copyBankAccount()">Copy số TK</button>
-        <button class="btn btn-primary" style="padding:11px;" onclick="shareQuickQr()">Chia sẻ QR</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: THÊM BUỔI ĐÁNH CẦU LÔNG -->
-  <div id="modalAddCl" class="modal" onclick="if(event.target===this)closeModal('modalAddCl')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title">Ghi nhận buổi cầu lông</h3>
-        <button class="nav-icon-btn" onclick="closeModal('modalAddCl')" id="closeAddCl"></button>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Ngày đánh</label><input id="clDate"></div>
-        <div class="field"><label>Tên sân / Ghi chú</label><input id="clNote" placeholder="VD: US Trịnh Văn Bô"></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Tiền thuê sân (VNĐ)</label><input id="clCourt" type="number" inputmode="numeric" value="80000" oninput="calcClLive()"></div>
-        <div class="field"><label>Giá 1 ống cầu</label><input id="clTube" type="number" inputmode="numeric" value="310000" oninput="calcClLive()"></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Số quả cầu dùng</label><input id="clShuttles" type="number" inputmode="numeric" value="3" oninput="calcClLive()"></div>
-        <div class="field"><label>Tổng số người đánh</label><input id="clPlayers" type="number" inputmode="numeric" value="5" oninput="calcClLive()"></div>
-      </div>
-      <div id="clLiveBox" class="stat-box" style="background:var(--emerald-tint);border-color:#a7f3d0;margin-bottom:14px;"></div>
-      <button id="btnSaveCl" class="btn btn-emerald" style="width:100%;padding:12px;font-size:14.5px;" onclick="saveClSession()">Lưu buổi đánh vào Sheet</button>
-    </div>
-  </div>
-
-  <!-- MODAL 5: CHIA TIỀN BUỔI ĐÁNH THÔNG MINH -->
-  <div id="modalSplit" class="modal" onclick="if(event.target===this)closeModal('modalSplit')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <div>
-          <h3 class="sheet-title" id="spTitle">Chia tiền buổi đánh</h3>
-          <div class="item-sub" id="spSub"></div>
-        </div>
-        <button class="nav-icon-btn" onclick="closeModal('modalSplit')" id="closeSplit"></button>
-      </div>
-
-      <div class="segmented" style="grid-template-columns:1fr 1fr;margin-bottom:10px;">
-        <div class="seg-item active" id="modeSheetBtn" onclick="setSplitMode('sheet', this)">Đơn giá theo Sheet</div>
-        <div class="seg-item" id="modeSelectedBtn" onclick="setSplitMode('selected', this)">Chia đều người chọn</div>
-      </div>
-
-      <div class="field">
-        <label>Chạm để chọn người tham gia buổi đánh:</label>
-        <div class="chips" id="spMemberChips"></div>
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:12px;">
-        <input id="spCustomName" placeholder="Thêm tên người ngoài danh bạ..." style="flex:1;padding:9px 11px;border:0.5px solid var(--line-strong);border-radius:10px;font-size:15px;background:var(--surface-2);outline:none;">
-        <button class="btn btn-ghost" onclick="addCustomPlayer()">+ Thêm</button>
-      </div>
-
-      <div id="spSelectedList"></div>
-
-      <div class="stat-box" style="margin:10px 0;">
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">
-          <span style="color:var(--muted)">Tổng chi phí buổi đánh:</span>
-          <b class="num" id="spSessionTotal">0 đ</b>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;">
-          <span style="color:var(--muted)">Tổng tạo QR thu (<b id="spPushCount">0</b> người):</span>
-          <b class="num" style="color:var(--primary)" id="spPushTotal">0 đ</b>
-        </div>
-        <div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--line);">
-          <label class="toggle-lbl">
-            <input type="checkbox" id="spAutoCode" checked>
-            Tự gắn mã nội dung (CL...) cho từng người để khớp SePay
-          </label>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px;">
-        <button class="btn btn-ghost" style="padding:11px;" onclick="copySplitSummary()">Copy gửi nhóm</button>
-        <button id="btnPushSplit" class="btn btn-primary" style="padding:11px;" onclick="pushSplitToQr()">Đẩy sang Thu tiền</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 6: XÁC NHẬN THU TIỀN (THAY THẾ CONFIRM TRÌNH DUYỆT) -->
-  <div id="modalConfirmPay" class="modal" onclick="if(event.target===this)closeModal('modalConfirmPay')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title">Xác nhận đã nhận tiền</h3>
-        <button class="nav-icon-btn" onclick="closeModal('modalConfirmPay')" id="closeConfirmPay"></button>
-      </div>
-      <div class="item-sub" id="cpInfo" style="margin-bottom:12px;"></div>
-      <div class="field">
-        <label>Số tiền thực nhận (VNĐ)</label>
-        <input id="cpAmount" type="number" inputmode="numeric">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px;">
-        <button class="btn btn-ghost" style="padding:11px;" onclick="closeModal('modalConfirmPay')">Hủy</button>
-        <button id="btnConfirmPay" class="btn btn-emerald" style="padding:11px;" onclick="submitConfirmPay()">Xác nhận & Báo ntfy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 7: XÁC NHẬN XÓA -->
-  <div id="modalConfirmDel" class="modal" onclick="if(event.target===this)closeModal('modalConfirmDel')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title" id="cdTitle">Xác nhận xóa</h3>
-        <button class="nav-icon-btn" onclick="closeModal('modalConfirmDel')" id="closeConfirmDel"></button>
-      </div>
-      <div class="item-sub" id="cdDesc" style="margin-bottom:16px;"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn btn-ghost" style="padding:11px;" onclick="closeModal('modalConfirmDel')">Giữ lại</button>
-        <button id="btnConfirmDel" class="btn" style="background:var(--danger);color:#fff;padding:11px;" onclick="executeDelete()">Xóa khỏi Sheet</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_QR_URL = "https://script.google.com/macros/s/AKfycbyMLD69f6DLQzPOClH_DxH4_Dj0oMfUo23iKhcdDw-JrfimOjOiJhddfs5PMZJ0DS_kMA/exec";
-    const DEFAULT_CL_URL = "https://script.google.com/macros/s/AKfycbx3cz3SBwDBi_fhnZBD6KPNHoalU7vkExDGmUoFtsqsF8NhcE9r1lZ7Xwr3SVIPT3b10g/exec";
-
-    const DEFAULT_MEMBERS = [
-      "Nguyễn Đình Anh", "Nguyễn Ngọc Hiếu", "Nguyễn Thuỳ Linh",
-      "Đỗ Thanh Quyền", "Hoàng Anh Thư", "Phạm Đức Lộc",
-      "Phạm Đức Chung", "Phùng Anh Đào", "Tạ Thị Dung", "Nguyễn Thu Hà"
-    ];
-
-    /* Crisp SF-Style Vector SVG Icons */
-    const ICONS = {
-      qr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h.01"/></svg>',
-      shuttle: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3l3 3-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg>',
-      receipt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',
-      sliders: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="10" cy="18" r="2.2" fill="currentColor"/></svg>',
-      plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-      refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
-      zap: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-      search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>',
-      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-      x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
-    };
-
-    function loadSavedMembers() {
-      try {
-        const raw = localStorage.getItem("bon_members_v1");
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr) && arr.length) return arr;
-        }
-      } catch (e) {}
-      return [...DEFAULT_MEMBERS];
-    }
-
-    let state = {
-      activeTab: "qr",
-      qrUrl: localStorage.getItem("bon_qr_url") || DEFAULT_QR_URL,
-      clUrl: localStorage.getItem("bon_cl_url") || DEFAULT_CL_URL,
-      bank: "MBBank",
-      acc: "1115868686",
-      orders: [],
-      history: [],
-      sessions: [],
-      quyCach: 12,
-      qrFilter: "wait",
-      hisFilter: "all",
-      members: loadSavedMembers(),
-      currentQrOrder: null,
-      splitSession: null,
-      splitMode: "sheet",
-      splitPlayers: [],
-      confirmOrder: null,
-      deleteTarget: null,
-      busy: false
-    };
-
-    function initIcons() {
-      document.getElementById("tabIcoQr").innerHTML = ICONS.qr;
-      document.getElementById("tabIcoCl").innerHTML = ICONS.shuttle;
-      document.getElementById("tabIcoHis").innerHTML = ICONS.receipt;
-      document.getElementById("tabIcoTools").innerHTML = ICONS.sliders;
-      document.getElementById("btnQuickTop").innerHTML = ICONS.zap;
-      document.getElementById("btnRefreshTop").innerHTML = ICONS.refresh;
-      document.getElementById("btnAddTop").innerHTML = ICONS.plus;
-      document.getElementById("icoSearchQr").innerHTML = ICONS.search;
-      ["closeCreateQr", "closeShowQr", "closeQuickQr", "closeAddCl", "closeSplit", "closeConfirmPay", "closeConfirmDel"]
-        .forEach(id => { document.getElementById(id).innerHTML = ICONS.x; });
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
-    }
-
-    function fmt(n) {
-      return Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
-    }
-
-    function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function getInitials(name) {
-      const parts = String(name || "?").trim().split(/\s+/);
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[parts.length - 2][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    function copyTextSafe(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast(successMsg);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function setInputVal(id, val) { document.getElementById(id).value = val; }
-
-    function switchView(tab, el) {
-      state.activeTab = tab;
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + tab).classList.add("active");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active", "green-tab"));
-      el.classList.add("active");
-      if (tab === "cl") el.classList.add("green-tab");
-
-      const titles = {
-        qr: "Thu tiền & Đối soát",
-        cl: "Sổ cầu lông",
-        his: "Biến động SePay",
-        tools: "Tiện ích & Cài đặt"
-      };
-      document.getElementById("headerTitle").textContent = titles[tab] || "Bôn Pay";
-
-      const addBtn = document.getElementById("btnAddTop");
-      if (tab === "cl") {
-        addBtn.style.display = "inline-flex";
-        addBtn.className = "nav-icon-btn emerald";
-      } else if (tab === "qr") {
-        addBtn.style.display = "inline-flex";
-        addBtn.className = "nav-icon-btn primary";
-      } else {
-        addBtn.style.display = "none";
-      }
-    }
-
-    function handlePrimaryAdd() {
-      if (state.activeTab === "cl") openAddSession();
-      else openCreateQr();
-    }
-
-    function setSyncState(status, text) {
-      const dot = document.getElementById("syncDot");
-      dot.className = "dot" + (status === "loading" ? " loading" : status === "err" ? " err" : "");
-      document.getElementById("subStatus").textContent = text;
-    }
-
-    async function refreshAll() {
-      setSyncState("loading", "Đang đồng bộ...");
-      const [okQr, okCl] = await Promise.all([loadQrData(), loadClData()]);
-      const now = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-      if (okQr && okCl) setSyncState("ok", "Đã cập nhật • " + now);
-      else setSyncState("err", "Có lỗi kết nối • " + now);
-    }
-
-    async function loadQrData() {
-      try {
-        const res = await fetch(state.qrUrl + "?action=getData", { redirect: "follow" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Phản hồi lỗi từ Script QR");
-        state.orders = data.orders || [];
-        state.history = data.history || [];
-        if (data.config) {
-          state.bank = data.config.bank || "MBBank";
-          state.acc = data.config.acc || "1115868686";
-          document.getElementById("accTitle").textContent = `${state.bank} • ${state.acc}`;
-        }
-        renderQr();
-        renderHistory();
-        return true;
-      } catch (e) {
-        document.getElementById("qrList").innerHTML =
-          `<div class="empty-state"><b>Không tải được dữ liệu QR</b><div style="margin-top:4px">${esc(e.message)}</div></div>`;
-        return false;
-      }
-    }
-
-    async function loadClData() {
-      try {
-        const res = await fetch(state.clUrl, { redirect: "follow" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Phản hồi lỗi từ Script Cầu lông");
-        state.sessions = data.sessions || [];
-        state.quyCach = data.quyCach || 12;
-        document.getElementById("clAvg").textContent = fmt(data.summary.avgPerPerson);
-        document.getElementById("clTotal").textContent = fmt(data.summary.totalCost);
-        document.getElementById("clCnt").textContent = data.summary.totalSessions;
-        document.getElementById("clShuttlesTotal").textContent = (data.summary.totalShuttles || 0) + " quả";
-        document.getElementById("clTubeSpec").textContent = state.quyCach + " quả/ống";
-        renderCl();
-        return true;
-      } catch (e) {
-        document.getElementById("clList").innerHTML =
-          `<div class="empty-state"><b>Không tải được dữ liệu Cầu lông</b><div style="margin-top:4px">${esc(e.message)}</div></div>`;
-        return false;
-      }
-    }
-
-    /* TAB 1: QR ORDERS */
-    function setQrFilter(f, el) {
-      state.qrFilter = f;
-      document.querySelectorAll("#view-qr .seg-item").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      renderQr();
-    }
-
-    function renderQr() {
-      const q = document.getElementById("qrSearch").value.trim().toLowerCase();
-      const waitAll = state.orders.filter(o => o.status !== "Thành công");
-      const doneAll = state.orders.filter(o => o.status === "Thành công");
-
-      const sumOk = doneAll.reduce((s, o) => s + (o.received || o.amount), 0);
-      const sumWait = waitAll.reduce((s, o) => s + o.amount, 0);
-      const totalCnt = state.orders.length;
-      const pct = totalCnt ? Math.round((doneAll.length / totalCnt) * 100) : 0;
-
-      document.getElementById("qrSumOk").textContent = fmt(sumOk);
-      document.getElementById("qrSumWait").textContent = fmt(sumWait);
-      document.getElementById("cntWait").textContent = waitAll.length;
-      document.getElementById("cntDone").textContent = doneAll.length;
-      document.getElementById("qrProgBar").style.width = pct + "%";
-      document.getElementById("qrProgTxt").textContent = `${doneAll.length}/${totalCnt} khoản hoàn tất`;
-      document.getElementById("qrProgPct").textContent = pct + "%";
-
-      document.getElementById("btnCopyPending").style.display = waitAll.length ? "inline-flex" : "none";
-
-      let list = state.orders;
-      if (state.qrFilter === "wait") list = waitAll;
-      if (state.qrFilter === "done") list = doneAll;
-      if (q) {
-        list = list.filter(o =>
-          o.sender.toLowerCase().includes(q) ||
-          o.note.toLowerCase().includes(q) ||
-          o.code.toLowerCase().includes(q)
-        );
-      }
-
-      if (!list.length) {
-        document.getElementById("qrList").innerHTML = `<div class="empty-state">Không có khoản thu nào trong mục này.</div>`;
-        return;
-      }
-
-      document.getElementById("qrList").innerHTML = list.map(o => {
-        const isDone = o.status === "Thành công";
-        const displayName = o.sender || o.code || "Khoản thu";
-        return `
-          <div class="card">
-            <div class="card-top">
-              <div class="person-wrap">
-                <div class="avatar-circle ${isDone ? "ok" : ""}">${esc(getInitials(displayName))}</div>
-                <div style="min-width:0">
-                  <div class="item-title">${esc(displayName)}</div>
-                  <div class="item-sub">
-                    ${esc(o.note || "Không ghi chú")}
-                    ${o.code ? ` <span class="code-tag">${esc(o.code)}</span>` : ""}
-                  </div>
-                  ${o.receivedAt ? `<div class="item-sub" style="font-size:11px;">Nhận lúc: ${esc(o.receivedAt)}</div>` : ""}
-                </div>
-              </div>
-              <div class="amount-col">
-                <div class="amount-val num" style="color:${isDone ? "var(--emerald)" : "var(--text)"}">${fmt(isDone && o.received ? o.received : o.amount)}</div>
-                <div class="badge ${isDone ? "badge-ok" : "badge-wait"}">${isDone ? "Đã thu" : "Chờ chuyển"}</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              ${o.qrUrl ? `<button class="btn btn-tint-blue" onclick="openShowQrByRow(${o.rowIndex})">${ICONS.qr}<span>Mã QR</span></button>` : ""}
-              ${!isDone ? `
-                <button class="btn btn-ghost" onclick="copyRemindByRow(${o.rowIndex})">${ICONS.copy}<span>Nhắc</span></button>
-                <button class="btn btn-emerald" style="flex:1" onclick="openConfirmPayModal(${o.rowIndex})">${ICONS.check}<span>Đã nhận</span></button>
-              ` : `<div style="flex:1"></div>`}
-              <button class="btn btn-danger-ghost" title="Xóa đơn" onclick="askDelete('order', ${o.rowIndex}, '${esc(displayName)} - ${fmt(o.amount)}')">${ICONS.trash}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function copyAllPending() {
-      const pending = state.orders.filter(o => o.status !== "Thành công");
-      if (!pending.length) return showToast("Tất cả đã đóng đủ!");
-      const lines = pending.map((o, idx) =>
-        `${idx + 1}. ${o.sender || o.code}: ${fmt(o.amount)}${o.note ? " (" + o.note + ")" : ""}${o.code ? " - ND: " + o.code : ""}`
-      );
-      const text = `Danh sách chưa chuyển khoản (${pending.length} người):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`;
-      copyTextSafe(text, `Đã copy danh sách ${pending.length} người chưa đóng!`);
-    }
-
-    /* TAB 2: BADMINTON SESSIONS */
-    function renderCl() {
-      if (!state.sessions.length) {
-        document.getElementById("clList").innerHTML = `<div class="empty-state">Chưa có buổi cầu lông nào được ghi nhận.</div>`;
-        return;
-      }
-
-      document.getElementById("clList").innerHTML = state.sessions.map(s => `
-        <div class="card">
-          <div class="card-top">
-            <div>
-              <div class="item-title">${esc(s.note || "Buổi đánh cầu lông")}</div>
-              <div class="item-sub">${esc(s.date)} • ${s.players} người chơi</div>
-            </div>
-            <div class="amount-col">
-              <div class="amount-val num" style="color:var(--emerald)">${fmt(s.perPerson)}</div>
-              <div class="item-sub" style="margin-top:1px">/ người</div>
-            </div>
-          </div>
-          <div class="cl-breakdown">
-            <div>Tiền sân<b class="num">${fmt(s.courtFee)}</b></div>
-            <div>Cầu (${s.shuttles} quả)<b class="num">${fmt(s.shuttleFee)}</b></div>
-            <div>Tổng buổi<b class="num">${fmt(s.totalCost)}</b></div>
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-tint-green" style="flex:1" onclick="openSplitByRow(${s.rowIndex})">Chia tiền & Tạo đơn QR</button>
-            <button class="btn btn-danger-ghost" title="Xóa buổi" onclick="askDelete('session', ${s.rowIndex}, '${esc(s.note || "Buổi đánh")} (${esc(s.date)})')">${ICONS.trash}</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    /* TAB 3: SEPAY LOG */
-    function setHisFilter(f, el) {
-      state.hisFilter = f;
-      document.querySelectorAll("#view-his .seg-item").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const totalIn = state.history.reduce((s, h) => s + h.amount, 0);
-      const matchedCnt = state.history.filter(h => h.matchedCode && h.matchedCode !== "-").length;
-      const rate = state.history.length ? Math.round((matchedCnt / state.history.length) * 100) : 0;
-
-      document.getElementById("hisSumIn").textContent = fmt(totalIn);
-      document.getElementById("hisMatchRate").textContent = rate + "%";
-
-      let list = state.history;
-      if (state.hisFilter === "matched") list = list.filter(h => h.matchedCode && h.matchedCode !== "-");
-      if (state.hisFilter === "unmatched") list = list.filter(h => !h.matchedCode || h.matchedCode === "-");
-
-      if (!list.length) {
-        document.getElementById("hisList").innerHTML = `<div class="empty-state">Không có giao dịch SePay phù hợp.</div>`;
-        return;
-      }
-
-      document.getElementById("hisList").innerHTML = list.map(h => {
-        const isMatched = h.matchedCode && h.matchedCode !== "-";
-        return `
-          <div class="card">
-            <div class="card-top">
-              <div style="min-width:0">
-                <div class="item-title">${esc(h.result || "Giao dịch tiền vào")}</div>
-                <div class="item-sub" style="word-break:break-word">${esc(h.content)}</div>
-                <div class="item-sub" style="font-size:11px;margin-top:3px">${esc(h.time)}</div>
-              </div>
-              <div class="amount-col">
-                <div class="amount-val num" style="color:var(--emerald)">+${fmt(h.amount)}</div>
-                <div class="badge ${isMatched ? "badge-ok" : "badge-wait"}">${isMatched ? esc(h.matchedCode) : "Chưa khớp"}</div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /* CREATE QR ORDER */
-    function openCreateQr() {
-      document.getElementById("qrMemberChips").innerHTML = state.members.map((m, i) =>
-        `<div class="chip" onclick="document.getElementById('inSender').value=state.members[${i}]">${esc(m)}</div>`
-      ).join("");
-      openModal("modalCreateQr");
-    }
-
-    async function submitCreateQr() {
-      if (state.busy) return;
-      const sender = document.getElementById("inSender").value.trim();
-      const amount = Number(document.getElementById("inAmount").value);
-      const note = document.getElementById("inNote").value.trim();
-      const code = document.getElementById("inCode").value.trim();
-      const autoCode = document.getElementById("inAutoCode").checked;
-
-      if (!sender || !amount) return showToast("Vui lòng nhập tên và số tiền");
-
-      state.busy = true;
-      const btn = document.getElementById("btnSubmitQr");
-      btn.disabled = true;
-      btn.textContent = "Đang tạo...";
-
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ source: "webapp", action: "createOrder", sender, amount, note, code, autoCode })
-        });
-        const data = await res.json();
-        closeModal("modalCreateQr");
-        if (data.ok) {
-          document.getElementById("inAmount").value = "";
-          document.getElementById("inCode").value = "";
-          openShowQr({ sender, amount, note, code: data.code || code, qrUrl: data.qrUrl });
-          loadQrData();
-        } else {
-          showToast("Lỗi: " + (data.error || "Không tạo được đơn"));
-        }
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Tạo đơn & Hiển thị QR";
-      }
-    }
-
-    /* SHOW & SHARE QR */
-    function openShowQrByRow(rowIndex) {
-      const o = state.orders.find(x => x.rowIndex === rowIndex);
-      if (o) openShowQr(o);
-    }
-
-    function openShowQr(o) {
-      state.currentQrOrder = o;
-      document.getElementById("showQrTitle").textContent = o.sender || "Mã QR Thanh Toán";
-      document.getElementById("showQrSub").textContent = `${fmt(o.amount)}${o.note ? " • " + o.note : ""}${o.code ? " • Mã: " + o.code : ""}`;
-      document.getElementById("showQrImg").src = o.qrUrl;
-      document.getElementById("showQrAccInfo").textContent = `${state.bank} • ${state.acc}`;
-      openModal("modalShowQr");
-    }
-
-    function copyRemindByRow(rowIndex) {
-      const o = state.orders.find(x => x.rowIndex === rowIndex);
-      if (o) copyRemind(o);
-    }
-
-    function copyRemind(o) {
-      const nd = o.code ? `\nNội dung CK: ${o.code}` : "";
-      const txt = `Bạn ${o.sender} gửi mình ${fmt(o.amount)}${o.note ? " (" + o.note + ")" : ""} nhé.${nd}\nLink QR quét nhanh: ${o.qrUrl}`;
-      copyTextSafe(txt, "Đã copy tin nhắn nhắc + QR");
-    }
-
-    function copyRemindCurrent() {
-      if (state.currentQrOrder) copyRemind(state.currentQrOrder);
-    }
-
-    async function shareCurrentQr() {
-      const o = state.currentQrOrder;
-      if (!o) return;
-      const text = `Chuyển khoản ${fmt(o.amount)} cho ${o.sender}${o.note ? " (" + o.note + ")" : ""}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Mã QR Thanh Toán", text, url: o.qrUrl });
-          return;
-        } catch (e) {}
-      }
-      copyRemind(o);
-    }
-
-    /* QUICK QR MODAL */
-    function openQuickQrModal() {
-      document.getElementById("quickQrAccInfo").textContent = `${state.bank} • ${state.acc}`;
-      genQuickQr();
-      openModal("modalQuickQr");
-    }
-
-    function setQuickAmt(v) {
-      document.getElementById("qAmt").value = v || "";
-      genQuickQr();
-    }
-
-    function genQuickQr() {
-      const amt = Number(document.getElementById("qAmt").value) || 0;
-      const des = document.getElementById("qDes").value.trim();
-      const desParam = des ? "&des=" + encodeURIComponent(des) : "";
-      const url = `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${amt}${desParam}&template=compact`;
-      document.getElementById("quickQrImg").src = url;
-      state._quickUrl = url;
-    }
-
-    async function shareQuickQr() {
-      if (navigator.share && state._quickUrl) {
-        try {
-          await navigator.share({ title: "QR Chuyển Khoản", url: state._quickUrl });
-          return;
-        } catch (e) {}
-      }
-      copyTextSafe(state._quickUrl || "", "Đã copy link ảnh QR");
-    }
-
-    function copyBankAccount() {
-      copyTextSafe(state.acc, `Đã copy STK ${state.acc} (${state.bank})`);
-    }
-
-    /* CONFIRM PAYMENT */
-    function openConfirmPayModal(rowIndex) {
-      const o = state.orders.find(x => x.rowIndex === rowIndex);
-      if (!o) return;
-      state.confirmOrder = o;
-      document.getElementById("cpInfo").textContent = `Người chuyển: ${o.sender || o.code}${o.note ? " • " + o.note : ""}`;
-      document.getElementById("cpAmount").value = o.amount;
-      openModal("modalConfirmPay");
-    }
-
-    async function submitConfirmPay() {
-      if (state.busy || !state.confirmOrder) return;
-      const receivedAmount = Number(document.getElementById("cpAmount").value) || state.confirmOrder.amount;
-      state.busy = true;
-      const btn = document.getElementById("btnConfirmPay");
-      btn.disabled = true;
-      btn.textContent = "Đang cập nhật...";
-
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            source: "webapp",
-            action: "markSuccess",
-            rowIndex: state.confirmOrder.rowIndex,
-            receivedAmount
-          })
-        });
-        const data = await res.json();
-        closeModal("modalConfirmPay");
-        if (data.ok) {
-          showToast("Đã xác nhận & gửi thông báo ntfy");
-          await loadQrData();
-        } else {
-          showToast("Lỗi: " + (data.error || "Không cập nhật được"));
-        }
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Xác nhận & Báo ntfy";
-      }
-    }
-
-    /* DELETE ORDER OR SESSION */
-    function askDelete(type, rowIndex, label) {
-      state.deleteTarget = { type, rowIndex };
-      document.getElementById("cdTitle").textContent = type === "order" ? "Xóa khoản thu này?" : "Xóa buổi đánh này?";
-      document.getElementById("cdDesc").textContent = `Dữ liệu "${label}" sẽ bị xóa trực tiếp trên Google Sheet.`;
-      openModal("modalConfirmDel");
-    }
-
-    async function executeDelete() {
-      if (state.busy || !state.deleteTarget) return;
-      const { type, rowIndex } = state.deleteTarget;
-      state.busy = true;
-      const btn = document.getElementById("btnConfirmDel");
-      btn.disabled = true;
-      btn.textContent = "Đang xóa...";
-
-      try {
-        const url = type === "order" ? state.qrUrl : state.clUrl;
-        const payload = type === "order"
-          ? { source: "webapp", action: "deleteOrder", rowIndex }
-          : { action: "deleteSession", rowIndex };
-        const res = await fetch(url, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
-        const data = await res.json();
-        closeModal("modalConfirmDel");
-        if (data.ok) {
-          showToast("Đã xóa khỏi Google Sheet");
-          if (type === "order") await loadQrData();
-          else await loadClData();
-        } else {
-          showToast("Lỗi xóa: " + (data.error || ""));
-        }
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Xóa khỏi Sheet";
-      }
-    }
-
-    /* ADD BADMINTON SESSION */
-    function openAddSession() {
-      const d = new Date();
-      document.getElementById("clDate").value = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-      calcClLive();
-      openModal("modalAddCl");
-    }
-
-    function calcClLive() {
-      const court = Number(document.getElementById("clCourt").value) || 0;
-      const tube = Number(document.getElementById("clTube").value) || 310000;
-      const shuttles = Number(document.getElementById("clShuttles").value) || 0;
-      const players = Math.max(Number(document.getElementById("clPlayers").value) || 1, 1);
-      const shuttleFee = (tube / state.quyCach) * shuttles;
-      const total = court + shuttleFee;
-      const each = Math.round(total / players);
-      document.getElementById("clLiveBox").innerHTML =
-        `<div style="font-size:12px;color:var(--text-2)">Tiền cầu: <b class="num">${fmt(shuttleFee)}</b> • Tổng buổi: <b class="num">${fmt(total)}</b></div>
-         <div style="font-size:14px;font-weight:700;color:var(--emerald);margin-top:4px">Chia đều: <span class="num">${fmt(each)}</span> / người</div>`;
-    }
-
-    async function saveClSession() {
-      if (state.busy) return;
-      state.busy = true;
-      const btn = document.getElementById("btnSaveCl");
-      btn.disabled = true;
-      btn.textContent = "Đang lưu...";
-
-      try {
-        const res = await fetch(state.clUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            action: "addSession",
-            date: document.getElementById("clDate").value.trim(),
-            note: document.getElementById("clNote").value.trim(),
-            courtFee: Number(document.getElementById("clCourt").value),
-            tubePrice: Number(document.getElementById("clTube").value),
-            shuttles: Number(document.getElementById("clShuttles").value),
-            players: Number(document.getElementById("clPlayers").value)
-          })
-        });
-        const data = await res.json();
-        closeModal("modalAddCl");
-        if (data.ok) {
-          showToast("Đã lưu buổi cầu lông");
-          await loadClData();
-        } else {
-          showToast("Lỗi lưu: " + (data.error || ""));
-        }
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Lưu buổi đánh vào Sheet";
-      }
-    }
-
-    /* SMART BADMINTON SPLIT */
-    function openSplitByRow(rowIndex) {
-      const s = state.sessions.find(x => x.rowIndex === rowIndex);
-      if (!s) return;
-      state.splitSession = s;
-      state.splitMode = "sheet";
-      state.splitPlayers = [];
-      document.getElementById("modeSheetBtn").classList.add("active");
-      document.getElementById("modeSelectedBtn").classList.remove("active");
-      document.getElementById("spTitle").textContent = `${s.note || "Cầu lông"} (${s.date})`;
-      document.getElementById("spSub").textContent = `Tổng ${fmt(s.totalCost)} • ${s.players} người trên Sheet (${fmt(s.perPerson)}/người)`;
-      document.getElementById("spSessionTotal").textContent = fmt(s.totalCost);
-      renderSplitChips();
-      renderSplitPlayers();
-      openModal("modalSplit");
-    }
-
-    function setSplitMode(mode, el) {
-      state.splitMode = mode;
-      document.querySelectorAll("#modalSplit .seg-item").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      renderSplitPlayers();
-    }
-
-    function renderSplitChips() {
-      document.getElementById("spMemberChips").innerHTML = state.members.map((m, idx) => {
-        const active = state.splitPlayers.some(p => p.name === m);
-        return `<div class="chip ${active ? "selected" : ""}" onclick="toggleSplitMember(${idx})">${esc(m)}</div>`;
-      }).join("");
-    }
-
-    function toggleSplitMember(idx) {
-      const name = state.members[idx];
-      if (!name) return;
-      const found = state.splitPlayers.findIndex(p => p.name === name);
-      if (found >= 0) state.splitPlayers.splice(found, 1);
-      else state.splitPlayers.push({ name, extra: 0, extraNote: "", createQr: true });
-      renderSplitChips();
-      renderSplitPlayers();
-    }
-
-    function addCustomPlayer() {
-      const inp = document.getElementById("spCustomName");
-      const name = inp.value.trim();
-      if (!name) return;
-      if (!state.members.includes(name)) {
-        state.members.unshift(name);
-        saveMembersStorage();
-        renderManageMembers();
-      }
-      if (!state.splitPlayers.some(p => p.name === name)) {
-        state.splitPlayers.push({ name, extra: 0, extraNote: "", createQr: true });
-      }
-      inp.value = "";
-      renderSplitChips();
-      renderSplitPlayers();
-    }
-
-    function updateSplitExtra(idx, delta, label) {
-      const p = state.splitPlayers[idx];
-      if (!p) return;
-      if (delta === 0) {
-        p.extra = 0;
-        p.extraNote = "";
-      } else {
-        p.extra += delta;
-        p.extraNote = label;
-      }
-      renderSplitPlayers();
-    }
-
-    function toggleSplitCreateQr(idx, checked) {
-      if (state.splitPlayers[idx]) {
-        state.splitPlayers[idx].createQr = checked;
-        renderSplitPlayers();
-      }
-    }
-
-    function getComputedSplitItems() {
-      const s = state.splitSession;
-      if (!s) return [];
-      const count = Math.max(state.splitPlayers.length, 1);
-      const base = state.splitMode === "selected" ? (s.totalCost / count) : s.perPerson;
-      const shortDate = s.date.slice(0, 5);
-      const compactDate = shortDate.replace(/\D/g, "");
-      const useCode = document.getElementById("spAutoCode").checked;
-
-      return state.splitPlayers.map((p, idx) => {
-        const total = Math.round((base + p.extra) / 1000) * 1000;
-        const extraTxt = p.extra ? ` + ${p.extraNote || "phụ phí"} ${p.extra / 1000}k` : "";
-        const note = `Cầu lông ${shortDate}${extraTxt}`;
-        const code = useCode ? `CL${compactDate}${idx + 1}` : "";
-        const desParam = code ? `&des=${encodeURIComponent(code)}` : "";
-        const qr = `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${total}${desParam}&template=compact`;
-        return { sender: p.name, amount: total, note, code, qr, createQr: p.createQr };
-      });
-    }
-
-    function renderSplitPlayers() {
-      const items = getComputedSplitItems();
-      const toPush = items.filter(i => i.createQr);
-      document.getElementById("spPushCount").textContent = toPush.length;
-      document.getElementById("spPushTotal").textContent = fmt(toPush.reduce((s, x) => s + x.amount, 0));
-
-      if (!items.length) {
-        document.getElementById("spSelectedList").innerHTML =
-          `<div class="empty-state" style="padding:18px">Chạm tên thành viên ở trên để lập bảng chia tiền.</div>`;
-        return;
-      }
-
-      document.getElementById("spSelectedList").innerHTML = items.map((it, idx) => `
-        <div class="split-row">
-          <div class="split-head">
-            <div>
-              <div class="item-title">${esc(it.sender)}</div>
-              <div class="item-sub">${esc(it.note)} ${it.code ? `<span class="code-tag">${esc(it.code)}</span>` : ""}</div>
-            </div>
-            <div class="amount-val num" style="color:${it.createQr ? "var(--emerald)" : "var(--muted)"}">${fmt(it.amount)}</div>
-          </div>
-          <div class="split-controls">
-            <div class="mini-pills">
-              <span class="mini-pill" onclick="updateSplitExtra(${idx}, 5000, 'nước')">+5k nước</span>
-              <span class="mini-pill" onclick="updateSplitExtra(${idx}, 10000, 'nước')">+10k nước</span>
-              <span class="mini-pill" onclick="updateSplitExtra(${idx}, 20000, 'ăn/nước')">+20k</span>
-              <span class="mini-pill" style="color:var(--danger)" onclick="updateSplitExtra(${idx}, 0, '')">Gốc</span>
-            </div>
-            <label class="toggle-lbl">
-              <input type="checkbox" ${it.createQr ? "checked" : ""} onchange="toggleSplitCreateQr(${idx}, this.checked)">
-              Tạo đơn QR
-            </label>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function copySplitSummary() {
-      const items = getComputedSplitItems();
-      if (!items.length) return showToast("Chưa chọn thành viên nào");
-      const s = state.splitSession;
-      const lines = items.map((i, idx) =>
-        `${idx + 1}. ${i.sender}: ${fmt(i.amount)} (${i.note})${i.createQr ? (i.code ? " - ND: " + i.code : "") : " [Đã thu/Miễn]"}`
-      );
-      const text = `Tiền cầu lông ${s.note || ""} (${s.date}):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`;
-      copyTextSafe(text, "Đã copy bảng chia tiền gửi nhóm");
-    }
-
-    async function pushSplitToQr() {
-      if (state.busy) return;
-      const items = getComputedSplitItems().filter(i => i.createQr);
-      if (!items.length) return showToast("Chưa có người nào bật Tạo đơn QR");
-
-      state.busy = true;
-      const btn = document.getElementById("btnPushSplit");
-      btn.disabled = true;
-      btn.textContent = `Đang đẩy ${items.length} đơn...`;
-
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            source: "webapp",
-            action: "createBatchOrders",
-            items: items.map(i => ({ sender: i.sender, amount: i.amount, note: i.note, code: i.code }))
-          })
-        });
-        const data = await res.json();
-        closeModal("modalSplit");
-        if (data.ok) {
-          showToast(`Đã tạo ${data.created} khoản thu bên tab Thu tiền`);
-          await loadQrData();
-        } else {
-          showToast("Lỗi đẩy đơn: " + (data.error || ""));
-        }
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Đẩy sang Thu tiền";
-      }
-    }
-
-    /* MEMBER DIRECTORY & SETTINGS */
-    function saveMembersStorage() {
-      localStorage.setItem("bon_members_v1", JSON.stringify(state.members));
-    }
-
-    function renderManageMembers() {
-      document.getElementById("memCount").textContent = state.members.length;
-      document.getElementById("manageMemberChips").innerHTML = state.members.map((m, idx) =>
-        `<div class="chip" onclick="removeSavedMember(${idx})">${esc(m)} ×</div>`
-      ).join("");
-    }
-
-    function addSavedMember() {
-      const inp = document.getElementById("newMemberInput");
-      const name = inp.value.trim();
-      if (!name) return;
-      if (!state.members.includes(name)) {
-        state.members.unshift(name);
-        saveMembersStorage();
-        renderManageMembers();
-        showToast("Đã thêm " + name);
-      }
-      inp.value = "";
-    }
-
-    function removeSavedMember(idx) {
-      const name = state.members[idx];
-      state.members.splice(idx, 1);
-      saveMembersStorage();
-      renderManageMembers();
-      showToast("Đã xóa " + name + " khỏi danh bạ");
-    }
-
-    function saveConfig() {
-      const q = document.getElementById("cfgQrUrl").value.trim();
-      const c = document.getElementById("cfgClUrl").value.trim();
-      if (q) { localStorage.setItem("bon_qr_url", q); state.qrUrl = q; }
-      if (c) { localStorage.setItem("bon_cl_url", c); state.clUrl = c; }
-      showToast("Đã lưu cấu hình kết nối");
-      refreshAll();
-    }
-
-    function resetDefaultConfig() {
-      localStorage.removeItem("bon_qr_url");
-      localStorage.removeItem("bon_cl_url");
-      state.qrUrl = DEFAULT_QR_URL;
-      state.clUrl = DEFAULT_CL_URL;
-      document.getElementById("cfgQrUrl").value = DEFAULT_QR_URL;
-      document.getElementById("cfgClUrl").value = DEFAULT_CL_URL;
-      showToast("Đã khôi phục đường dẫn mặc định");
-      refreshAll();
-    }
-
-    async function testNtfy() {
-      const btn = document.getElementById("btnTestNtfyCard");
-      if (btn) btn.disabled = true;
-      showToast("Đang gửi tín hiệu thử tới ntfy...");
-      try {
-        const res = await fetch(state.qrUrl + "?action=testNtfy", { redirect: "follow" });
-        const data = await res.json();
-        if (data.ok) showToast(data.message || "Đã gửi thông báo thử tới ntfy");
-        else showToast(data.message || data.error || "Không gửi được ntfy");
-      } catch (e) {
-        showToast("Lỗi kết nối: " + e.message);
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    /* BOOT */
-    initIcons();
-    document.getElementById("cfgQrUrl").value = state.qrUrl;
-    document.getElementById("cfgClUrl").value = state.clUrl;
-    renderManageMembers();
-    refreshAll();
-  </script>
-</body>
-</html>
+    /* Chips */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 9
