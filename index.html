@@ -190,8 +190,8 @@
     .toast {
       position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; z-index: 100; display: none; white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      font-size: 13px; font-weight: 700; z-index: 100; display: none; max-width: 92vw;
+      text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.22);
     }
   </style>
 </head>
@@ -301,7 +301,7 @@
 
       <div class="card">
         <div class="title-md">⚙️ Cấu hình kết nối Apps Script</div>
-        <div class="meta" style="margin-bottom:10px;">Đã gắn sẵn 2 link Web App của bạn. Chỉ cần sửa nếu sau này bạn đổi link mới.</div>
+        <div class="meta" style="margin-bottom:10px;">Nếu bạn tạo bản triển khai mới có link /exec khác, dán vào đây và bấm Lưu.</div>
         <div class="field">
           <label>URL Apps Script Đối soát QR</label>
           <input id="cfgQrUrl">
@@ -472,7 +472,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = "none", 2600);
+      window._toastTimer = setTimeout(() => t.style.display = "none", 3200);
     }
 
     function fmt(n) {
@@ -495,7 +495,7 @@
 
     async function loadQrData() {
       try {
-        const res = await fetch(appState.qrUrl + "?action=getData");
+        const res = await fetch(appState.qrUrl + "?action=getData", { redirect: "follow" });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Lỗi phản hồi");
         appState.orders = data.orders || [];
@@ -512,13 +512,13 @@
         renderQr();
         renderHistory();
       } catch (e) {
-        document.getElementById("qrList").innerHTML = `<div class="card">Lỗi tải QR: ${e.message}</div>`;
+        document.getElementById("qrList").innerHTML = `<div class="card"><b>Lỗi tải QR:</b> ${esc(e.message)}<div class="meta">Kiểm tra quyền "Bất kỳ ai" và phiên bản mới trên Apps Script QR.</div></div>`;
       }
     }
 
     async function loadClData() {
       try {
-        const res = await fetch(appState.clUrl);
+        const res = await fetch(appState.clUrl, { redirect: "follow" });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Lỗi phản hồi");
         appState.sessions = data.sessions || [];
@@ -528,7 +528,7 @@
         document.getElementById("clCnt").textContent = data.summary.totalSessions;
         renderCl();
       } catch (e) {
-        document.getElementById("clList").innerHTML = `<div class="card">Lỗi tải Cầu lông: ${e.message}</div>`;
+        document.getElementById("clList").innerHTML = `<div class="card"><b>Lỗi tải Cầu lông:</b> ${esc(e.message)}</div>`;
       }
     }
 
@@ -653,6 +653,7 @@
       try {
         const res = await fetch(appState.qrUrl, {
           method: "POST",
+          redirect: "follow",
           body: JSON.stringify({ source: "webapp", action: "createOrder", sender, amount, note, code })
         });
         const data = await res.json();
@@ -660,7 +661,11 @@
         if (data.ok) {
           openShowQr({ sender, amount, note, qrUrl: data.qrUrl });
           loadQrData();
+        } else {
+          showToast("❌ Lỗi: " + (data.error || "Không tạo được đơn"));
         }
+      } catch (e) {
+        showToast("❌ Lỗi kết nối: " + e.message);
       } finally {
         appState.busy = false;
       }
@@ -672,12 +677,20 @@
       appState.busy = true;
       showToast("Đang cập nhật & gửi ntfy...");
       try {
-        await fetch(appState.qrUrl, {
+        const res = await fetch(appState.qrUrl, {
           method: "POST",
+          redirect: "follow",
           body: JSON.stringify({ source: "webapp", action: "markSuccess", rowIndex })
         });
-        showToast("Đã cập nhật Thành công!");
-        await loadQrData();
+        const data = await res.json();
+        if (data.ok) {
+          showToast("✅ Đã cập nhật Thành công & gửi ntfy!");
+          await loadQrData();
+        } else {
+          showToast("❌ Lỗi: " + (data.error || "Không cập nhật được"));
+        }
+      } catch (e) {
+        showToast("❌ Lỗi kết nối: " + e.message);
       } finally {
         appState.busy = false;
       }
@@ -735,8 +748,9 @@
       appState.busy = true;
       showToast("Đang lưu buổi đánh...");
       try {
-        await fetch(appState.clUrl, {
+        const res = await fetch(appState.clUrl, {
           method: "POST",
+          redirect: "follow",
           body: JSON.stringify({
             action: "addSession",
             date: document.getElementById("clDate").value.trim(),
@@ -747,9 +761,16 @@
             players: Number(document.getElementById("clPlayers").value)
           })
         });
+        const data = await res.json();
         document.getElementById("modalAddCl").classList.remove("open");
-        showToast("Đã lưu vào Sheet Cầu Lông!");
-        await loadClData();
+        if (data.ok) {
+          showToast("✅ Đã lưu vào Sheet Cầu Lông!");
+          await loadClData();
+        } else {
+          showToast("❌ Lỗi: " + (data.error || "Không lưu được"));
+        }
+      } catch (e) {
+        showToast("❌ Lỗi kết nối: " + e.message);
       } finally {
         appState.busy = false;
       }
@@ -857,14 +878,19 @@
       try {
         const res = await fetch(appState.qrUrl, {
           method: "POST",
+          redirect: "follow",
           body: JSON.stringify({ source: "webapp", action: "createBatchOrders", items })
         });
         const data = await res.json();
         document.getElementById("modalSplit").classList.remove("open");
         if (data.ok) {
-          showToast(`Đã tạo ${data.created} đơn bên Đối soát QR!`);
+          showToast(`✅ Đã tạo ${data.created} đơn bên Đối soát QR!`);
           await loadQrData();
+        } else {
+          showToast("❌ Lỗi: " + (data.error || "Không đẩy được"));
         }
+      } catch (e) {
+        showToast("❌ Lỗi kết nối: " + e.message);
       } finally {
         appState.busy = false;
       }
@@ -888,7 +914,7 @@
       const c = document.getElementById("cfgClUrl").value.trim();
       if (q) { localStorage.setItem("bon_qr_url", q); appState.qrUrl = q; }
       if (c) { localStorage.setItem("bon_cl_url", c); appState.clUrl = c; }
-      showToast("Đã lưu cấu hình!");
+      showToast("✅ Đã lưu cấu hình!");
       refreshAll();
     }
 
@@ -905,8 +931,17 @@
 
     async function testNtfy() {
       showToast("Đang gửi thông báo thử tới ntfy...");
-      await fetch(appState.qrUrl + "?action=testNtfy");
-      showToast("Đã gửi tới ntfy!");
+      try {
+        const res = await fetch(appState.qrUrl + "?action=testNtfy", { redirect: "follow" });
+        const data = await res.json();
+        if (data.ok) {
+          showToast("✅ " + (data.message || "Đã gửi thông báo thử tới ntfy!"));
+        } else {
+          showToast("❌ " + (data.message || data.error || "Lỗi gửi ntfy"));
+        }
+      } catch (e) {
+        showToast("❌ Lỗi kết nối Script: " + e.message);
+      }
     }
 
     document.getElementById("cfgQrUrl").value = appState.qrUrl;
