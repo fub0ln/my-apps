@@ -2,2266 +2,1577 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bôn Pay">
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#eef1ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/pV0YHjGd/IMG-1073.jpg">
   <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/pV0YHjGd/IMG-1073.jpg">
   <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/pV0YHjGd/IMG-1073.jpg">
   <title>Bôn Pay & Cầu Lông</title>
   <style>
     :root {
-      --bg: #f2f2f7;
+      color-scheme: light dark;
+      --bg: #eef1ee;
       --surface: #ffffff;
-      --surface-secondary: #f8fafc;
-      --ink: #0f172a;
-      --ink-secondary: #475569;
-      --ink-tertiary: #8e8e93;
-      --blue: #007aff;
-      --blue-soft: rgba(0, 122, 255, 0.1);
-      --green: #10b981;
-      --green-dark: #047857;
-      --green-soft: rgba(16, 185, 129, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --red: #ff3b30;
-      --red-soft: rgba(255, 59, 48, 0.1);
-      --separator: rgba(60, 60, 67, 0.12);
-      --border: rgba(15, 23, 42, 0.07);
+      --surface-2: #f3f6f4;
+      --fill: rgba(22, 51, 40, .08);
+      --ink: #16211d;
+      --ink-2: #47564f;
+      --ink-3: #66746e;
+      --line: rgba(22, 33, 29, .1);
+      --court: #0f6a50;
+      --accent: #0f6a50;
+      --on-accent: #ffffff;
+      --accent-soft: #e0efe8;
+      --owe: #9a5200;
+      --owe-soft: #fbedd8;
+      --danger: #b92d28;
+      --danger-soft: #fbe8e7;
+      --glass: rgba(238, 241, 238, .86);
+      --num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1412;
+        --surface: #18211e;
+        --surface-2: #202b27;
+        --fill: rgba(222, 245, 235, .09);
+        --ink: #eaf1ee;
+        --ink-2: #bccac4;
+        --ink-3: #93a29c;
+        --line: rgba(234, 241, 238, .11);
+        --court: #12553f;
+        --accent: #3fc99c;
+        --on-accent: #05251a;
+        --accent-soft: #173d31;
+        --owe: #f2b660;
+        --owe-soft: #3d2e17;
+        --danger: #ff8178;
+        --danger-soft: #42211f;
+        --glass: rgba(14, 20, 18, .86);
+      }
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.35;
       background: var(--bg);
       color: var(--ink);
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(150px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
+    body.locked { overflow: hidden; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+    svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.3px;
+    /* ---------- Header ---------- */
+    .top {
+      position: sticky; top: 0; z-index: 30;
+      padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+      background: var(--glass);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
     }
+    .top-in { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    .top h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.5px; flex: 1; }
+    .sync { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border-radius: 99px; background: var(--fill); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .dot.loading { background: #e0a030; animation: pulse 1s infinite; }
+    .dot.err { background: var(--danger); }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    /* Sticky Compact Nav Bar */
-    .nav-bar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      height: 48px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(242, 242, 247, 0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 0.5px solid transparent;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .nav-bar.scrolled {
-      border-bottom-color: var(--separator);
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.05);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-
-    .sync-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .sync-dot.loading { background: #f59e0b; animation: blink 1s infinite; }
-    .sync-dot.err { background: var(--red); }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .nav-compact-title {
-      font-size: 16px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-    .nav-bar.scrolled .nav-compact-title {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .circle-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 23, 42, 0.06);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.12s ease;
-    }
-    .circle-btn:active { transform: scale(0.92); background: rgba(15, 23, 42, 0.12); }
-    .circle-btn.accent {
-      background: var(--blue);
-      color: #fff;
-    }
-    .circle-btn.accent-green {
-      background: var(--green-dark);
-      color: #fff;
-    }
-
-    /* Main Container & Large Title */
-    .page {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 4px 16px 16px;
-    }
-
-    .large-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 14px;
-      padding: 2px 2px 0;
-    }
-
-    .large-title {
-      font-size: 29px;
-      font-weight: 800;
-      letter-spacing: -0.7px;
-      line-height: 1.12;
-      margin: 0;
-    }
-
-    .large-sub {
-      font-size: 12.5px;
-      color: var(--ink-tertiary);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
+    main { max-width: 560px; margin: 0 auto; padding: 4px 16px; }
     .view { display: none; }
-    .view.active { display: block; animation: fadeSlide 0.16s ease-out; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .view.active { display: block; }
 
-    /* Obsidian Wallet Card */
-    .wallet-card {
-      background: linear-gradient(145deg, #111827 0%, #1e293b 55%, #0f172a 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      position: relative;
-      overflow: hidden;
-    }
+    .banner { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--owe-soft); color: var(--owe); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+    .banner button { font-weight: 700; text-decoration: underline; flex-shrink: 0; min-height: 32px; }
 
-    .wallet-card::after {
-      content: "";
-      position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
-      pointer-events: none;
+    /* ---------- Court hero: a badminton court drawn to real proportions ---------- */
+    .court {
+      position: relative; overflow: hidden;
+      background: var(--court); color: #fff;
+      border-radius: 20px; padding: 20px 20px 18px; margin-bottom: 14px;
     }
+    .court svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); pointer-events: none; }
+    .court svg * { fill: none; stroke: rgba(255,255,255,.2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .court > div { position: relative; }
+    .court .lbl { font-size: 13.5px; font-weight: 600; opacity: .86; }
+    .court .big { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin: 2px 0; }
+    .court .who { font-size: 13.5px; opacity: .86; }
+    .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.22); margin: 16px 0 7px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #fff; border-radius: 99px; transition: width .4s ease; }
+    .bar-txt { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; }
 
-    .wallet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    /* ---------- Controls ---------- */
+    .search { position: relative; margin-bottom: 10px; }
+    .search svg { position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
+    .input, .search input {
+      width: 100%; height: 44px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface); font-size: 16px; outline: none; min-width: 0;
     }
+    .search input { padding-left: 38px; border-color: transparent; background: var(--fill); }
+    .input:focus, .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .seg { display: flex; background: var(--fill); padding: 3px; border-radius: 12px; margin-bottom: 10px; }
+    .seg button { flex: 1; min-height: 36px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 2px 8px; min-height: 36px; }
+    .list-head h2, .sec { font-size: 15px; font-weight: 700; margin: 0; }
+    .sec { margin: 18px 2px 8px; }
+    .link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
 
-    .wallet-lbl {
-      font-size: 12px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    /* ---------- Lists ---------- */
+    .group { background: var(--surface); border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+    .row { display: flex; align-items: center; gap: 11px; padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line); min-height: 66px; width: 100%; text-align: left; }
+    .row:last-child { border-bottom: 0; }
+    .row[data-act] { cursor: pointer; }
+    .row[data-act]:active { background: var(--surface-2); }
+    .ava { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; background: var(--owe-soft); color: var(--owe); }
+    .ava.done { background: var(--accent-soft); color: var(--accent); }
+    .ava.idle { background: var(--fill); color: var(--ink-2); }
+    .grow { flex: 1; min-width: 0; }
+    .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .sub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sub.wrap { white-space: normal; overflow-wrap: anywhere; }
+    .code { font-size: 11.5px; font-weight: 700; letter-spacing: .3px; background: var(--fill); color: var(--ink-2); padding: 1px 5px; border-radius: 5px; }
+    .end { text-align: right; flex-shrink: 0; }
+    .amt { font-weight: 700; font-size: 15.5px; white-space: nowrap; }
+    .st { font-size: 12px; font-weight: 600; margin-top: 1px; color: var(--ink-3); }
+    .owe { color: var(--owe); }
+    .paid { color: var(--accent); }
+    .settle { min-width: 52px; min-height: 40px; padding: 0 10px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .settle.arm { background: var(--accent); color: var(--on-accent); }
+    .empty { padding: 28px 18px; text-align: center; color: var(--ink-3); font-size: 14px; }
+    .empty .btn { margin-top: 12px; }
+    .skel { height: 66px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-    .wallet-main-num {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-top: 3px;
-      color: #ffffff;
-    }
+    /* ---------- Badminton sessions ---------- */
+    .stats { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 1px; background: var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 6px; }
+    .stats div { background: var(--surface); padding: 12px 10px; font-size: 12px; color: var(--ink-3); }
+    .stats b { display: block; font-size: 17px; color: var(--ink); margin-top: 2px; }
+    .session { background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+    .session-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .session .per { font-size: 20px; font-weight: 800; }
+    .costs { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 7px; margin-top: 10px; background: var(--fill); color: var(--ink-2); }
+    .tag.owe { background: var(--owe-soft); }
+    .tag.paid { background: var(--accent-soft); }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
 
-    .wallet-badge {
-      background: rgba(255, 255, 255, 0.1);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #38bdf8;
-    }
+    /* ---------- Buttons, chips ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 14px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: var(--fill); }
+    .btn:active:not(:disabled), .chip:active, .icon-btn:active { transform: scale(.97); }
+    .btn.primary { background: var(--accent); color: var(--on-accent); }
+    .btn.soft { background: var(--accent-soft); color: var(--accent); }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); }
+    .btn.block { width: 100%; }
+    .btn.small { min-height: 40px; font-size: 13.5px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+    .chip { min-height: 36px; padding: 0 13px; border-radius: 99px; background: var(--fill); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .chip.on { background: var(--accent); color: var(--on-accent); }
+    .chip small { font-size: 11px; opacity: .8; }
 
-    .wallet-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 0.5px solid rgba(255, 255, 255, 0.12);
-    }
+    /* ---------- Floating action + tab bar ---------- */
+    .fab-wrap { position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: flex; justify-content: flex-end; padding: 0 16px; pointer-events: none; }
+    .fab { pointer-events: auto; min-height: 52px; padding: 0 20px 0 16px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    .tabs { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding: 5px 0 calc(5px + env(safe-area-inset-bottom)); }
+    .tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; font-size: 11px; font-weight: 600; color: var(--ink-3); position: relative; }
+    .tabs button.on { color: var(--accent); }
+    .tabs button svg { width: 23px; height: 23px; }
+    .badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--owe); color: var(--surface); font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
 
-    .wm-lbl { font-size: 11px; color: rgba(255, 255, 255, 0.6); }
-    .wm-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    /* ---------- Bottom sheets ---------- */
+    .backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(5, 14, 11, .55); align-items: flex-end; justify-content: center; }
+    .backdrop.open { display: flex; }
+    .sheet { width: 100%; max-width: 560px; max-height: 93vh; max-height: 93dvh; display: flex; flex-direction: column; background: var(--bg); border-radius: 22px 22px 0 0; animation: up .22s cubic-bezier(.22,1,.36,1); }
+    @keyframes up { from { transform: translateY(40%); opacity: .4; } }
+    .sheet-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+    .sheet-head h3 { margin: 0; font-size: 19px; font-weight: 800; }
+    .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 2px 16px 12px; }
+    .sheet-foot { padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+    .sheet-body:last-child { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+    .field { margin-bottom: 14px; }
+    .field > label, .field > .label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+    .input.money { font-size: 22px; font-weight: 700; height: 50px; font-family: var(--num); }
+    .stepper { display: flex; align-items: center; gap: 6px; }
+    .stepper button { width: 46px; height: 46px; border-radius: 12px; background: var(--fill); font-size: 22px; font-weight: 600; flex-shrink: 0; }
+    .stepper input { text-align: center; font-weight: 700; font-size: 18px; height: 46px; }
+    .check { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .check input { width: 19px; height: 19px; accent-color: var(--accent); flex-shrink: 0; margin: 0; }
+    .summary { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+    .summary b.big { font-size: 22px; color: var(--accent); white-space: nowrap; }
 
-    .wallet-bar {
-      margin-top: 12px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .wallet-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #34d399, #38bdf8);
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .qr { background: #fff; color: #16211d; border-radius: 18px; padding: 14px; text-align: center; margin-bottom: 10px; }
+    .qr img { width: min(232px, 100%); aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; }
+    .qr .amt { font-size: 26px; margin-top: 8px; }
+    .qr .meta { font-size: 13px; color: #55645e; margin-top: 2px; overflow-wrap: anywhere; }
+    .watch { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; color: var(--ink-3); margin: 0 0 12px; min-height: 24px; text-align: center; }
+    .done-box { text-align: center; padding: 22px 12px; background: var(--accent-soft); border-radius: 18px; margin-bottom: 12px; color: var(--accent); }
+    .done-box svg { width: 56px; height: 56px; stroke-width: 2.4; animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+    .done-box .amt { font-size: 26px; margin-top: 4px; }
 
-    /* Quick Action Dock */
-    .quick-dock {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .player { background: var(--surface); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; }
+    .player-top { display: flex; align-items: center; gap: 10px; }
+    .player .input { width: 112px; text-align: right; font-weight: 700; font-family: var(--num); flex-shrink: 0; height: 40px; }
+    .player-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+    .step { min-height: 34px; padding: 0 10px; border-radius: 8px; background: var(--fill); font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-right: 5px; }
+    .gap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; }
+    .note { font-size: 12.5px; color: var(--ink-3); margin: 0 2px 10px; }
+    .warn { background: var(--owe-soft); color: var(--owe); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+    textarea.msg { width: 100%; min-height: 230px; resize: vertical; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 12px; font-size: 16px; line-height: 1.45; }
 
-    .dock-btn {
-      background: var(--surface);
-      border: 0.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
-    }
-    .dock-btn:active { transform: scale(0.97); background: #f8fafc; }
+    details { background: var(--surface); border-radius: 16px; padding: 0 14px; }
+    summary { min-height: 52px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+    details[open] { padding-bottom: 14px; }
+    .card { background: var(--surface); border-radius: 16px; padding: 12px; }
 
-    .dock-ico {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .toast { position: fixed; z-index: 100; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: none; align-items: center; gap: 12px; background: #17221e; color: #fff; padding: 11px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+    .toast.show { display: flex; }
+    .toast.err { background: #a32823; }
+    .toast button { color: #8ff0cb; font-weight: 800; flex-shrink: 0; min-height: 28px; }
 
-    /* Search & Segmented Controls */
-    .search-field {
-      position: relative;
-      margin-bottom: 10px;
-    }
-    .search-field svg {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-tertiary);
-      pointer-events: none;
-    }
-    .search-field input {
-      width: 100%;
-      height: 38px;
-      padding: 0 12px 0 34px;
-      border-radius: 11px;
-      border: none;
-      background: rgba(118, 118, 128, 0.12);
-      font-size: 15px;
-      color: var(--ink);
-      outline: none;
-    }
-    .search-field input:focus {
-      background: var(--surface);
-      box-shadow: 0 0 0 1.5px var(--blue);
-    }
-
-    .seg-control {
-      display: flex;
-      background: rgba(118, 118, 128, 0.12);
-      padding: 2.5px;
-      border-radius: 9px;
-      margin-bottom: 12px;
-    }
-    .seg-tab {
-      flex: 1;
-      text-align: center;
-      padding: 6px 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .seg-tab.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Section Header */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 4px 7px;
-    }
-    .sec-lbl {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .sec-toggle {
-      display: inline-flex;
-      background: rgba(118, 118, 128, 0.12);
-      border-radius: 7px;
-      padding: 2px;
-    }
-    .sec-toggle span {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 5px;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-    .sec-toggle span.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    /* iOS Inset Grouped List */
-    .ios-group {
-      background: var(--surface);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 0.5px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
-      margin-bottom: 14px;
-    }
-
-    .ios-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border-bottom: 0.5px solid var(--separator);
-      cursor: pointer;
-      transition: background 0.1s ease;
-    }
-    .ios-row:last-child { border-bottom: none; }
-    .ios-row:active { background: #f1f5f9; }
-
-    .status-strip {
-      width: 3.5px;
-      height: 34px;
-      border-radius: 999px;
-      background: #f59e0b;
-      flex-shrink: 0;
-    }
-    .status-strip.done { background: var(--green); }
-    .status-strip.unmatched { background: #cbd5e1; }
-
-    .row-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .row-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .row-sub {
-      font-size: 12px;
-      color: var(--ink-tertiary);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mono-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #f1f5f9;
-      color: var(--ink-secondary);
-      border: 0.5px solid var(--separator);
-    }
-
-    .row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .row-amt {
-      text-align: right;
-    }
-    .row-amt-val {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .row-amt-st {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 1px;
-    }
-
-    .quick-settle-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      cursor: pointer;
-    }
-    .quick-settle-btn:active { transform: scale(0.94); background: var(--green); color: #fff; }
-
-    /* Badminton Session Cards */
-    .court-card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      border: 0.5px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
-    }
-
-    .court-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .court-date-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--green-dark);
-      background: var(--green-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-    }
-
-    .court-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--surface-secondary);
-      border: 0.5px solid var(--border);
-      font-size: 11px;
-      color: var(--ink-tertiary);
-    }
-    .court-grid b {
-      display: block;
-      font-size: 12.5px;
-      color: var(--ink);
-      margin-top: 1px;
-    }
-
-    .court-footer {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Buttons */
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 13px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; pointer-events: none; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green-dark); color: #fff; }
-    .btn-soft-blue { background: var(--blue-soft); color: var(--blue); }
-    .btn-soft-green { background: var(--green-soft); color: var(--green-dark); }
-    .btn-gray { background: #f1f5f9; color: var(--ink); }
-    .btn-red-soft { background: var(--red-soft); color: var(--red); }
-
-    /* Bottom Tab Bar */
-    .tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-top: 0.5px solid var(--separator);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding-top: 6px;
-      padding-bottom: calc(6px + env(safe-area-inset-bottom));
-    }
-
-    .tab-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink-tertiary);
-      cursor: pointer;
-      padding: 2px 0;
-    }
-    .tab-item.active { color: var(--blue); }
-    .tab-item.active.cl-active { color: var(--green-dark); }
-
-    /* Bottom Sheet Modals */
-    .sheet-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.44);
-      backdrop-filter: blur(2px);
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .sheet-backdrop.open { display: flex; }
-
-    .sheet-box {
-      background: var(--surface);
-      width: 100%;
-      max-width: 520px;
-      border-radius: 22px 22px 0 0;
-      padding: 8px 16px calc(22px + env(safe-area-inset-bottom));
-      max-height: 92vh;
-      overflow-y: auto;
-      animation: slideSheet 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes slideSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
-    .grabber {
-      width: 36px;
-      height: 4px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      margin: 0 auto 12px;
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .sheet-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    /* Form Controls */
-    .field { margin-bottom: 11px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      margin-bottom: 4px;
-    }
-    .field input {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 11px;
-      border: 0.5px solid var(--separator);
-      background: var(--surface-secondary);
-      font-size: 16px;
-      color: var(--ink);
-      outline: none;
-    }
-    .field input:focus {
-      background: var(--surface);
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px var(--blue-soft);
-    }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    /* Chips */
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      background: #f1f5f9;
-      color: var(--ink);
-      border: 0.5px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip.on {
-      background: var(--green-dark);
-      color: #fff;
-      border-color: var(--green-dark);
-      font-weight: 600;
-    }
-
-    /* QR Display Box */
-    .qr-stage {
-      background: var(--surface-secondary);
-      border: 0.5px solid var(--separator);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      margin: 10px 0;
-    }
-    .qr-stage img {
-      width: 224px;
-      height: 224px;
-      border-radius: 12px;
-      background: #fff;
-      padding: 6px;
-      border: 0.5px solid var(--border);
-    }
-
-    /* Split Member Row & Custom Amount Input */
-    .split-card {
-      background: var(--surface-secondary);
-      border: 0.5px solid var(--separator);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    .split-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .amt-input {
-      width: 106px;
-      height: 34px;
-      padding: 0 9px;
-      border-radius: 9px;
-      border: 0.5px solid var(--separator);
-      background: var(--surface);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      text-align: right;
-      outline: none;
-      flex-shrink: 0;
-    }
-    .amt-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px var(--blue-soft);
-    }
-    .split-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .step-group { display: flex; gap: 4px; }
-    .step-btn {
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 0.5px solid var(--separator);
-      background: var(--surface);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-    .step-btn:active { background: #e2e8f0; }
-
-    .check-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-    .check-row input { width: 16px; height: 16px; accent-color: var(--blue); }
-
-    /* Empty & Skeleton */
-    .skel {
-      height: 62px;
-      border-bottom: 0.5px solid var(--separator);
-      background: linear-gradient(90deg, #f8fafc 25%, #f1f5f9 50%, #f8fafc 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    .empty-box {
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--ink-tertiary);
-      font-size: 13px;
-    }
-
-    /* Floating Pill Toast */
-    .toast {
-      position: fixed;
-      top: calc(10px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(12px);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      display: none;
-      max-width: 90vw;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Compact Sticky Bar -->
-  <header class="nav-bar" id="navBar">
-    <div class="nav-left">
-      <div class="sync-pill" onclick="refreshAll()">
-        <span class="sync-dot loading" id="syncDot"></span>
-        <span id="syncText">Đang tải</span>
-      </div>
-      <span class="nav-compact-title" id="compactTitle">Thu tiền</span>
-    </div>
-    <div class="nav-actions">
-      <button class="circle-btn" title="QR Nhanh" onclick="openQuickQr()" id="icoTopQr"></button>
-      <button class="circle-btn" title="Làm mới" onclick="refreshAll()" id="icoTopRefresh"></button>
-      <button class="circle-btn accent" title="Thêm mới" onclick="onTopPlus()" id="icoTopPlus"></button>
+  <header class="top">
+    <div class="top-in">
+      <h1 id="pageTitle">Thu tiền</h1>
+      <button class="sync" data-act="refresh" aria-label="Làm mới dữ liệu"><span class="dot loading" id="syncDot"></span><span id="syncText">Đang tải</span></button>
+      <button class="icon-btn" data-act="quickqr" aria-label="QR nhận nhanh" data-icon="qr"></button>
     </div>
   </header>
 
-  <main class="page">
-    <div class="large-header">
-      <div>
-        <h1 class="large-title" id="largeTitle">Thu tiền</h1>
-        <div class="large-sub" id="largeSub">Quản lý khoản thu & đối soát SePay</div>
-      </div>
-    </div>
+  <main>
+    <div class="banner" id="staleBanner" hidden><span id="staleText"></span><button data-act="refresh">Thử lại</button></div>
 
-    <!-- ==================== TAB 1: THU TIỀN ==================== -->
+    <!-- ===== THU TIỀN ===== -->
     <section id="view-qr" class="view active">
-      <div class="wallet-card">
-        <div class="wallet-top">
-          <div>
-            <div class="wallet-lbl">Đang chờ thu về</div>
-            <div class="wallet-main-num tabular" id="wWait">0 đ</div>
-          </div>
-          <div class="wallet-badge tabular" id="wPct">0% hoàn tất</div>
-        </div>
-        <div class="wallet-metrics">
-          <div>
-            <div class="wm-lbl">Đã nhận thành công</div>
-            <div class="wm-val tabular" style="color:#34d399" id="wOk">0 đ</div>
-          </div>
-          <div>
-            <div class="wm-lbl">Tiến độ đơn hàng</div>
-            <div class="wm-val tabular" id="wCount">0 / 0 đơn</div>
-          </div>
-        </div>
-        <div class="wallet-bar">
-          <div class="wallet-bar-fill" id="wBar" style="width:0%"></div>
+      <div class="court">
+        <svg viewBox="0 0 134 61" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="134" height="61"/>
+          <path d="M0 4.6H134M0 56.4H134M7.6 0V61M126.4 0V61M47.2 0V61M86.8 0V61M0 30.5H47.2M86.8 30.5H134"/>
+          <path d="M67 0V61" stroke-dasharray="3 3"/>
+        </svg>
+        <div>
+          <div class="lbl">Còn phải thu</div>
+          <div class="big num" id="wWait">–</div>
+          <div class="who" id="wWho">Đang tải dữ liệu</div>
+          <div class="bar"><i id="wBar" style="width:0"></i></div>
+          <div class="bar-txt num"><span id="wOk">Đã thu 0 đ</span><span id="wCount">0/0 khoản</span></div>
         </div>
       </div>
 
-      <div class="quick-dock">
-        <div class="dock-btn" onclick="openCreateQr()">
-          <div class="dock-ico" style="background:var(--blue-soft);color:var(--blue)" id="dockNewQr"></div>
-          <span>Tạo khoản thu</span>
+      <div class="search"><span data-icon="search"></span><input id="qrSearch" type="search" placeholder="Tìm tên, mã, ghi chú (không cần dấu)" aria-label="Tìm khoản thu"></div>
+      <div class="seg" id="qrFilter">
+        <button class="on" data-act="qrfilter" data-v="wait">Chờ thu (<span id="cntWait">0</span>)</button>
+        <button data-act="qrfilter" data-v="done">Đã thu (<span id="cntDone">0</span>)</button>
+        <button data-act="qrfilter" data-v="all">Tất cả</button>
+      </div>
+      <div class="list-head">
+        <div class="seg" id="qrGroup" style="margin:0;width:210px">
+          <button data-act="qrgroup" data-v="person">Theo người</button>
+          <button data-act="qrgroup" data-v="order">Theo khoản</button>
         </div>
-        <div class="dock-btn" onclick="openQuickQr()">
-          <div class="dock-ico" style="background:var(--green-soft);color:var(--green-dark)" id="dockFastQr"></div>
-          <span>QR nhận nhanh</span>
-        </div>
-        <div class="dock-btn" onclick="copyAllPending()">
-          <div class="dock-ico" style="background:var(--amber-soft);color:var(--amber)" id="dockCopyList"></div>
-          <span>Nhắc cả nhóm</span>
-        </div>
+        <button class="link" data-act="remindall"><span data-icon="share"></span>Nhắc nhóm</button>
       </div>
-
-      <div class="search-field">
-        <span id="icoSearch"></span>
-        <input id="qrSearch" placeholder="Tìm tên, mã đơn, ghi chú..." oninput="renderQr()">
-      </div>
-
-      <div class="seg-control">
-        <div class="seg-tab active" onclick="setQrFilter('wait', this)">Chờ thu (<span id="cntWait">0</span>)</div>
-        <div class="seg-tab" onclick="setQrFilter('done', this)">Đã thu (<span id="cntDone">0</span>)</div>
-        <div class="seg-tab" onclick="setQrFilter('all', this)">Tất cả</div>
-      </div>
-
-      <div class="sec-head">
-        <span class="sec-lbl" id="qrSecLabel">Danh sách khoản thu</span>
-        <div class="sec-toggle">
-          <span class="active" id="grpOrderBtn" onclick="setQrGroup('order')">Theo đơn</span>
-          <span id="grpPersonBtn" onclick="setQrGroup('person')">Gom theo người</span>
-        </div>
-      </div>
-
-      <div class="ios-group" id="qrList">
-        <div class="skel"></div>
-        <div class="skel"></div>
-        <div class="skel"></div>
-      </div>
+      <div class="group" id="qrList"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     </section>
 
-    <!-- ==================== TAB 2: CẦU LÔNG ==================== -->
+    <!-- ===== CẦU LÔNG ===== -->
     <section id="view-cl" class="view">
-      <div class="wallet-card" style="background:linear-gradient(145deg, #064e3b 0%, #065f46 60%, #047857 100%);">
-        <div class="wallet-top">
-          <div>
-            <div class="wallet-lbl">Trung bình mỗi người / buổi</div>
-            <div class="wallet-main-num tabular" id="clAvg">0 đ</div>
-          </div>
-          <div class="wallet-badge tabular" style="color:#6ee7b7" id="clSpecBadge">12 quả/ống</div>
-        </div>
-        <div class="wallet-metrics">
-          <div>
-            <div class="wm-lbl">Tổng chi phí sân & cầu</div>
-            <div class="wm-val tabular" id="clTotal">0 đ</div>
-          </div>
-          <div>
-            <div class="wm-lbl">Thống kê hoạt động</div>
-            <div class="wm-val tabular" id="clMetaStats">0 buổi • 0 quả</div>
-          </div>
-        </div>
+      <div class="stats">
+        <div>Mỗi người / buổi<b class="num" id="clAvg">–</b></div>
+        <div>Tổng chi sân, cầu<b class="num" id="clTotal">–</b></div>
+        <div>Buổi / quả cầu<b class="num" id="clCount">–</b></div>
       </div>
-
-      <div class="sec-head">
-        <span class="sec-lbl">Các buổi đánh gần đây</span>
-        <span style="font-size:12.5px;font-weight:600;color:var(--green-dark);cursor:pointer;" onclick="openAddSession()">+ Ghi buổi mới</span>
-      </div>
-
-      <div id="clList">
-        <div class="ios-group"><div class="skel"></div><div class="skel"></div></div>
-      </div>
+      <h2 class="sec">Các buổi gần đây</h2>
+      <div id="clList"><div class="group"><div class="skel"></div><div class="skel"></div></div></div>
     </section>
 
-    <!-- ==================== TAB 3: BIẾN ĐỘNG SEPAY ==================== -->
+    <!-- ===== BIẾN ĐỘNG ===== -->
     <section id="view-his" class="view">
-      <div class="seg-control">
-        <div class="seg-tab active" onclick="setHisFilter('all', this)">Tất cả (<span id="hisAllCnt">0</span>)</div>
-        <div class="seg-tab" onclick="setHisFilter('matched', this)">Đã khớp đơn</div>
-        <div class="seg-tab" onclick="setHisFilter('unmatched', this)">Chưa khớp</div>
+      <div class="seg" id="hisFilter">
+        <button class="on" data-act="hisfilter" data-v="all">Tất cả (<span id="hisAll">0</span>)</button>
+        <button data-act="hisfilter" data-v="unmatched">Chưa khớp (<span id="hisUn">0</span>)</button>
+        <button data-act="hisfilter" data-v="matched">Đã khớp</button>
       </div>
-
-      <div class="sec-head">
-        <span class="sec-lbl">Giao dịch tiền vào (40 gần nhất)</span>
-        <span class="sec-lbl tabular" style="color:var(--green-dark)" id="hisTotalIn">+0 đ</span>
-      </div>
-
-      <div class="ios-group" id="hisList">
-        <div class="skel"></div>
-        <div class="skel"></div>
-      </div>
+      <div class="list-head"><h2>Tiền vào gần đây</h2><b class="num paid" id="hisTotal">+0 đ</b></div>
+      <p class="note">Chạm vào giao dịch chưa khớp để gán cho một khoản đang chờ.</p>
+      <div class="group" id="hisList"><div class="skel"></div><div class="skel"></div></div>
     </section>
 
-    <!-- ==================== TAB 4: CÀI ĐẶT & DANH BẠ ==================== -->
+    <!-- ===== CÀI ĐẶT ===== -->
     <section id="view-tools" class="view">
-      <div class="sec-head"><span class="sec-lbl">Tài khoản nhận tiền</span></div>
-      <div class="ios-group">
-        <div class="ios-row" onclick="copyBankAcc()">
-          <div class="row-main">
-            <div class="row-title" id="cfgAccDisplay">MBBank • 1115868686</div>
-            <div class="row-sub">Chạm để sao chép số tài khoản</div>
-          </div>
-          <span style="font-size:12.5px;font-weight:600;color:var(--blue)">Copy STK</span>
-        </div>
-        <div class="ios-row" onclick="testNtfy()">
-          <div class="row-main">
-            <div class="row-title">Kiểm tra thông báo đẩy ntfy</div>
-            <div class="row-sub">Kênh: fub0ln-01-tb-ntf</div>
-          </div>
-          <span style="font-size:12.5px;font-weight:600;color:var(--blue)" id="ntfyTestLbl">Gửi thử</span>
-        </div>
+      <h2 class="sec" style="margin-top:4px">Tài khoản nhận tiền</h2>
+      <div class="group">
+        <button class="row" data-act="copyacc"><span class="grow"><span class="title" id="cfgAcc">MBBank 1115868686</span><div class="sub">Số tài khoản nhận tiền</div></span><span class="link">Sao chép</span></button>
+        <button class="row" data-act="ntfy"><span class="grow"><span class="title">Thông báo đẩy ntfy</span><div class="sub">Kênh fub0ln-01-tb-ntf</div></span><span class="link" id="ntfyLbl">Gửi thử</span></button>
       </div>
 
-      <div class="sec-head">
-        <span class="sec-lbl">Danh bạ nhóm (<span id="memCount">0</span> người)</span>
-      </div>
-      <div class="court-card">
-        <div style="display:flex;gap:6px;margin-bottom:8px;">
-          <input id="newMemInp" placeholder="Thêm tên thành viên mới..." style="flex:1;height:38px;padding:0 11px;border-radius:10px;border:0.5px solid var(--separator);background:var(--surface-secondary);font-size:15px;outline:none;">
-          <button class="btn btn-green" style="padding:0 14px;height:38px;" onclick="addSavedMember()">Thêm</button>
-        </div>
-        <div class="chip-wrap" id="manageMembersBox"></div>
+      <h2 class="sec">Danh bạ nhóm (<span id="memCount">0</span>)</h2>
+      <div class="card">
+        <form id="memForm" style="display:flex;gap:8px">
+          <input class="input" id="newMem" placeholder="Tên thành viên mới" aria-label="Tên thành viên mới" enterkeyhint="done">
+          <button class="btn primary" type="submit" style="min-height:44px">Thêm</button>
+        </form>
+        <div class="chips" id="memBox" style="margin-top:12px"></div>
       </div>
 
-      <div class="sec-head"><span class="sec-lbl">Kết nối Google Apps Script</span></div>
-      <div class="court-card">
-        <div class="field">
-          <label>URL Script Đối soát QR</label>
-          <input id="cfgQrUrl">
-        </div>
-        <div class="field">
-          <label>URL Script Cầu Lông</label>
-          <input id="cfgClUrl">
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn btn-blue" style="flex:1" onclick="saveConfig()">Lưu kết nối</button>
-          <button class="btn btn-gray" onclick="resetConfig()">Mặc định</button>
-        </div>
-      </div>
+      <h2 class="sec">Nâng cao</h2>
+      <details>
+        <summary>Kết nối Google Apps Script</summary>
+        <div class="field"><label for="cfgQrUrl">URL script đối soát QR</label><input class="input" id="cfgQrUrl" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="cfgClUrl">URL script cầu lông</label><input class="input" id="cfgClUrl" autocomplete="off" spellcheck="false"></div>
+        <div class="two"><button class="btn primary" data-act="saveconfig">Lưu kết nối</button><button class="btn" data-act="resetconfig">Về mặc định</button></div>
+      </details>
     </section>
   </main>
 
-  <!-- iOS Bottom Tab Bar -->
-  <nav class="tab-bar">
-    <div class="tab-item active" onclick="switchTab('qr', this)">
-      <span id="navIcoQr"></span>
-      <span>Thu tiền</span>
-    </div>
-    <div class="tab-item" onclick="switchTab('cl', this)">
-      <span id="navIcoCl"></span>
-      <span>Cầu lông</span>
-    </div>
-    <div class="tab-item" onclick="switchTab('his', this)">
-      <span id="navIcoHis"></span>
-      <span>Biến động</span>
-    </div>
-    <div class="tab-item" onclick="switchTab('tools', this)">
-      <span id="navIcoTools"></span>
-      <span>Cài đặt</span>
-    </div>
+  <div class="fab-wrap"><button class="fab" id="fab" data-act="fab"><span data-icon="plus"></span><span id="fabText">Tạo khoản thu</span></button></div>
+
+  <nav class="tabs">
+    <button class="on" data-act="tab" data-v="qr"><span data-icon="wallet"></span>Thu tiền<span class="badge" id="badgeQr" hidden></span></button>
+    <button data-act="tab" data-v="cl"><span data-icon="shuttle"></span>Cầu lông</button>
+    <button data-act="tab" data-v="his"><span data-icon="receipt"></span>Biến động</button>
+    <button data-act="tab" data-v="tools"><span data-icon="gear"></span>Cài đặt</button>
   </nav>
 
-  <!-- ==================== SHEET 1: CHI TIẾT KHOẢN THU & QR ==================== -->
-  <div class="sheet-backdrop" id="sheetOrderDetail" onclick="if(event.target===this)closeSheet('sheetOrderDetail')">
-    <div class="sheet-box">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <div>
-          <h3 class="sheet-title" id="odTitle">Chi tiết khoản thu</h3>
-          <div class="row-sub" id="odSub"></div>
-        </div>
-        <button class="circle-btn" onclick="closeSheet('sheetOrderDetail')" id="xOrderDetail"></button>
-      </div>
+  <!-- Chi tiết khoản thu / QR -->
+  <div class="backdrop" id="sheetDetail">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+      <div class="sheet-head"><div class="grow"><h3 id="dtTitle"></h3><div class="sub wrap" id="dtSub"></div></div><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body" id="dtBody"></div>
+    </div>
+  </div>
 
-      <div class="qr-stage">
-        <img id="odQrImg" src="" alt="VietQR">
-        <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--blue)" id="odCodeInfo"></div>
-        <div style="font-size:11.5px;color:var(--ink-tertiary);margin-top:2px" id="odBankInfo">MBBank • 1115868686</div>
-      </div>
-
-      <div id="odPendingActions">
+  <!-- Tạo khoản thu -->
+  <div class="backdrop" id="sheetCreate">
+    <form class="sheet" id="createForm" role="dialog" aria-modal="true" aria-label="Tạo khoản thu">
+      <div class="sheet-head"><h3 class="grow">Tạo khoản thu</h3><button type="button" class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body">
         <div class="field">
-          <label>Số tiền thực nhận khi chốt (VNĐ)</label>
-          <input id="odConfirmAmt" type="number" inputmode="numeric">
+          <label for="inSender">Người chuyển</label>
+          <input class="input" id="inSender" placeholder="Gõ tên hoặc chọn bên dưới" autocomplete="off">
+          <div class="chips" id="createChips"></div>
         </div>
-        <button id="odBtnSettle" class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="confirmOrderFromDetail()">Xác nhận đã nhận tiền & Báo ntfy</button>
+        <div class="field">
+          <label for="inAmount">Số tiền (đ)</label>
+          <input class="input money" id="inAmount" data-money inputmode="numeric" placeholder="0" autocomplete="off">
+          <div class="chips" data-for="inAmount"></div>
+        </div>
+        <div class="field">
+          <label for="inNote">Ghi chú</label>
+          <input class="input" id="inNote" placeholder="VD: Tiền nước">
+          <div class="chips" id="noteChips"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="inAutoCode" checked>Gắn mã TT để SePay tự khớp</label>
+        <div class="field" style="margin-top:6px"><label for="inCode">Mã tự đặt (bỏ trống để tạo tự động)</label><input class="input" id="inCode" autocapitalize="characters" autocomplete="off"></div>
       </div>
+      <div class="sheet-foot"><button class="btn primary block" id="btnCreate" type="submit">Tạo và hiện mã QR</button></div>
+    </form>
+  </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn btn-gray" onclick="copyOrderDetailRemind()">Copy lời nhắc</button>
-        <button class="btn btn-soft-blue" onclick="shareOrderDetailQr()">Chia sẻ ảnh QR</button>
+  <!-- QR nhanh -->
+  <div class="backdrop" id="sheetQuick">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="QR nhận nhanh">
+      <div class="sheet-head"><h3 class="grow">QR nhận nhanh</h3><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body">
+        <div class="qr"><img id="quickImg" alt="Mã VietQR nhận tiền"><div class="amt num" id="quickAmt"></div><div class="meta" id="quickMeta"></div></div>
+        <div class="field">
+          <label for="qAmt">Số tiền (bỏ trống để người chuyển tự nhập)</label>
+          <input class="input money" id="qAmt" data-money inputmode="numeric" placeholder="0" autocomplete="off">
+          <div class="chips" data-for="qAmt"></div>
+        </div>
+        <div class="field"><label for="qDes">Nội dung chuyển khoản</label><input class="input" id="qDes" placeholder="VD: Tra tien nuoc"></div>
       </div>
+      <div class="sheet-foot two"><button class="btn" data-act="copyacc">Sao chép số TK</button><button class="btn primary" data-act="sharequick">Gửi mã QR</button></div>
+    </div>
+  </div>
 
-      <div id="odDeleteWrap" style="margin-top:10px;text-align:center;">
-        <button class="btn btn-red-soft" style="width:100%;" onclick="deleteOrderFromDetail()">Xóa khoản thu này khỏi Sheet</button>
+  <!-- Ghi buổi -->
+  <div class="backdrop" id="sheetSession">
+    <form class="sheet" id="sessionForm" role="dialog" aria-modal="true" aria-label="Ghi buổi đánh">
+      <div class="sheet-head"><h3 class="grow">Ghi buổi đánh</h3><button type="button" class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body">
+        <div class="field">
+          <label for="clDate">Ngày đánh</label>
+          <input class="input" type="date" id="clDate" required>
+          <div class="chips"><button type="button" class="chip" data-act="day" data-v="0">Hôm nay</button><button type="button" class="chip" data-act="day" data-v="1">Hôm qua</button></div>
+        </div>
+        <div class="field"><label for="clNote">Sân</label><input class="input" id="clNote" placeholder="VD: US Trịnh Văn Bô"><div class="chips" id="courtChips"></div></div>
+        <div class="two">
+          <div class="field"><label for="clCourt">Tiền sân (đ)</label><input class="input" id="clCourt" data-money inputmode="numeric"></div>
+          <div class="field"><label for="clTube">Giá ống <span id="clPerTube">12</span> quả (đ)</label><input class="input" id="clTube" data-money inputmode="numeric"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="clShuttles">Số quả cầu</label><div class="stepper"><button type="button" data-act="stepn" data-t="clShuttles" data-v="-1" aria-label="Bớt 1 quả">−</button><input class="input" id="clShuttles" inputmode="numeric"><button type="button" data-act="stepn" data-t="clShuttles" data-v="1" aria-label="Thêm 1 quả">+</button></div></div>
+          <div class="field"><label for="clPlayers">Số người</label><div class="stepper"><button type="button" data-act="stepn" data-t="clPlayers" data-v="-1" aria-label="Bớt 1 người">−</button><input class="input" id="clPlayers" inputmode="numeric"><button type="button" data-act="stepn" data-t="clPlayers" data-v="1" aria-label="Thêm 1 người">+</button></div></div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="summary" id="clPreview" style="margin-bottom:10px"></div>
+        <button class="btn primary block" id="btnSession" type="submit">Lưu buổi và chia tiền</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Chia tiền -->
+  <div class="backdrop" id="sheetSplit">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+      <div class="sheet-head"><div class="grow"><h3 id="spTitle">Chia tiền</h3><div class="sub wrap" id="spSub"></div></div><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body">
+        <div class="warn" id="spExisting" hidden></div>
+        <div class="seg" id="spMode">
+          <button data-act="spmode" data-v="sheet">Theo giá trong Sheet</button>
+          <button data-act="spmode" data-v="selected">Chia đều người chọn</button>
+        </div>
+        <div class="list-head"><h2>Ai đánh buổi này?</h2><span><button class="link" data-act="splast" id="spLast" style="margin-right:14px">Như lần trước</button><button class="link" data-act="spclear">Bỏ chọn</button></span></div>
+        <div class="chips" id="spChips" style="margin:0 0 10px"></div>
+        <form id="guestForm" style="display:flex;gap:8px;margin-bottom:12px">
+          <input class="input" id="spGuest" placeholder="Người ngoài danh bạ" aria-label="Tên người ngoài danh bạ" enterkeyhint="done">
+          <button class="btn" type="submit" style="min-height:44px">Thêm</button>
+        </form>
+        <div id="spPlayers"></div>
+        <label class="check"><input type="checkbox" id="spRoundUp">Làm tròn lên 1.000 đ (không bị thiếu quỹ)</label>
+        <label class="check"><input type="checkbox" id="spUseCode" checked>Gắn mã CL để SePay tự khớp</label>
+      </div>
+      <div class="sheet-foot">
+        <div class="gap" style="margin-bottom:9px"><span id="spCheck"></span><span class="num" id="spSum"></span></div>
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px">
+          <button class="btn" data-act="spcopy">Sao chép bảng</button>
+          <button class="btn primary" data-act="sppush" id="btnPush">Tạo khoản thu</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SHEET 2: TẠO KHOẢN THU MỚI ==================== -->
-  <div class="sheet-backdrop" id="sheetCreateQr" onclick="if(event.target===this)closeSheet('sheetCreateQr')">
-    <div class="sheet-box">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <h3 class="sheet-title">Tạo khoản thu mới</h3>
-        <button class="circle-btn" onclick="closeSheet('sheetCreateQr')" id="xCreateQr"></button>
-      </div>
-      <div class="field">
-        <label>Chọn nhanh từ danh bạ</label>
-        <div class="chip-wrap" id="createMemberChips"></div>
-      </div>
-      <div class="field">
-        <label>Tên người chuyển</label>
-        <input id="inSender" placeholder="VD: Nguyễn Đình Anh">
-      </div>
-      <div class="field">
-        <label>Số tiền (VNĐ)</label>
-        <input id="inAmount" type="number" inputmode="numeric" placeholder="50000">
-        <div class="chip-wrap">
-          <div class="chip" onclick="document.getElementById('inAmount').value=25000">25k</div>
-          <div class="chip" onclick="document.getElementById('inAmount').value=30000">30k</div>
-          <div class="chip" onclick="document.getElementById('inAmount').value=40000">40k</div>
-          <div class="chip" onclick="document.getElementById('inAmount').value=50000">50k</div>
-          <div class="chip" onclick="document.getElementById('inAmount').value=100000">100k</div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Ghi chú</label>
-          <input id="inNote" placeholder="VD: Cầu lông 06/12">
-        </div>
-        <div class="field">
-          <label>Mã nội dung (tùy chọn)</label>
-          <input id="inCode" placeholder="Tự động">
-        </div>
-      </div>
-      <div style="margin-bottom:14px;">
-        <label class="check-row">
-          <input type="checkbox" id="inAutoCode" checked>
-          Tự gắn mã định danh (TT...) để SePay tự khớp 100%
-        </label>
-      </div>
-      <button id="btnSubmitCreate" class="btn btn-blue" style="width:100%;" onclick="submitCreateOrder()">Tạo đơn & Hiện mã QR</button>
+  <!-- Gửi tin nhắn -->
+  <div class="backdrop" id="sheetMsg">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+      <div class="sheet-head"><div class="grow"><h3 id="msgTitle"></h3><div class="sub">Sửa được trước khi gửi</div></div><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body"><textarea class="msg" id="msgText" aria-label="Nội dung tin nhắn"></textarea></div>
+      <div class="sheet-foot two"><button class="btn" data-act="msgshare">Chia sẻ</button><button class="btn primary" data-act="msgcopy">Sao chép</button></div>
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: QR NHẬN NHANH ==================== -->
-  <div class="sheet-backdrop" id="sheetQuickQr" onclick="if(event.target===this)closeSheet('sheetQuickQr')">
-    <div class="sheet-box">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <h3 class="sheet-title">Mã QR Nhận Tiền Nhanh</h3>
-        <button class="circle-btn" onclick="closeSheet('sheetQuickQr')" id="xQuickQr"></button>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Số tiền (VNĐ)</label>
-          <input id="qAmt" type="number" inputmode="numeric" placeholder="Để trống = tự nhập" oninput="updateQuickQr()">
-        </div>
-        <div class="field">
-          <label>Nội dung chuyển khoản</label>
-          <input id="qDes" placeholder="VD: Tra tien nuoc" oninput="updateQuickQr()">
-        </div>
-      </div>
-      <div class="chip-wrap" style="margin-bottom:8px;">
-        <div class="chip" onclick="setQuickAmt(0)">Tự nhập</div>
-        <div class="chip" onclick="setQuickAmt(20000)">20k</div>
-        <div class="chip" onclick="setQuickAmt(30000)">30k</div>
-        <div class="chip" onclick="setQuickAmt(50000)">50k</div>
-        <div class="chip" onclick="setQuickAmt(100000)">100k</div>
-      </div>
-      <div class="qr-stage">
-        <img id="quickQrImg" src="" alt="Quick VietQR">
-        <div style="font-size:12px;color:var(--ink-secondary);margin-top:8px" id="quickAccSub">MBBank • 1115868686</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn btn-gray" onclick="copyBankAcc()">Copy số TK</button>
-        <button class="btn btn-blue" onclick="shareQuickQr()">Chia sẻ QR</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SHEET 4: GHI BUỔI CẦU LÔNG ==================== -->
-  <div class="sheet-backdrop" id="sheetAddCl" onclick="if(event.target===this)closeSheet('sheetAddCl')">
-    <div class="sheet-box">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <h3 class="sheet-title">Ghi nhận buổi cầu lông</h3>
-        <button class="circle-btn" onclick="closeSheet('sheetAddCl')" id="xAddCl"></button>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Ngày đánh (DD/MM/YYYY)</label><input id="clDate"></div>
-        <div class="field"><label>Sân cầu lông</label><input id="clNote" placeholder="VD: US Trịnh Văn Bô"></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Tiền sân (VNĐ)</label><input id="clCourt" type="number" inputmode="numeric" value="80000" oninput="calcClPreview()"></div>
-        <div class="field"><label>Giá 1 ống cầu</label><input id="clTube" type="number" inputmode="numeric" value="310000" oninput="calcClPreview()"></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Số quả cầu dùng</label><input id="clShuttles" type="number" inputmode="numeric" value="3" oninput="calcClPreview()"></div>
-        <div class="field"><label>Số người tham gia</label><input id="clPlayers" type="number" inputmode="numeric" value="5" oninput="calcClPreview()"></div>
-      </div>
-      <div id="clPreviewCard" style="background:var(--green-soft);border-radius:12px;padding:11px 13px;margin-bottom:14px;"></div>
-      <button id="btnSaveCl" class="btn btn-green" style="width:100%;" onclick="submitAddSession()">Lưu vào Google Sheet</button>
-    </div>
-  </div>
-
-  <!-- ==================== SHEET 5: CHIA TIỀN SÂN THÔNG MINH ==================== -->
-  <div class="sheet-backdrop" id="sheetSplit" onclick="if(event.target===this)closeSheet('sheetSplit')">
-    <div class="sheet-box">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <div>
-          <h3 class="sheet-title" id="spTitle">Chia tiền buổi đánh</h3>
-          <div class="row-sub" id="spSub"></div>
-        </div>
-        <button class="circle-btn" onclick="closeSheet('sheetSplit')" id="xSplit"></button>
-      </div>
-
-      <div class="seg-control" style="margin-bottom:10px;">
-        <div class="seg-tab active" id="spModeSheet" onclick="setSplitMode('sheet', this)">Đơn giá theo Sheet</div>
-        <div class="seg-tab" id="spModeSelected" onclick="setSplitMode('selected', this)">Chia đều người chọn</div>
-      </div>
-
-      <div class="field">
-        <label>Chạm chọn người đánh buổi này:</label>
-        <div class="chip-wrap" id="spChips"></div>
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:12px;">
-        <input id="spNewName" placeholder="Thêm tên người ngoài danh bạ..." style="flex:1;height:38px;padding:0 11px;border-radius:10px;border:0.5px solid var(--separator);background:var(--surface-secondary);font-size:15px;outline:none;">
-        <button class="btn btn-gray" style="height:38px;padding:0 12px;" onclick="addSplitGuest()">+ Thêm</button>
-      </div>
-
-      <div id="spPlayerList"></div>
-
-      <div style="background:var(--surface-secondary);border:0.5px solid var(--separator);border-radius:13px;padding:11px 13px;margin:10px 0;">
-        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">
-          <span style="color:var(--ink-secondary)">Tổng chi phí buổi đánh:</span>
-          <b class="tabular" id="spTotalSession">0 đ</b>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;">
-          <span style="color:var(--ink-secondary)">Tạo QR thu (<b id="spPushCnt">0</b> bạn):</span>
-          <b class="tabular" style="color:var(--blue)" id="spTotalPush">0 đ</b>
-        </div>
-        <div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--separator);">
-          <label class="check-row">
-            <input type="checkbox" id="spUseCode" checked>
-            Tự gắn mã nội dung (CL...) để SePay tự động khớp
-          </label>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:8px;">
-        <button class="btn btn-gray" onclick="copySplitMessage()">Copy gửi nhóm</button>
-        <button id="btnPushSplit" class="btn btn-blue" onclick="pushSplitOrders()">Đẩy sang Thu tiền</button>
+  <!-- Gán giao dịch -->
+  <div class="backdrop" id="sheetMatch">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtTitle">
+      <div class="sheet-head"><div class="grow"><h3 id="mtTitle"></h3><div class="sub wrap" id="mtSub"></div></div><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
+      <div class="sheet-body">
+        <p class="note">Chọn khoản được trả bằng giao dịch này. Sheet chỉ đổi trạng thái khoản thu, còn dấu "đã gán" được nhớ trên máy này.</p>
+        <div class="group" id="mtList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_QR_URL = "https://script.google.com/macros/s/AKfycbyMLD69f6DLQzPOClH_DxH4_Dj0oMfUo23iKhcdDw-JrfimOjOiJhddfs5PMZJ0DS_kMA/exec";
-    const DEFAULT_CL_URL = "https://script.google.com/macros/s/AKfycbx3cz3SBwDBi_fhnZBD6KPNHoalU7vkExDGmUoFtsqsF8NhcE9r1lZ7Xwr3SVIPT3b10g/exec";
+  "use strict";
+  const DEFAULT_QR_URL = "https://script.google.com/macros/s/AKfycbyMLD69f6DLQzPOClH_DxH4_Dj0oMfUo23iKhcdDw-JrfimOjOiJhddfs5PMZJ0DS_kMA/exec";
+  const DEFAULT_CL_URL = "https://script.google.com/macros/s/AKfycbx3cz3SBwDBi_fhnZBD6KPNHoalU7vkExDGmUoFtsqsF8NhcE9r1lZ7Xwr3SVIPT3b10g/exec";
+  const DEFAULT_MEMBERS = [
+    "Phùng Phú Bôn", "Nguyễn Đình Anh", "Nguyễn Ngọc Hiếu",
+    "Nguyễn Thuỳ Linh", "Đỗ Thanh Quyền", "Hoàng Anh Thư",
+    "Phạm Đức Lộc", "Phạm Đức Chung", "Phùng Anh Đào",
+    "Tạ Thị Dung", "Nguyễn Thu Hà"
+  ];
+  const DONE = "Thành công";
 
-    const DEFAULT_MEMBERS = [
-      "Phùng Phú Bôn", "Nguyễn Đình Anh", "Nguyễn Ngọc Hiếu",
-      "Nguyễn Thuỳ Linh", "Đỗ Thanh Quyền", "Hoàng Anh Thư",
-      "Phạm Đức Lộc", "Phạm Đức Chung", "Phùng Anh Đào",
-      "Tạ Thị Dung", "Nguyễn Thu Hà"
-    ];
+  const ICONS = {
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h.01"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
+    share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>',
+    check: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/>',
+    wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    shuttle: '<path d="M9.5 14.5 4 9l2.5-6 6 5.5M14.5 9.5 20 15l-2.5 6-6-5.5M7.5 12.5l5-5M6 16a3 3 0 1 0 4.2 4.2L12 18.4 7.6 14 6 16ZM11 6l7 7M14 4l6 6"/>',
+    receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM8 8h8M8 12h8M8 16h4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+  };
+  const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
-    /* Hand-crafted 24x24 SF-style Vector SVG Icons */
-    const SVG = {
-      wallet: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
-      shuttlecock: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5 4 9l2.5-6 6 5.5"/><path d="M14.5 9.5 20 15l-2.5 6-6-5.5"/><path d="M7.5 12.5 12.5 7.5"/><path d="M6 16a3 3 0 1 0 4.2 4.2L12 18.4 7.6 14 6 16Z"/><path d="m11 6 7 7"/><path d="m14 4 6 6"/></svg>',
-      activity: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>',
-      settings: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-      qr: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h.01"/></svg>',
-      plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-      refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
-      share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
-      search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>',
-      close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
-    };
+  /* ---------- Tiện ích ---------- */
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, fallback = null) { try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch (e) { return fallback; } },
+    json(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const str = v => String(v ?? "").trim();
+  const fmt = n => Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const plain = s => str(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  const sum = (arr, f) => arr.reduce((t, x) => t + f(x), 0);
+  const initials = name => str(name).split(/\s+/).slice(-2).map(w => w[0] || "").join("").toUpperCase();
+  const money = el => Number(el.value.replace(/\D/g, "")) || 0;
+  const setMoney = (el, v) => { el.value = v ? Number(v).toLocaleString("vi-VN") : ""; };
+  const hhmm = t => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const isDone = o => o.status === DONE;
+  const nameOf = o => o.sender || o.code || "Khoản thu";
+  const paidAmt = o => o.received || o.amount;
 
-    function getSavedMembers() {
-      try {
-        const raw = localStorage.getItem("bon_members_v2");
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr) && arr.length) return arr;
-        }
-      } catch (e) {}
-      return [...DEFAULT_MEMBERS];
+  function shortName(name) {
+    const cut = n => n.split(/\s+/).slice(-2).join(" ");
+    return state.members.filter(m => cut(m) === cut(name)).length > 1 ? name : cut(name);
+  }
+
+  function formatDMY(val) {
+    const s = str(val);
+    if (!s) return "";
+    let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return `${m[1].padStart(2, "0")}/${m[2].padStart(2, "0")}/${m[3]}`;
+    m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+    return s.replace(/\s*\d{1,2}:\d{2}(:\d{2})?.*$/, "").trim();
+  }
+
+  const qrImage = (amount, des) => `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${amount}${des ? `&des=${encodeURIComponent(des)}` : ""}&template=compact`;
+  const orderQr = o => o.qrUrl || qrImage(o.amount, o.code);
+
+  /* ---------- Trạng thái ---------- */
+  const savedMembers = store.json("bon_members_v2", null);
+  const state = {
+    tab: "qr",
+    qrUrl: store.get("bon_qr_url") || DEFAULT_QR_URL,
+    clUrl: store.get("bon_cl_url") || DEFAULT_CL_URL,
+    bank: "MBBank",
+    acc: "1115868686",
+    orders: [], history: [], sessions: [], summary: {}, quyCach: 12,
+    hasQr: false, hasCl: false,
+    syncedAt: 0,
+    qrFilter: "wait",
+    qrGroup: store.get("bon_group", "person"),
+    hisFilter: "all",
+    members: Array.isArray(savedMembers) && savedMembers.length ? savedMembers : [...DEFAULT_MEMBERS],
+    detail: null,
+    split: null,
+    busy: false
+  };
+
+  /* ---------- Thông báo, sao chép, bảng trượt ---------- */
+  let toastTimer;
+  function toast(msg, { error = false, action = null, label = "" } = {}) {
+    const el = $("toast");
+    el.className = "toast show" + (error ? " err" : "");
+    el.innerHTML = `<span>${esc(msg)}</span>`;
+    if (action) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => { el.className = "toast"; action(); };
+      el.appendChild(b);
     }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = "toast"; }, error || action ? 5000 : 2600);
+  }
 
-    let state = {
-      tab: "qr",
-      qrUrl: localStorage.getItem("bon_qr_url") || DEFAULT_QR_URL,
-      clUrl: localStorage.getItem("bon_cl_url") || DEFAULT_CL_URL,
-      bank: "MBBank",
-      acc: "1115868686",
-      orders: [],
-      history: [],
-      sessions: [],
-      quyCach: 12,
-      qrFilter: "wait",
-      qrGroup: "order",
-      hisFilter: "all",
-      members: getSavedMembers(),
-      detailItem: null,
-      splitSession: null,
-      splitMode: "sheet",
-      splitList: [],
-      busy: false
-    };
-
-    function initIcons() {
-      document.getElementById("navIcoQr").innerHTML = SVG.wallet;
-      document.getElementById("navIcoCl").innerHTML = SVG.shuttlecock;
-      document.getElementById("navIcoHis").innerHTML = SVG.activity;
-      document.getElementById("navIcoTools").innerHTML = SVG.settings;
-
-      document.getElementById("icoTopQr").innerHTML = SVG.qr;
-      document.getElementById("icoTopRefresh").innerHTML = SVG.refresh;
-      document.getElementById("icoTopPlus").innerHTML = SVG.plus;
-
-      document.getElementById("dockNewQr").innerHTML = SVG.plus;
-      document.getElementById("dockFastQr").innerHTML = SVG.qr;
-      document.getElementById("dockCopyList").innerHTML = SVG.share;
-      document.getElementById("icoSearch").innerHTML = SVG.search;
-
-      ["xOrderDetail", "xCreateQr", "xQuickQr", "xAddCl", "xSplit"].forEach(id => {
-        document.getElementById(id).innerHTML = SVG.close;
-      });
-    }
-
-    window.addEventListener("scroll", () => {
-      document.getElementById("navBar").classList.toggle("scrolled", window.scrollY > 18);
-    }, { passive: true });
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
-    }
-
-    function fmt(n) {
-      return Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    /* Format any date string/timestamp strictly into DD/MM/YYYY without time or timezone */
-    function formatDMY(val) {
-      const s = String(val || "").trim();
-      if (!s) return "";
-
-      // Already DD/MM/YYYY or D/M/YYYY (possibly followed by time)
-      const dmyMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      if (dmyMatch) {
-        return `${dmyMatch[1].padStart(2, "0")}/${dmyMatch[2].padStart(2, "0")}/${dmyMatch[3]}`;
-      }
-
-      // Pure YYYY-MM-DD
-      const ymdPure = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (ymdPure) {
-        return `${ymdPure[3]}/${ymdPure[2]}/${ymdPure[1]}`;
-      }
-
-      // Full Date / ISO string (e.g. "Sun Dec 06 2026 00:00:00 GMT+0700 (Indochina Time)")
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) {
-        try {
-          return new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Ho_Chi_Minh",
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric"
-          }).format(parsed);
-        } catch (e) {
-          const dd = String(parsed.getDate()).padStart(2, "0");
-          const mm = String(parsed.getMonth() + 1).padStart(2, "0");
-          return `${dd}/${mm}/${parsed.getFullYear()}`;
-        }
-      }
-
-      return s.replace(/\s*\d{1,2}:\d{2}(:\d{2})?.*$/, "").trim();
-    }
-
-    function copyText(txt, okMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
-      } else {
-        fallbackCopy(txt, okMsg);
-      }
-    }
-
-    function fallbackCopy(txt, okMsg) {
+  async function copyText(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
       const ta = document.createElement("textarea");
-      ta.value = txt;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast(okMsg);
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) return toast("Máy không cho sao chép. Hãy chọn và chép tay.", { error: true });
     }
+    toast(okMsg);
+  }
 
-    function openSheet(id) { document.getElementById(id).classList.add("open"); }
-    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+  async function share(data, fallbackText, fallbackMsg) {
+    if (navigator.share) {
+      try { await navigator.share(data); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    copyText(fallbackText, fallbackMsg);
+  }
 
-    function switchTab(tab, el) {
-      state.tab = tab;
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + tab).classList.add("active");
-      document.querySelectorAll(".tab-item").forEach(t => t.classList.remove("active", "cl-active"));
-      el.classList.add("active");
-      if (tab === "cl") el.classList.add("cl-active");
+  function openSheet(id) {
+    document.querySelectorAll(".backdrop.open").forEach(s => { if (s.id !== id) closeSheet(s.id); });
+    $(id).classList.add("open");
+    document.body.classList.add("locked");
+    const body = $(id).querySelector(".sheet-body");
+    if (body) body.scrollTop = 0;
+  }
+  function closeSheet(id) {
+    $(id).classList.remove("open");
+    if (id === "sheetDetail") { stopWatch(); state.detail = null; }
+    if (!document.querySelector(".backdrop.open")) document.body.classList.remove("locked");
+  }
 
-      const meta = {
-        qr: ["Thu tiền", "Quản lý khoản thu & đối soát SePay"],
-        cl: ["Cầu lông", "Sổ chi phí sân cầu & chia tiền nhóm"],
-        his: ["Biến động", "Lịch sử giao dịch nhận tiền tự động"],
-        tools: ["Cài đặt", "Tài khoản ngân hàng, danh bạ & kết nối"]
-      };
-      document.getElementById("largeTitle").textContent = meta[tab][0];
-      document.getElementById("compactTitle").textContent = meta[tab][0];
-      document.getElementById("largeSub").textContent = meta[tab][1];
+  /* ---------- Tải dữ liệu ---------- */
+  function setSync(mode, label) {
+    $("syncDot").className = "dot" + (mode === "ok" ? "" : " " + mode);
+    $("syncText").textContent = label;
+  }
 
-      const plusBtn = document.getElementById("icoTopPlus");
-      if (tab === "cl") {
-        plusBtn.style.display = "inline-flex";
-        plusBtn.className = "circle-btn accent-green";
-      } else if (tab === "qr") {
-        plusBtn.style.display = "inline-flex";
-        plusBtn.className = "circle-btn accent";
+  async function getJson(url) {
+    const res = await fetch(url, { redirect: "follow" });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Script trả về lỗi");
+    return data;
+  }
+  async function post(url, body) {
+    const res = await fetch(url, { method: "POST", redirect: "follow", body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!data.ok) { const e = new Error(data.error || "Script không ghi được"); e.fromServer = true; throw e; }
+    return data;
+  }
+
+  function applyQr(data) {
+    state.orders = (data.orders || []).map(o => ({ ...o, sender: str(o.sender), note: str(o.note), code: str(o.code), amount: Number(o.amount) || 0, received: Number(o.received) || 0 }));
+    state.history = (data.history || []).map(h => ({ ...h, amount: Number(h.amount) || 0, content: str(h.content), time: str(h.time), result: str(h.result), matchedCode: str(h.matchedCode) }));
+    if (data.config) {
+      state.bank = data.config.bank || state.bank;
+      state.acc = String(data.config.acc || state.acc);
+    }
+    state.hasQr = true;
+    $("cfgAcc").textContent = `${state.bank} ${state.acc}`;
+    renderQr();
+    renderHistory();
+    if (state.hasCl) renderCl();
+  }
+  function applyCl(data) {
+    state.sessions = data.sessions || [];
+    state.summary = data.summary || {};
+    state.quyCach = Number(data.quyCach) || 12;
+    state.hasCl = true;
+    renderCl();
+  }
+
+  // Chỉ nhận câu trả lời mới nhất, tránh dữ liệu cũ đè dữ liệu mới.
+  let qrSeq = 0, qrApplied = 0, clSeq = 0, clApplied = 0;
+  async function loadQr() {
+    const seq = ++qrSeq, url = state.qrUrl;
+    const data = await getJson(url + "?action=getData");
+    if (seq > qrApplied) {
+      qrApplied = seq;
+      applyQr(data);
+      store.set("bon_cache_qr", { url, at: Date.now(), data });
+    }
+  }
+  async function loadCl() {
+    const seq = ++clSeq, url = state.clUrl;
+    const data = await getJson(url);
+    if (seq > clApplied) {
+      clApplied = seq;
+      applyCl(data);
+      store.set("bon_cache_cl", { url, at: Date.now(), data });
+    }
+  }
+
+  function showLoadError(listId, e) {
+    $(listId).innerHTML = `<div class="${listId === "clList" ? "group " : ""}empty">Chưa tải được dữ liệu (${esc(e.message)}).<br>Kiểm tra mạng hoặc URL script trong Cài đặt.<br><button class="btn soft small" data-act="refresh">Thử lại</button></div>`;
+  }
+
+  let refreshing = null;
+  function refreshAll() {
+    if (refreshing) return refreshing;
+    setSync("loading", "Đang tải");
+    refreshing = Promise.allSettled([loadQr(), loadCl()]).then(([a, b]) => {
+      if (a.status === "rejected" && !state.hasQr) { showLoadError("qrList", a.reason); showLoadError("hisList", a.reason); $("wWho").textContent = "Chưa tải được dữ liệu"; }
+      if (b.status === "rejected" && !state.hasCl) showLoadError("clList", b.reason);
+      const ok = a.status === "fulfilled" && b.status === "fulfilled";
+      if (ok) {
+        state.syncedAt = Date.now();
+        setSync("ok", hhmm(state.syncedAt));
+        $("staleBanner").hidden = true;
       } else {
-        plusBtn.style.display = "none";
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function onTopPlus() {
-      if (state.tab === "cl") openAddSession();
-      else openCreateQr();
-    }
-
-    function setSync(mode, label) {
-      const dot = document.getElementById("syncDot");
-      dot.className = "sync-dot" + (mode === "loading" ? " loading" : mode === "err" ? " err" : "");
-      document.getElementById("syncText").textContent = label;
-    }
-
-    async function refreshAll() {
-      setSync("loading", "Đang đồng bộ");
-      const [a, b] = await Promise.all([loadQrData(), loadClData()]);
-      const hhmm = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-      if (a && b) setSync("ok", "Cập nhật " + hhmm);
-      else setSync("err", "Lỗi đồng bộ");
-    }
-
-    async function loadQrData() {
-      try {
-        const res = await fetch(state.qrUrl + "?action=getData", { redirect: "follow" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Lỗi Script QR");
-        state.orders = data.orders || [];
-        state.history = data.history || [];
-        if (data.config) {
-          state.bank = data.config.bank || "MBBank";
-          state.acc = data.config.acc || "1115868686";
-          document.getElementById("cfgAccDisplay").textContent = `${state.bank} • ${state.acc}`;
+        setSync("err", "Lỗi tải");
+        const qrFailed = a.status === "rejected";
+        const cached = store.json(qrFailed ? "bon_cache_qr" : "bon_cache_cl", null);
+        if (cached && (qrFailed ? state.hasQr : state.hasCl)) {
+          $("staleText").textContent = `${qrFailed ? "Khoản thu" : "Cầu lông"}: đang xem dữ liệu lúc ${hhmm(cached.at)} ngày ${formatDMY(new Date(cached.at).toISOString())}`;
+          $("staleBanner").hidden = false;
         }
-        renderQr();
-        renderHistory();
-        return true;
-      } catch (e) {
-        document.getElementById("qrList").innerHTML = `<div class="empty-box">Không tải được dữ liệu QR (${esc(e.message)})</div>`;
-        return false;
       }
+    }).finally(() => { refreshing = null; });
+    return refreshing;
+  }
+
+  /* ---------- Thu tiền ---------- */
+  function renderQr() {
+    const wait = state.orders.filter(o => !isDone(o));
+    const done = state.orders.filter(isDone);
+    const owed = sum(wait, o => o.amount);
+    const got = sum(done, paidAmt);
+    const people = new Set(wait.map(nameOf)).size;
+
+    $("wWait").textContent = fmt(owed);
+    $("wWho").textContent = wait.length ? `${people} người chưa chuyển, ${wait.length} khoản` : "Mọi người đã chuyển đủ";
+    $("wOk").textContent = `Đã thu ${fmt(got)}`;
+    $("wCount").textContent = `${done.length}/${state.orders.length} khoản`;
+    $("wBar").style.width = (got + owed ? Math.round(got / (got + owed) * 100) : 0) + "%";
+    $("cntWait").textContent = wait.length;
+    $("cntDone").textContent = done.length;
+    $("badgeQr").textContent = wait.length;
+    $("badgeQr").hidden = !wait.length;
+    document.querySelectorAll("#qrGroup button").forEach(b => b.classList.toggle("on", b.dataset.v === state.qrGroup));
+
+    const q = plain($("qrSearch").value);
+    let list = state.qrFilter === "wait" ? wait : state.qrFilter === "done" ? done : state.orders;
+    if (q) list = list.filter(o => plain(`${o.sender} ${o.note} ${o.code}`).includes(q));
+
+    if (!list.length) {
+      const msg = q ? "Không tìm thấy khoản nào khớp." : state.qrFilter === "wait" ? "Không còn ai nợ. Bấm “Tạo khoản thu” khi cần thu tiếp." : "Chưa có khoản nào trong mục này.";
+      $("qrList").innerHTML = `<div class="empty">${msg}</div>`;
+      return;
     }
+    $("qrList").innerHTML = state.qrGroup === "person" ? personRows(list) : list.map(orderRow).join("");
+  }
 
-    async function loadClData() {
-      try {
-        const res = await fetch(state.clUrl, { redirect: "follow" });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Lỗi Script Cầu lông");
-        state.sessions = data.sessions || [];
-        state.quyCach = data.quyCach || 12;
-        document.getElementById("clAvg").textContent = fmt(data.summary.avgPerPerson);
-        document.getElementById("clTotal").textContent = fmt(data.summary.totalCost);
-        document.getElementById("clSpecBadge").textContent = state.quyCach + " quả/ống";
-        document.getElementById("clMetaStats").textContent = `${data.summary.totalSessions} buổi • ${data.summary.totalShuttles || 0} quả`;
-        renderCl();
-        return true;
-      } catch (e) {
-        document.getElementById("clList").innerHTML = `<div class="empty-box">Không tải được dữ liệu Cầu lông (${esc(e.message)})</div>`;
-        return false;
-      }
+  const settleBtn = o => `<button class="settle" data-act="quicksettle" data-row="${o.rowIndex}" aria-label="Xác nhận ${esc(nameOf(o))} đã trả ${fmt(o.amount)}">Thu</button>`;
+  const codePill = o => o.code ? `<span class="code">${esc(o.code)}</span> ` : "";
+
+  function orderRow(o) {
+    const d = isDone(o);
+    return `<div class="row" data-act="order" data-row="${o.rowIndex}" role="button" tabindex="0">
+      <span class="ava ${d ? "done" : ""}">${esc(initials(nameOf(o)))}</span>
+      <div class="grow"><div class="title">${esc(nameOf(o))}</div><div class="sub">${codePill(o)}${esc(o.note || "Chuyển khoản")}</div></div>
+      <div class="end"><div class="amt num">${fmt(d ? paidAmt(o) : o.amount)}</div><div class="st ${d ? "paid" : "owe"}">${d ? "Đã thu" : "Chờ thu"}</div></div>
+      ${d ? "" : settleBtn(o)}
+    </div>`;
+  }
+
+  function personRows(list) {
+    const map = new Map();
+    list.forEach(o => { const k = nameOf(o); if (!map.has(k)) map.set(k, []); map.get(k).push(o); });
+    const groups = [...map].map(([name, items]) => {
+      const pending = items.filter(o => !isDone(o));
+      return { name, items, pending, total: pending.length ? sum(pending, o => o.amount) : sum(items, paidAmt) };
+    }).sort((a, b) => (!!b.pending.length - !!a.pending.length) || b.total - a.total);
+
+    return groups.map(g => {
+      const d = !g.pending.length;
+      const shown = d ? g.items : g.pending;
+      const notes = shown.map(o => o.note || o.code).filter(Boolean).join(", ");
+      const one = g.pending.length === 1 ? g.pending[0] : null;
+      return `<div class="row" data-act="person" data-name="${esc(g.name)}" role="button" tabindex="0">
+        <span class="ava ${d ? "done" : ""}">${esc(initials(g.name))}</span>
+        <div class="grow"><div class="title">${esc(g.name)}</div><div class="sub">${esc(notes || "Chuyển khoản")}</div></div>
+        <div class="end"><div class="amt num">${fmt(g.total)}</div><div class="st ${d ? "paid" : "owe"}">${d ? "Đã thu" : g.pending.length > 1 ? `${g.pending.length} khoản` : "Chờ thu"}</div></div>
+        ${one ? settleBtn(one) : d ? "" : `<button class="settle" data-act="person" data-name="${esc(g.name)}" aria-label="Mở mã QR gộp">QR</button>`}
+      </div>`;
+    }).join("");
+  }
+
+  /* ---------- Ghi nhận đã thu / xóa: đọc lại Sheet trước, tránh ghi nhầm dòng ---------- */
+  const sameOrder = (a, b) => a.sender === b.sender && a.code === b.code && a.note === b.note && a.amount === b.amount;
+  function findOrder(item, pendingOnly) {
+    const pool = state.orders.filter(o => !pendingOnly || !isDone(o));
+    const hits = pool.filter(o => sameOrder(o, item));
+    const hit = hits.find(o => o.rowIndex === item.rowIndex) || hits[hits.length - 1];
+    if (hit) return hit;
+    // Khoản vừa tạo: Script có thể chỉnh ghi chú, nên so theo tên và mã (hoặc số tiền).
+    return item.fresh ? pool.filter(o => o.sender === item.sender && (item.code ? o.code === item.code : o.amount === item.amount)).pop() : undefined;
+  }
+  const exactRow = item => state.orders.find(o => o.rowIndex === item.rowIndex && sameOrder(o, item));
+
+  const refuse = msg => Object.assign(new Error(msg), { fromServer: true });
+
+  async function withLock(fn) {
+    if (state.busy) { toast("Đang xử lý việc trước, chờ một chút"); return false; }
+    state.busy = true;
+    try { await fn(); return true; }
+    catch (e) {
+      toast(e.fromServer ? `Không ghi được: ${e.message}` : "Mất kết nối. Hãy kiểm tra danh sách trước khi bấm lại.", { error: true });
+      if (!e.fromServer) refreshAll();
+      return false;
     }
+    finally { state.busy = false; }
+  }
 
-    /* ==================== RENDER TAB 1: THU TIỀN ==================== */
-    function setQrFilter(f, el) {
-      state.qrFilter = f;
-      document.querySelectorAll("#view-qr .seg-tab").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
-      renderQr();
-    }
+  async function markPaid(item, amount) {
+    await loadQr();
+    const row = exactRow(item);
+    if (row && isDone(row)) throw refuse("khoản này đã được ghi là đã thu");
+    const o = row || findOrder(item, true);
+    if (!o) throw refuse("khoản này đã thay đổi trên Sheet, hãy xem lại danh sách");
+    await post(state.qrUrl, { source: "webapp", action: "markSuccess", rowIndex: o.rowIndex, receivedAmount: amount ?? o.amount });
+    await loadQr().catch(() => {});
+  }
 
-    function setQrGroup(mode) {
-      state.qrGroup = mode;
-      document.getElementById("grpOrderBtn").classList.toggle("active", mode === "order");
-      document.getElementById("grpPersonBtn").classList.toggle("active", mode === "person");
-      renderQr();
-    }
+  // Nút "Thu" cần chạm 2 lần để không ghi nhầm khi đang cuộn.
+  function armed(btn, label) {
+    if (btn.classList.contains("arm")) return true;
+    const old = btn.innerHTML;
+    btn.classList.add("arm");
+    btn.innerHTML = label;
+    setTimeout(() => { if (btn.isConnected && !btn.disabled) { btn.classList.remove("arm"); btn.innerHTML = old; } }, 3500);
+    return false;
+  }
 
-    function renderQr() {
-      const q = document.getElementById("qrSearch").value.trim().toLowerCase();
-      const waitAll = state.orders.filter(o => o.status !== "Thành công");
-      const doneAll = state.orders.filter(o => o.status === "Thành công");
+  async function quickSettle(btn) {
+    const o = state.orders.find(x => String(x.rowIndex) === btn.dataset.row);
+    if (!o || !armed(btn, "Chắc chứ?")) return;
+    btn.disabled = true;
+    btn.textContent = "Đang ghi";
+    const item = { ...o };
+    if (await withLock(() => markPaid(item))) toast(`Đã thu ${fmt(item.amount)} của ${nameOf(item)}`);
+    renderQr();
+  }
 
-      const sumOk = doneAll.reduce((s, o) => s + (o.received || o.amount), 0);
-      const sumWait = waitAll.reduce((s, o) => s + o.amount, 0);
-      const total = state.orders.length;
-      const pct = total ? Math.round((doneAll.length / total) * 100) : 0;
+  /* ---------- Chi tiết khoản thu ---------- */
+  function openDetail(items) {
+    state.detail = { items: items.map(o => ({ ...o })), blob: null };
+    renderDetail();
+    openSheet("sheetDetail");
+    if (state.detail.items.some(o => !isDone(o))) startWatch();
+  }
 
-      document.getElementById("wWait").textContent = fmt(sumWait);
-      document.getElementById("wOk").textContent = fmt(sumOk);
-      document.getElementById("wCount").textContent = `${doneAll.length} / ${total} đơn`;
-      document.getElementById("wPct").textContent = `${pct}% hoàn tất`;
-      document.getElementById("wBar").style.width = pct + "%";
-      document.getElementById("cntWait").textContent = waitAll.length;
-      document.getElementById("cntDone").textContent = doneAll.length;
+  function openPerson(name) {
+    const all = state.orders.filter(o => nameOf(o) === name);
+    const pending = all.filter(o => !isDone(o));
+    // QR gộp chỉ tính các khoản CHƯA trả.
+    openDetail(pending.length ? pending : all);
+  }
 
-      let list = state.orders;
-      if (state.qrFilter === "wait") list = waitAll;
-      if (state.qrFilter === "done") list = doneAll;
-      if (q) {
-        list = list.filter(o =>
-          o.sender.toLowerCase().includes(q) ||
-          o.note.toLowerCase().includes(q) ||
-          o.code.toLowerCase().includes(q)
-        );
-      }
+  function detailInfo() {
+    const items = state.detail.items;
+    const pending = items.filter(o => !isDone(o));
+    const merged = items.length > 1;
+    const total = pending.length ? sum(pending, o => o.amount) : sum(items, paidAmt);
+    const codes = pending.map(o => o.code).filter(Boolean).join(" ");
+    const url = !pending.length ? "" : pending.length === 1 ? orderQr(pending[0]) : qrImage(total, codes);
+    return { items, pending, merged, total, codes, url, name: nameOf(items[0]) };
+  }
 
-      if (state.qrGroup === "person") {
-        document.getElementById("qrSecLabel").textContent = "Tổng hợp theo từng người";
-        renderGroupedByPerson(list);
-        return;
-      }
+  function renderDetail() {
+    const d = detailInfo();
+    const first = d.items[0];
+    $("dtTitle").textContent = d.name;
+    $("dtSub").textContent = d.merged ? `${d.items.length} khoản` : first.note || "Khoản thu";
 
-      document.getElementById("qrSecLabel").textContent = "Danh sách khoản thu";
-      if (!list.length) {
-        document.getElementById("qrList").innerHTML = `<div class="empty-box">Không có khoản thu nào trong mục này</div>`;
-        return;
-      }
-
-      document.getElementById("qrList").innerHTML = list.map(o => {
-        const isDone = o.status === "Thành công";
-        const name = o.sender || o.code || "Khoản thu";
-        const amt = isDone && o.received ? o.received : o.amount;
-        return `
-          <div class="ios-row" onclick="openOrderDetail(${o.rowIndex})">
-            <div class="status-strip ${isDone ? "done" : ""}"></div>
-            <div class="row-main">
-              <div class="row-title">${esc(name)}</div>
-              <div class="row-sub">
-                ${o.code ? `<span class="mono-pill">${esc(o.code)}</span> ` : ""}
-                ${esc(o.note || (isDone && o.receivedAt ? o.receivedAt : "Chuyển khoản"))}
-              </div>
-            </div>
-            <div class="row-right">
-              <div class="row-amt">
-                <div class="row-amt-val tabular" style="color:${isDone ? "var(--green-dark)" : "var(--ink)"}">${fmt(amt)}</div>
-                <div class="row-amt-st" style="color:${isDone ? "var(--green-dark)" : "var(--amber)"}">${isDone ? "Đã thu" : "Chờ thu"}</div>
-              </div>
-              ${!isDone ? `<button class="quick-settle-btn" onclick="event.stopPropagation(); quickSettle(${o.rowIndex})">Thu</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderGroupedByPerson(list) {
-      if (!list.length) {
-        document.getElementById("qrList").innerHTML = `<div class="empty-box">Không có dữ liệu để gom nhóm</div>`;
-        return;
-      }
-      const map = new Map();
-      list.forEach(o => {
-        const key = (o.sender || o.code || "Khác").trim();
-        if (!map.has(key)) map.set(key, { name: key, items: [], total: 0, allDone: true });
-        const g = map.get(key);
-        const isDone = o.status === "Thành công";
-        if (!isDone) g.allDone = false;
-        g.items.push(o);
-        g.total += (isDone && o.received ? o.received : o.amount);
-      });
-
-      const groups = Array.from(map.values()).sort((a, b) => (a.allDone === b.allDone ? b.total - a.total : a.allDone ? 1 : -1));
-      state._personGroups = groups;
-
-      document.getElementById("qrList").innerHTML = groups.map((g, idx) => {
-        const notes = g.items.map(x => x.note || x.code).filter(Boolean).join(", ");
-        return `
-          <div class="ios-row" onclick="openMergedPersonQr(${idx})">
-            <div class="status-strip ${g.allDone ? "done" : ""}"></div>
-            <div class="row-main">
-              <div class="row-title">${esc(g.name)} <span class="mono-pill">${g.items.length} khoản</span></div>
-              <div class="row-sub">${esc(notes || "Chạm để hiện QR gộp")}</div>
-            </div>
-            <div class="row-right">
-              <div class="row-amt">
-                <div class="row-amt-val tabular" style="color:${g.allDone ? "var(--green-dark)" : "var(--ink)"}">${fmt(g.total)}</div>
-                <div class="row-amt-st" style="color:${g.allDone ? "var(--green-dark)" : "var(--blue)"}">${g.allDone ? "Hoàn tất" : "QR gộp ›"}</div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openMergedPersonQr(idx) {
-      const g = state._personGroups && state._personGroups[idx];
-      if (!g) return;
-      const codes = g.items.filter(x => x.status !== "Thành công" && x.code).map(x => x.code).join(" ");
-      const desParam = codes ? `&des=${encodeURIComponent(codes)}` : "";
-      const qrUrl = `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${g.total}${desParam}&template=compact`;
-
-      state.detailItem = {
-        isMerged: true,
-        sender: g.name,
-        amount: g.total,
-        note: `${g.items.length} khoản gộp`,
-        code: codes,
-        qrUrl,
-        status: g.allDone ? "Thành công" : "Chờ thanh toán"
-      };
-      showOrderSheetData(state.detailItem);
-    }
-
-    /* ==================== ORDER DETAIL & ACTIONS ==================== */
-    function openOrderDetail(rowIndex) {
-      const o = state.orders.find(x => x.rowIndex === rowIndex);
-      if (!o) return;
-      state.detailItem = o;
-      showOrderSheetData(o);
-    }
-
-    function showOrderSheetData(o) {
-      const isDone = o.status === "Thành công";
-      document.getElementById("odTitle").textContent = o.sender || o.code || "Khoản thu";
-      document.getElementById("odSub").textContent = `${fmt(o.amount)}${o.note ? " • " + o.note : ""}`;
-      document.getElementById("odQrImg").src = o.qrUrl || `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${o.amount}&template=compact`;
-      document.getElementById("odCodeInfo").textContent = o.code ? `Nội dung CK: ${o.code}` : "Khớp tự động theo tên người chuyển";
-      document.getElementById("odBankInfo").textContent = `${state.bank} • ${state.acc}`;
-
-      document.getElementById("odPendingActions").style.display = isDone ? "none" : "block";
-      document.getElementById("odDeleteWrap").style.display = o.isMerged ? "none" : "block";
-      document.getElementById("odConfirmAmt").value = o.amount;
-      openSheet("sheetOrderDetail");
-    }
-
-    async function quickSettle(rowIndex) {
-      const o = state.orders.find(x => x.rowIndex === rowIndex);
-      if (!o || state.busy) return;
-      await executeSettleOrder(rowIndex, o.amount);
-    }
-
-    async function confirmOrderFromDetail() {
-      if (!state.detailItem || state.detailItem.isMerged || state.busy) return;
-      const amt = Number(document.getElementById("odConfirmAmt").value) || state.detailItem.amount;
-      closeSheet("sheetOrderDetail");
-      await executeSettleOrder(state.detailItem.rowIndex, amt);
-    }
-
-    async function executeSettleOrder(rowIndex, receivedAmount) {
-      state.busy = true;
-      toast("Đang cập nhật & gửi ntfy...");
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ source: "webapp", action: "markSuccess", rowIndex, receivedAmount })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          toast("Đã xác nhận thu & gửi thông báo ntfy");
-          await loadQrData();
-        } else {
-          toast("Lỗi: " + (data.error || "Không cập nhật được"));
-        }
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    async function deleteOrderFromDetail() {
-      const o = state.detailItem;
-      if (!o || o.isMerged || state.busy) return;
-      if (!confirm(`Xóa khoản thu của ${o.sender || o.code} (${fmt(o.amount)})?`)) return;
-      state.busy = true;
-      closeSheet("sheetOrderDetail");
-      toast("Đang xóa khỏi Sheet...");
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ source: "webapp", action: "deleteOrder", rowIndex: o.rowIndex })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          toast("Đã xóa khoản thu");
-          await loadQrData();
-        } else {
-          toast("Lỗi xóa: " + (data.error || ""));
-        }
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    function copyOrderDetailRemind() {
-      const o = state.detailItem;
-      if (!o) return;
-      const nd = o.code ? `\nNội dung CK: ${o.code}` : "";
-      const txt = `Bạn ${o.sender} gửi mình ${fmt(o.amount)}${o.note ? " (" + o.note + ")" : ""} nhé.${nd}\nLink QR: ${o.qrUrl}`;
-      copyText(txt, "Đã copy tin nhắn nhắc + QR");
-    }
-
-    async function shareOrderDetailQr() {
-      const o = state.detailItem;
-      if (!o) return;
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `QR ${o.sender}`,
-            text: `Chuyển khoản ${fmt(o.amount)}${o.note ? " (" + o.note + ")" : ""}`,
-            url: o.qrUrl
-          });
-          return;
-        } catch (e) {}
-      }
-      copyOrderDetailRemind();
-    }
-
-    function copyAllPending() {
-      const pending = state.orders.filter(o => o.status !== "Thành công");
-      if (!pending.length) return toast("Tất cả đã chuyển khoản đủ");
-      const lines = pending.map((o, i) =>
-        `${i + 1}. ${o.sender || o.code}: ${fmt(o.amount)}${o.note ? " (" + o.note + ")" : ""}${o.code ? " - ND: " + o.code : ""}`
-      );
-      copyText(`Danh sách chưa chuyển khoản (${pending.length} người):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`, `Đã copy ${pending.length} người chưa đóng`);
-    }
-
-    /* ==================== CREATE ORDER ==================== */
-    function openCreateQr() {
-      document.getElementById("createMemberChips").innerHTML = state.members.map((m, i) =>
-        `<div class="chip" onclick="document.getElementById('inSender').value=state.members[${i}]">${esc(m)}</div>`
-      ).join("");
-      openSheet("sheetCreateQr");
-    }
-
-    async function submitCreateOrder() {
-      if (state.busy) return;
-      const sender = document.getElementById("inSender").value.trim();
-      const amount = Number(document.getElementById("inAmount").value);
-      const note = document.getElementById("inNote").value.trim();
-      const code = document.getElementById("inCode").value.trim();
-      const autoCode = document.getElementById("inAutoCode").checked;
-
-      if (!sender || !amount) return toast("Nhập tên và số tiền");
-      state.busy = true;
-      const btn = document.getElementById("btnSubmitCreate");
-      btn.disabled = true;
-      btn.textContent = "Đang tạo...";
-
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ source: "webapp", action: "createOrder", sender, amount, note, code, autoCode })
-        });
-        const data = await res.json();
-        closeSheet("sheetCreateQr");
-        if (data.ok) {
-          document.getElementById("inAmount").value = "";
-          document.getElementById("inCode").value = "";
-          state.detailItem = { sender, amount, note, code: data.code || code, qrUrl: data.qrUrl, status: "Chờ thanh toán", isMerged: true };
-          showOrderSheetData(state.detailItem);
-          loadQrData();
-        } else {
-          toast("Lỗi: " + (data.error || ""));
-        }
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Tạo đơn & Hiện mã QR";
-      }
-    }
-
-    /* ==================== QUICK QR ==================== */
-    function openQuickQr() {
-      document.getElementById("quickAccSub").textContent = `${state.bank} • ${state.acc}`;
-      updateQuickQr();
-      openSheet("sheetQuickQr");
-    }
-
-    function setQuickAmt(v) {
-      document.getElementById("qAmt").value = v || "";
-      updateQuickQr();
-    }
-
-    function updateQuickQr() {
-      const amt = Number(document.getElementById("qAmt").value) || 0;
-      const des = document.getElementById("qDes").value.trim();
-      const desParam = des ? `&des=${encodeURIComponent(des)}` : "";
-      const url = `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${amt}${desParam}&template=compact`;
-      document.getElementById("quickQrImg").src = url;
-      state._quickQrUrl = url;
-    }
-
-    async function shareQuickQr() {
-      if (navigator.share && state._quickQrUrl) {
-        try {
-          await navigator.share({ title: "QR Chuyển Khoản", url: state._quickQrUrl });
-          return;
-        } catch (e) {}
-      }
-      copyText(state._quickQrUrl || "", "Đã copy link ảnh QR");
-    }
-
-    function copyBankAcc() {
-      copyText(state.acc, `Đã copy STK ${state.acc} (${state.bank})`);
-    }
-
-    /* ==================== TAB 2: CẦU LÔNG & CHIA TIỀN ==================== */
-    function renderCl() {
-      if (!state.sessions.length) {
-        document.getElementById("clList").innerHTML = `<div class="ios-group"><div class="empty-box">Chưa có buổi cầu lông nào</div></div>`;
-        return;
-      }
-
-      document.getElementById("clList").innerHTML = state.sessions.map(s => {
-        const cleanDate = formatDMY(s.date);
-        return `
-          <div class="court-card">
-            <div class="court-top">
-              <div>
-                <div class="court-date-tag">${esc(cleanDate)} • ${s.players} người</div>
-                <div class="row-title">${esc(s.note || "Buổi đánh cầu lông")}</div>
-              </div>
-              <div class="row-amt">
-                <div class="row-amt-val tabular" style="color:var(--green-dark);font-size:17px">${fmt(s.perPerson)}</div>
-                <div class="row-sub">/ người</div>
-              </div>
-            </div>
-            <div class="court-grid">
-              <div>Tiền sân<b class="tabular">${fmt(s.courtFee)}</b></div>
-              <div>Cầu (${s.shuttles} quả)<b class="tabular">${fmt(s.shuttleFee)}</b></div>
-              <div>Tổng buổi<b class="tabular">${fmt(s.totalCost)}</b></div>
-            </div>
-            <div class="court-footer">
-              <button class="btn btn-soft-green" style="flex:1" onclick="openSplitSheet(${s.rowIndex})">Chia tiền & Tạo đơn QR</button>
-              <button class="btn btn-red-soft" style="padding:10px 12px" onclick="deleteSessionRow(${s.rowIndex}, '${esc(cleanDate)}')">Xóa</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openAddSession() {
-      const d = new Date();
-      document.getElementById("clDate").value = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
-      calcClPreview();
-      openSheet("sheetAddCl");
-    }
-
-    function calcClPreview() {
-      const court = Number(document.getElementById("clCourt").value) || 0;
-      const tube = Number(document.getElementById("clTube").value) || 310000;
-      const shuttles = Number(document.getElementById("clShuttles").value) || 0;
-      const players = Math.max(Number(document.getElementById("clPlayers").value) || 1, 1);
-      const shuttleFee = (tube / state.quyCach) * shuttles;
-      const total = court + shuttleFee;
-      const each = Math.round(total / players);
-      document.getElementById("clPreviewCard").innerHTML = `
-        <div style="font-size:12px;color:var(--ink-secondary)">Tiền cầu: <b class="tabular">${fmt(shuttleFee)}</b> • Tổng buổi: <b class="tabular">${fmt(total)}</b></div>
-        <div style="font-size:15px;font-weight:700;color:var(--green-dark);margin-top:3px">Chia đều: <span class="tabular">${fmt(each)}</span> / người</div>
-      `;
-    }
-
-    async function submitAddSession() {
-      if (state.busy) return;
-      state.busy = true;
-      const btn = document.getElementById("btnSaveCl");
-      btn.disabled = true;
-      btn.textContent = "Đang lưu...";
-
-      try {
-        const res = await fetch(state.clUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            action: "addSession",
-            date: formatDMY(document.getElementById("clDate").value.trim()),
-            note: document.getElementById("clNote").value.trim(),
-            courtFee: Number(document.getElementById("clCourt").value),
-            tubePrice: Number(document.getElementById("clTube").value),
-            shuttles: Number(document.getElementById("clShuttles").value),
-            players: Number(document.getElementById("clPlayers").value)
-          })
-        });
-        const data = await res.json();
-        closeSheet("sheetAddCl");
-        if (data.ok) {
-          toast("Đã lưu buổi đánh vào Sheet");
-          await loadClData();
-        } else {
-          toast("Lỗi: " + (data.error || ""));
-        }
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Lưu vào Google Sheet";
-      }
-    }
-
-    async function deleteSessionRow(rowIndex, dateStr) {
-      if (state.busy || !confirm(`Xóa buổi cầu lông ngày ${dateStr} khỏi Sheet?`)) return;
-      state.busy = true;
-      toast("Đang xóa buổi đánh...");
-      try {
-        const res = await fetch(state.clUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ action: "deleteSession", rowIndex })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          toast("Đã xóa buổi đánh");
-          await loadClData();
-        }
-      } catch (e) {
-        toast("Lỗi xóa: " + e.message);
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    /* SMART SPLIT WITH CUSTOM AMOUNT INPUT */
-    function openSplitSheet(rowIndex) {
-      const s = state.sessions.find(x => x.rowIndex === rowIndex);
-      if (!s) return;
-      const cleanDate = formatDMY(s.date);
-      state.splitSession = s;
-      state.splitMode = "sheet";
-      state.splitList = [];
-      document.getElementById("spModeSheet").classList.add("active");
-      document.getElementById("spModeSelected").classList.remove("active");
-      document.getElementById("spTitle").textContent = `${s.note || "Cầu lông"} (${cleanDate})`;
-      document.getElementById("spSub").textContent = `Tổng ${fmt(s.totalCost)} • ${s.players} người (${fmt(s.perPerson)}/người)`;
-      document.getElementById("spTotalSession").textContent = fmt(s.totalCost);
-      renderSplitChips();
-      renderSplitList();
-      openSheet("sheetSplit");
-    }
-
-    function setSplitMode(mode, el) {
-      state.splitMode = mode;
-      document.querySelectorAll("#sheetSplit .seg-tab").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
-      renderSplitList();
-    }
-
-    function renderSplitChips() {
-      document.getElementById("spChips").innerHTML = state.members.map((m, i) => {
-        const on = state.splitList.some(p => p.name === m);
-        return `<div class="chip ${on ? "on" : ""}" onclick="toggleSplitPerson(${i})">${esc(m)}</div>`;
-      }).join("");
-    }
-
-    function toggleSplitPerson(idx) {
-      const name = state.members[idx];
-      if (!name) return;
-      const pos = state.splitList.findIndex(p => p.name === name);
-      if (pos >= 0) {
-        state.splitList.splice(pos, 1);
+    let html = "";
+    if (!d.pending.length) {
+      html += `<div class="done-box">${icon("check")}<div class="amt num">${fmt(d.total)}</div><div>Đã nhận đủ</div>${!d.merged && first.receivedAt ? `<div class="sub">${esc(first.receivedAt)}</div>` : ""}</div>`;
+      if (d.merged) html += `<div class="group">${d.items.map(o => `<div class="row"><div class="grow"><div class="title">${esc(o.note || o.code || "Khoản thu")}</div><div class="sub">${codePill(o)}</div></div><div class="amt num">${fmt(paidAmt(o))}</div></div>`).join("")}</div>`;
+    } else {
+      html += `<div class="qr"><img id="dtImg" src="${esc(d.url)}" alt="Mã VietQR ${fmt(d.total)}"><div class="amt num">${fmt(d.total)}</div>
+        <div class="meta">${d.codes ? `Nội dung: <b>${esc(d.codes)}</b>` : "Không có mã, khớp theo tên người chuyển"}<br>${esc(state.bank)} ${esc(state.acc)}</div></div>
+        <div class="watch" id="dtWatch">${watchLeft > 0 ? WAITING : ""}</div>`;
+      if (d.pending.length > 1) {
+        html += `<div class="warn">Chuyển gộp có thể không tự khớp. Thấy tiền vào thì bấm xác nhận bên dưới.</div>
+          <div class="group">${d.pending.map((o, i) => `<div class="row"><div class="grow"><div class="title">${esc(o.note || o.code || "Khoản thu")}</div><div class="sub">${codePill(o)}</div></div><div class="amt num">${fmt(o.amount)}</div><button class="settle" data-act="dtone" data-i="${i}">Thu</button></div>`).join("")}</div>
+          <button class="btn primary block" data-act="dtall" style="margin-bottom:8px">Đã nhận đủ cả ${d.pending.length} khoản</button>`;
       } else {
-        const isSelf = name.toLowerCase().includes("phú bôn");
-        state.splitList.push({ name, customAmount: null, createQr: !isSelf });
+        html += `<div class="field"><label for="dtAmt">Số tiền thực nhận (đ)</label>
+          <div style="display:flex;gap:8px"><input class="input" id="dtAmt" data-money inputmode="numeric" value="${Number(d.pending[0].amount).toLocaleString("vi-VN")}">
+          <button class="btn primary" data-act="dtconfirm" style="flex-shrink:0;min-height:44px">Đã nhận tiền</button></div></div>`;
       }
-      renderSplitChips();
-      renderSplitList();
+      html += `<div class="two"><button class="btn" data-act="dtremind">Sao chép lời nhắc</button><button class="btn soft" data-act="dtshare">Gửi mã QR</button></div>`;
     }
+    if (!d.merged) html += `<button class="btn danger block" data-act="dtdelete" style="margin-top:8px">Xóa khoản thu khỏi Sheet</button>`;
+    $("dtBody").innerHTML = html;
+    if (d.url) prefetchQr(d.url);
+  }
 
-    function addSplitGuest() {
-      const inp = document.getElementById("spNewName");
-      const name = inp.value.trim();
-      if (!name) return;
-      if (!state.members.includes(name)) {
-        state.members.push(name);
-        localStorage.setItem("bon_members_v2", JSON.stringify(state.members));
-        renderManageMembers();
+  // Tải sẵn ảnh QR để chia sẻ được dạng ảnh; nếu máy chủ không cho thì gửi link.
+  function prefetchQr(url) {
+    const detail = state.detail;
+    detail.blob = null;
+    fetch(url).then(r => r.ok ? r.blob() : null).then(b => { if (b && b.type.startsWith("image/")) detail.blob = b; }).catch(() => {});
+  }
+
+  /* Tự phát hiện tiền vào khi đang đưa mã QR cho người chuyển */
+  const WAITING = `<span class="dot loading"></span>Đang chờ tiền vào, tự kiểm tra mỗi 6 giây`;
+  let watchTimer = null, watchLeft = 0;
+  function stopWatch() { clearTimeout(watchTimer); watchTimer = null; watchLeft = 0; }
+  function watchLabel(html) { const el = $("dtWatch"); if (el) el.innerHTML = html; }
+  function startWatch() {
+    stopWatch();
+    watchLeft = 30;
+    watchLabel(WAITING);
+    const tick = async () => {
+      const detail = state.detail;
+      if (!detail) return;
+      if (watchLeft-- <= 0) return watchLabel(`Đã dừng tự kiểm tra. <button class="link" data-act="dtwatch">Kiểm tra tiếp</button>`);
+      if (!document.hidden && !state.busy) {
+        try { await loadQr(); } catch (e) {}
+        if (state.detail !== detail) return;
+        if (checkPaid()) return;
       }
-      if (!state.splitList.some(p => p.name === name)) {
-        state.splitList.push({ name, customAmount: null, createQr: true });
-      }
-      inp.value = "";
-      renderSplitChips();
-      renderSplitList();
+      watchTimer = setTimeout(tick, 6000);
+    };
+    watchTimer = setTimeout(tick, 6000);
+  }
+  // Cập nhật bảng đang mở theo dữ liệu mới. Trả về true khi đã thu đủ.
+  function checkPaid() {
+    const detail = state.detail;
+    let changed = false;
+    detail.items = detail.items.map(item => {
+      if (isDone(item)) return item;
+      const now = exactRow(item) || findOrder(item, true) || findOrder(item, false);
+      if (now && isDone(now)) { changed = true; return { ...now }; }
+      return item;
+    });
+    if (!changed) return false;
+    renderDetail();
+    const all = detail.items.every(isDone);
+    if (all) stopWatch();
+    return all;
+  }
+
+  async function confirmItems(items, amount, btn) {
+    const detail = state.detail;
+    btn.disabled = true;
+    btn.textContent = "Đang ghi";
+    let count = 0;
+    const ok = await withLock(async () => {
+      for (const item of items) { await markPaid(item, amount); count++; }
+    });
+    if (ok) toast(count > 1 ? `Đã xác nhận ${count} khoản và báo ntfy` : "Đã xác nhận thu và báo ntfy");
+    else if (count) toast(`Mới ghi được ${count}/${items.length} khoản`, { error: true });
+    if (state.detail === detail && !checkPaid() && detail) renderDetail();
+  }
+
+  async function deleteDetail(btn) {
+    const item = state.detail.items[0];
+    if (!confirm(`Xóa khoản thu ${fmt(item.amount)} của ${nameOf(item)}?`)) return;
+    btn.disabled = true;
+    btn.textContent = "Đang xóa";
+    const ok = await withLock(async () => {
+      await loadQr();
+      const o = findOrder(item, false);
+      if (!o) throw refuse("khoản này đã thay đổi trên Sheet, hãy xem lại danh sách");
+      await post(state.qrUrl, { source: "webapp", action: "deleteOrder", rowIndex: o.rowIndex });
+      await loadQr().catch(() => {});
+    });
+    if (ok) { closeSheet("sheetDetail"); toast("Đã xóa khoản thu"); }
+    else if (state.detail) renderDetail();
+  }
+
+  function remindDetail() {
+    const d = detailInfo();
+    const notes = d.pending.map(o => o.note).filter(Boolean).join(", ");
+    return `Bạn ${d.name} gửi mình ${fmt(d.total)}${notes ? ` (${notes})` : ""} nhé.${d.codes ? `\nNội dung CK: ${d.codes}` : ""}\nLink QR: ${d.url}`;
+  }
+
+  function shareDetail() {
+    const d = detailInfo();
+    const text = `Chuyển khoản ${fmt(d.total)}${d.codes ? `, nội dung ${d.codes}` : ""}`;
+    if (state.detail.blob) {
+      const file = new File([state.detail.blob], "qr.png", { type: state.detail.blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) return share({ files: [file], text }, remindDetail(), "Đã sao chép lời nhắc kèm link QR");
     }
+    share({ title: `QR ${d.name}`, text, url: d.url }, remindDetail(), "Đã sao chép lời nhắc kèm link QR");
+  }
 
-    function getBaseSplitAmount() {
-      const s = state.splitSession;
-      if (!s) return 0;
-      const n = Math.max(state.splitList.length, 1);
-      const raw = state.splitMode === "selected" ? (s.totalCost / n) : s.perPerson;
-      return Math.round(raw / 1000) * 1000;
+  /* ---------- Tin nhắn gửi nhóm ---------- */
+  function openMessage(title, text) {
+    $("msgTitle").textContent = title;
+    $("msgText").value = text;
+    openSheet("sheetMsg");
+  }
+
+  function remindAll() {
+    const pending = state.orders.filter(o => !isDone(o));
+    if (!pending.length) return toast("Không còn ai cần nhắc");
+    const map = new Map();
+    pending.forEach(o => { const k = nameOf(o); if (!map.has(k)) map.set(k, []); map.get(k).push(o); });
+    const line = o => `${fmt(o.amount)}${o.note ? ` (${o.note})` : ""}${o.code ? ` - ND: ${o.code}` : ""}`;
+    const body = [...map].map(([name, items], i) => items.length === 1
+      ? `${i + 1}. ${name}: ${line(items[0])}`
+      : `${i + 1}. ${name}: tổng ${fmt(sum(items, o => o.amount))}\n${items.map(o => `   - ${line(o)}`).join("\n")}`);
+    openMessage("Nhắc nhóm", `Danh sách chưa chuyển khoản (${map.size} người):\n${body.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`);
+  }
+
+  /* ---------- Tạo khoản thu ---------- */
+  function memberChips() {
+    const q = plain($("inSender").value);
+    const exact = state.members.some(m => plain(m) === q);
+    $("createChips").innerHTML = state.members
+      .filter(m => !q || exact || plain(m).includes(q))
+      .map(m => `<button type="button" class="chip ${plain(m) === q ? "on" : ""}" data-act="pickname" data-name="${esc(m)}">${esc(shortName(m))}</button>`).join("");
+  }
+
+  function openCreate() {
+    memberChips();
+    const today = formatDMY(new Date().toISOString()).slice(0, 5);
+    $("noteChips").innerHTML = [`Cầu lông ${today}`, "Tiền nước"].map(n => `<button type="button" class="chip" data-act="picknote" data-v="${n}">${n}</button>`).join("");
+    openSheet("sheetCreate");
+  }
+
+  async function submitCreate(ev) {
+    ev.preventDefault();
+    const sender = str($("inSender").value);
+    const amount = money($("inAmount"));
+    const note = str($("inNote").value);
+    const code = str($("inCode").value);
+    const autoCode = $("inAutoCode").checked;
+    if (!sender) { $("inSender").focus(); return toast("Chưa có tên người chuyển", { error: true }); }
+    if (!amount) { $("inAmount").focus(); return toast("Chưa nhập số tiền", { error: true }); }
+
+    const btn = $("btnCreate");
+    btn.disabled = true;
+    btn.textContent = "Đang tạo";
+    await withLock(async () => {
+      const data = await post(state.qrUrl, { source: "webapp", action: "createOrder", sender, amount, note, code, autoCode });
+      $("createForm").reset();
+      openDetail([{ sender, amount, note, code: str(data.code || code), qrUrl: data.qrUrl, status: "Chờ thanh toán", fresh: true }]);
+      loadQr().catch(() => {});
+    });
+    btn.disabled = false;
+    btn.textContent = "Tạo và hiện mã QR";
+  }
+
+  /* ---------- QR nhanh ---------- */
+  let quickTimer;
+  function updateQuick(delay = 0) {
+    const amount = money($("qAmt"));
+    const des = str($("qDes").value);
+    state.quickUrl = qrImage(amount, des);
+    $("quickAmt").textContent = amount ? fmt(amount) : "Tự nhập số tiền";
+    $("quickMeta").textContent = `${state.bank} ${state.acc}${des ? `, ${des}` : ""}`;
+    clearTimeout(quickTimer);
+    quickTimer = setTimeout(() => { $("quickImg").src = state.quickUrl; }, delay);
+  }
+
+  /* ---------- Cầu lông ---------- */
+  const sessionDay = s => formatDMY(s.date).slice(0, 5);
+  const ordersOfDay = day => state.orders.filter(o => o.note.startsWith(`Cầu lông ${day}`));
+
+  function renderCl() {
+    $("clAvg").textContent = fmt(state.summary.avgPerPerson);
+    $("clTotal").textContent = fmt(state.summary.totalCost);
+    $("clCount").textContent = `${state.summary.totalSessions ?? state.sessions.length} / ${state.summary.totalShuttles || 0}`;
+
+    if (!state.sessions.length) {
+      $("clList").innerHTML = `<div class="group empty">Chưa có buổi nào. Bấm “Ghi buổi đánh” để bắt đầu.</div>`;
+      return;
     }
-
-    function onCustomAmountInput(idx, val) {
-      if (!state.splitList[idx]) return;
-      const clean = String(val).trim();
-      state.splitList[idx].customAmount = clean === "" ? null : Math.max(0, Number(clean) || 0);
-      const items = buildSplitItems();
-      const it = items[idx];
-      const noteEl = document.getElementById(`spNote_${idx}`);
-      if (noteEl && it) {
-        noteEl.innerHTML = `${esc(it.note)} ${it.code ? `<span class="mono-pill">${esc(it.code)}</span>` : ""}`;
-      }
-      const pushItems = items.filter(x => x.createQr);
-      document.getElementById("spPushCnt").textContent = pushItems.length;
-      document.getElementById("spTotalPush").textContent = fmt(pushItems.reduce((s, x) => s + x.amount, 0));
-    }
-
-    function addDeltaAmount(idx, delta) {
-      if (!state.splitList[idx]) return;
-      const base = getBaseSplitAmount();
-      const cur = state.splitList[idx].customAmount !== null ? state.splitList[idx].customAmount : base;
-      state.splitList[idx].customAmount = Math.max(0, cur + delta);
-      renderSplitList();
-    }
-
-    function resetCustomAmount(idx) {
-      if (!state.splitList[idx]) return;
-      state.splitList[idx].customAmount = null;
-      renderSplitList();
-    }
-
-    function toggleQrFlag(idx, val) {
-      if (state.splitList[idx]) {
-        state.splitList[idx].createQr = val;
-        renderSplitList();
-      }
-    }
-
-    function buildSplitItems() {
-      const s = state.splitSession;
-      if (!s) return [];
-      const base = getBaseSplitAmount();
-      const cleanDate = formatDMY(s.date);
-      const shortDate = cleanDate.slice(0, 5);
-      const compactDate = shortDate.replace(/\D/g, "");
-      const useCode = document.getElementById("spUseCode").checked;
-
-      let codeSeq = 1;
-      return state.splitList.map(p => {
-        const total = p.customAmount !== null ? p.customAmount : base;
-        const diff = total - base;
-        let diffTag = "";
-        if (diff > 0) diffTag = ` + ${Math.round(diff / 1000)}k`;
-        else if (diff < 0) diffTag = ` - giảm ${Math.round(Math.abs(diff) / 1000)}k`;
-        const note = `Cầu lông ${shortDate}${diffTag}`;
-        const code = (p.createQr && useCode) ? `CL${compactDate}${codeSeq++}` : "";
-        return { sender: p.name, amount: total, note, code, createQr: p.createQr, isCustom: p.customAmount !== null };
-      });
-    }
-
-    function renderSplitList() {
-      const base = getBaseSplitAmount();
-      const items = buildSplitItems();
-      const pushItems = items.filter(x => x.createQr);
-      document.getElementById("spPushCnt").textContent = pushItems.length;
-      document.getElementById("spTotalPush").textContent = fmt(pushItems.reduce((s, x) => s + x.amount, 0));
-
-      if (!items.length) {
-        document.getElementById("spPlayerList").innerHTML = `<div class="empty-box" style="padding:16px">Chạm tên thành viên phía trên để bắt đầu chia tiền</div>`;
-        return;
-      }
-
-      document.getElementById("spPlayerList").innerHTML = items.map((it, idx) => `
-        <div class="split-card">
-          <div class="split-top">
-            <div style="flex:1;min-width:0;">
-              <div class="row-title">${esc(it.sender)}</div>
-              <div class="row-sub" id="spNote_${idx}">${esc(it.note)} ${it.code ? `<span class="mono-pill">${esc(it.code)}</span>` : ""}</div>
-            </div>
-            <input
-              class="amt-input tabular"
-              type="number"
-              inputmode="numeric"
-              placeholder="${base}"
-              value="${it.isCustom ? it.amount : ""}"
-              oninput="onCustomAmountInput(${idx}, this.value)"
-              onchange="renderSplitList()"
-            >
-          </div>
-          <div class="split-bar">
-            <div class="step-group">
-              <button class="step-btn" onclick="addDeltaAmount(${idx}, 5000)">+5k</button>
-              <button class="step-btn" onclick="addDeltaAmount(${idx}, 10000)">+10k</button>
-              ${it.isCustom ? `<button class="step-btn" style="color:var(--blue)" onclick="resetCustomAmount(${idx})">Đặt lại</button>` : ""}
-            </div>
-            <label class="check-row">
-              <input type="checkbox" ${it.createQr ? "checked" : ""} onchange="toggleQrFlag(${idx}, this.checked)">
-              Tạo đơn QR
-            </label>
-          </div>
+    $("clList").innerHTML = state.sessions.map(s => {
+      const orders = ordersOfDay(sessionDay(s));
+      const paid = orders.filter(isDone).length;
+      const tag = !state.hasQr ? "" : !orders.length
+        ? `<span class="tag">Chưa tạo khoản thu</span>`
+        : paid === orders.length
+          ? `<span class="tag paid">Ngày ${esc(sessionDay(s))}: đã thu đủ ${paid} khoản</span>`
+          : `<span class="tag owe">Ngày ${esc(sessionDay(s))}: đã thu ${paid}/${orders.length} khoản</span>`;
+      return `<article class="session">
+        <div class="session-top">
+          <div class="grow"><div class="title">${esc(s.note || "Buổi cầu lông")}</div><div class="sub">${esc(formatDMY(s.date))}, ${esc(s.players)} người</div></div>
+          <div class="end"><div class="per num paid">${fmt(s.perPerson)}</div><div class="st">mỗi người</div></div>
         </div>
-      `).join("");
+        <div class="costs num"><span>Sân ${fmt(s.courtFee)}</span><span>${esc(s.shuttles)} quả cầu ${fmt(s.shuttleFee)}</span><b>Tổng ${fmt(s.totalCost)}</b></div>
+        ${tag}
+        <div class="actions">
+          <button class="btn soft small grow" data-act="split" data-row="${s.rowIndex}">${orders.length ? "Chia thêm" : "Chia tiền"}</button>
+          <button class="btn danger small" data-act="delsession" data-row="${s.rowIndex}">Xóa</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  const isoDay = back => {
+    const d = new Date(Date.now() - back * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+
+  function openSession() {
+    const last = store.json("bon_last_session", null);
+    const s = state.sessions[0];
+    const v = last || (s ? { note: s.note, court: s.courtFee, tube: s.shuttles ? Math.round(s.shuttleFee / s.shuttles * state.quyCach) : 310000, shuttles: s.shuttles, players: s.players } : { note: "", court: 80000, tube: 310000, shuttles: 3, players: 5 });
+    $("clPerTube").textContent = state.quyCach;
+    $("clDate").value = isoDay(0);
+    $("clNote").value = v.note || "";
+    setMoney($("clCourt"), v.court);
+    setMoney($("clTube"), v.tube);
+    $("clShuttles").value = v.shuttles;
+    $("clPlayers").value = v.players;
+    const courts = [...new Set(state.sessions.map(x => str(x.note)).filter(Boolean))].slice(0, 4);
+    $("courtChips").innerHTML = courts.map(c => `<button type="button" class="chip" data-act="pickcourt" data-v="${esc(c)}">${esc(c)}</button>`).join("");
+    previewSession();
+    openSheet("sheetSession");
+  }
+
+  function sessionValues() {
+    return {
+      note: str($("clNote").value),
+      court: money($("clCourt")),
+      tube: money($("clTube")) || 310000,
+      shuttles: Math.max(Number($("clShuttles").value) || 0, 0),
+      players: Math.max(Number($("clPlayers").value) || 1, 1)
+    };
+  }
+  function previewSession() {
+    const v = sessionValues();
+    const fee = v.tube / state.quyCach * v.shuttles;
+    const total = v.court + fee;
+    $("clPreview").innerHTML = `<div class="num">Tiền cầu ${fmt(fee)}<br>Tổng buổi <b>${fmt(total)}</b></div><div style="text-align:right"><b class="big num">${fmt(total / v.players)}</b><br>mỗi người</div>`;
+  }
+
+  async function submitSession(ev) {
+    ev.preventDefault();
+    const v = sessionValues();
+    const date = formatDMY($("clDate").value);
+    if (!date) return toast("Chưa chọn ngày đánh", { error: true });
+    const btn = $("btnSession");
+    btn.disabled = true;
+    btn.textContent = "Đang lưu";
+    await withLock(async () => {
+      await post(state.clUrl, { action: "addSession", date, note: v.note, courtFee: v.court, tubePrice: v.tube, shuttles: v.shuttles, players: v.players });
+      store.set("bon_last_session", v);
+      closeSheet("sheetSession");
+      toast("Đã lưu buổi đánh vào Sheet");
+      await loadCl().catch(() => {});
+      const added = state.sessions
+        .filter(s => formatDMY(s.date) === date && Number(s.courtFee) === v.court && Number(s.shuttles) === v.shuttles && Number(s.players) === v.players)
+        .sort((a, b) => b.rowIndex - a.rowIndex)[0];
+      if (added) openSplit(added.rowIndex);
+    });
+    btn.disabled = false;
+    btn.textContent = "Lưu buổi và chia tiền";
+  }
+
+  async function deleteSession(btn) {
+    const s = state.sessions.find(x => String(x.rowIndex) === btn.dataset.row);
+    if (!s || !confirm(`Xóa buổi ngày ${formatDMY(s.date)} (${fmt(s.totalCost)}) khỏi Sheet?`)) return;
+    btn.disabled = true;
+    btn.textContent = "Đang xóa";
+    await withLock(async () => {
+      await loadCl();
+      const same = x => formatDMY(x.date) === formatDMY(s.date) && x.note === s.note && x.totalCost === s.totalCost && x.players === s.players;
+      const hit = state.sessions.find(x => x.rowIndex === s.rowIndex && same(x)) || state.sessions.find(same);
+      if (!hit) throw refuse("buổi này đã thay đổi trên Sheet");
+      await post(state.clUrl, { action: "deleteSession", rowIndex: hit.rowIndex });
+      toast("Đã xóa buổi đánh");
+      await loadCl().catch(() => {});
+    });
+    if (state.hasCl) renderCl();
+  }
+
+  /* ---------- Chia tiền ---------- */
+  function openSplit(rowIndex) {
+    const s = state.sessions.find(x => String(x.rowIndex) === String(rowIndex));
+    if (!s) return;
+    state.split = { session: { ...s }, mode: "sheet", list: [] };
+    $("spTitle").textContent = `Chia tiền ${sessionDay(s)}`;
+    $("spSub").textContent = `${s.note || "Cầu lông"}: tổng ${fmt(s.totalCost)}, ${s.players} người, ${fmt(s.perPerson)} mỗi người`;
+    $("spRoundUp").checked = store.get("bon_round_up") === "1";
+    $("spLast").hidden = !store.json("bon_last_players", []).length;
+    renderSplit();
+    openSheet("sheetSplit");
+  }
+
+  const isOwner = name => plain(name).includes("phu bon");
+  const newPlayer = name => ({ name, custom: null, createQr: !isOwner(name) });
+
+  function togglePlayer(name) {
+    const list = state.split.list;
+    const i = list.findIndex(p => p.name === name);
+    if (i >= 0) list.splice(i, 1); else list.push(newPlayer(name));
+    renderSplit();
+  }
+
+  function baseAmount() {
+    const { session, mode, list } = state.split;
+    const raw = Math.round(mode === "selected" ? session.totalCost / Math.max(list.length, 1) : session.perPerson);
+    return ($("spRoundUp").checked ? Math.ceil(raw / 1000) : Math.round(raw / 1000)) * 1000;
+  }
+
+  // Mã mới không trùng (và không nằm lồng trong) mã đã có của cùng ngày.
+  function codeMaker(dayKey) {
+    const used = [...state.orders.map(o => o.code), ...state.history.map(h => h.matchedCode)]
+      .map(c => c.toUpperCase()).filter(c => c.startsWith("CL" + dayKey));
+    let seq = Number(store.json("bon_code_seq", {})[dayKey]) || 0;
+    used.forEach(c => { const n = Number(c.slice(2 + dayKey.length)); if (n < 1000 && n > seq) seq = n; });
+    return () => {
+      let code;
+      do { code = `CL${dayKey}${String(++seq).padStart(2, "0")}`; }
+      while (used.some(c => c.includes(code) || code.includes(c)));
+      return { code, seq };
+    };
+  }
+
+  function splitItems() {
+    const { session, list } = state.split;
+    const base = baseAmount();
+    const day = sessionDay(session);
+    const dayKey = day.replace(/\D/g, "");
+    const next = codeMaker(dayKey);
+    const useCode = $("spUseCode").checked;
+    return list.map(p => {
+      const amount = p.custom ?? base;
+      const diff = amount - base;
+      const tag = diff > 0 ? ` + ${Math.round(diff / 1000)}k` : diff < 0 ? ` - giảm ${Math.round(-diff / 1000)}k` : "";
+      const made = p.createQr && useCode ? next() : null;
+      return { sender: p.name, amount, note: `Cầu lông ${day}${tag}`, code: made ? made.code : "", seq: made ? made.seq : 0, dayKey, createQr: p.createQr, isCustom: p.custom !== null };
+    });
+  }
+
+  function renderSplit() {
+    const { session, mode, list } = state.split;
+    document.querySelectorAll("#spMode button").forEach(b => b.classList.toggle("on", b.dataset.v === mode));
+    const existing = ordersOfDay(sessionDay(session));
+    const has = new Set(existing.map(o => o.sender));
+    $("spExisting").hidden = !existing.length;
+    $("spExisting").textContent = existing.length ? `Ngày ${sessionDay(session)} đã có ${existing.length} khoản thu. Người đánh dấu “đã có” sẽ bị tính thêm lần nữa nếu bạn chọn.` : "";
+    const names = [...state.members, ...list.map(p => p.name).filter(n => !state.members.includes(n))];
+    $("spChips").innerHTML = names.map(m => {
+      const on = list.some(p => p.name === m);
+      return `<button type="button" class="chip ${on ? "on" : ""}" aria-pressed="${on}" data-act="spname" data-name="${esc(m)}">${esc(shortName(m))}${has.has(m) ? " <small>đã có</small>" : ""}</button>`;
+    }).join("");
+
+    const items = splitItems();
+    const base = baseAmount();
+    $("spPlayers").innerHTML = items.length ? items.map((it, i) => `
+      <div class="player">
+        <div class="player-top">
+          <div class="grow"><div class="title">${esc(it.sender)}</div><div class="sub wrap" id="spNote${i}">${splitNote(it)}</div></div>
+          <input class="input" data-money data-split="${i}" inputmode="numeric" aria-label="Số tiền của ${esc(it.sender)}" placeholder="${base.toLocaleString("vi-VN")}" value="${it.amount.toLocaleString("vi-VN")}">
+        </div>
+        <div class="player-bar">
+          <span><button class="step" data-act="spdelta" data-i="${i}" data-v="-5000">−5k</button><button class="step" data-act="spdelta" data-i="${i}" data-v="5000">+5k</button><button class="step" data-act="spdelta" data-i="${i}" data-v="10000">+10k</button><button class="step paid" data-act="spreset" data-i="${i}" id="spReset${i}" ${it.isCustom ? "" : "hidden"}>Đặt lại</button></span>
+          <label class="check"><input type="checkbox" data-flag="${i}" ${it.createQr ? "checked" : ""}>Thu QR</label>
+        </div>
+      </div>`).join("") : `<div class="empty">Chọn người chơi ở trên để chia tiền.</div>`;
+    renderSplitTotals(items);
+  }
+
+  const splitNote = it => `${it.createQr ? "" : "Không tạo QR. "}${esc(it.note)} ${it.code ? `<span class="code">${it.code}</span>` : ""}`;
+
+  function renderSplitTotals(items = splitItems()) {
+    const { session, mode, list } = state.split;
+    const push = items.filter(x => x.createQr);
+    const total = sum(items, x => x.amount);
+    const diff = Math.round(total - session.totalCost);
+    let check = "Chưa chọn ai";
+    let cls = "";
+    if (items.length) {
+      check = diff < 0 ? `Thiếu ${fmt(-diff)} so với chi phí` : diff > 0 ? `Dư ${fmt(diff)} so với chi phí` : "Khớp đúng chi phí";
+      cls = diff < 0 ? "owe" : "paid";
+      if (mode === "sheet" && list.length !== Number(session.players)) check += ` (đang chọn ${list.length}/${session.players} người)`;
     }
+    $("spCheck").className = cls;
+    $("spCheck").textContent = check;
+    $("spSum").textContent = `Chia ${fmt(total)}`;
+    $("btnPush").disabled = !push.length;
+    $("btnPush").textContent = push.length ? `Tạo ${push.length} khoản, ${fmt(sum(push, x => x.amount))}` : "Tạo khoản thu";
+  }
 
-    function copySplitMessage() {
-      const items = buildSplitItems();
-      if (!items.length) return toast("Chưa chọn người chơi nào");
-      const s = state.splitSession;
-      const cleanDate = formatDMY(s.date);
-      const lines = items.map((i, idx) =>
-        `${idx + 1}. ${i.sender}: ${fmt(i.amount)} (${i.note})${i.createQr ? (i.code ? " - ND: " + i.code : "") : " [Chủ quỹ / Tiền mặt]"}`
-      );
-      copyText(`Tiền cầu lông ${s.note || ""} (${cleanDate}):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`, "Đã copy bảng chia tiền gửi nhóm");
-    }
+  function splitMessage(items) {
+    const s = state.split.session;
+    const lines = items.map((x, i) => `${i + 1}. ${x.sender}: ${fmt(x.amount)} (${x.note})${x.createQr ? (x.code ? ` - ND: ${x.code}` : "") : " [Chủ quỹ / Tiền mặt]"}`);
+    return `Tiền cầu lông ${s.note || ""} (${formatDMY(s.date)}):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`;
+  }
 
-    async function pushSplitOrders() {
-      if (state.busy) return;
-      const items = buildSplitItems().filter(x => x.createQr);
-      if (!items.length) return toast("Không có người nào bật Tạo đơn QR");
+  async function pushSplit() {
+    const chosen = splitItems().filter(x => x.createQr);
+    if (!chosen.length) return;
+    const has = new Set(ordersOfDay(sessionDay(state.split.session)).map(o => o.sender));
+    const dup = chosen.filter(x => has.has(x.sender)).map(x => shortName(x.sender));
+    if (dup.length && !confirm(`${dup.join(", ")} đã có khoản thu cho ngày này. Vẫn tạo thêm?`)) return;
 
-      state.busy = true;
-      const btn = document.getElementById("btnPushSplit");
-      btn.disabled = true;
-      btn.textContent = `Đang tạo ${items.length} đơn...`;
+    const split = state.split;
+    const btn = $("btnPush");
+    btn.disabled = true;
+    btn.textContent = "Đang tạo";
+    await withLock(async () => {
+      await loadQr(); // lấy mã mới nhất trước khi đánh số
+      state.split = split;
+      const all = splitItems();
+      const items = all.filter(x => x.createQr);
+      const data = await post(state.qrUrl, { source: "webapp", action: "createBatchOrders", items: items.map(i => ({ sender: i.sender, amount: i.amount, note: i.note, code: i.code })) });
+      const seqs = store.json("bon_code_seq", {});
+      items.forEach(i => { if (i.seq) seqs[i.dayKey] = Math.max(seqs[i.dayKey] || 0, i.seq); });
+      store.set("bon_code_seq", seqs);
+      store.set("bon_last_players", split.list.map(p => p.name));
+      const message = splitMessage(all);
+      toast(`Đã tạo ${data.created ?? items.length} khoản thu`);
+      openMessage("Gửi vào nhóm", message);
+      loadQr().catch(() => {});
+    });
+    if ($("sheetSplit").classList.contains("open")) renderSplit();
+  }
 
-      try {
-        const res = await fetch(state.qrUrl, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            source: "webapp",
-            action: "createBatchOrders",
-            items: items.map(i => ({ sender: i.sender, amount: i.amount, note: i.note, code: i.code }))
-          })
-        });
-        const data = await res.json();
-        closeSheet("sheetSplit");
-        if (data.ok) {
-          toast(`Đã tạo ${data.created} khoản thu bên tab Thu tiền`);
-          await loadQrData();
-        } else {
-          toast("Lỗi đẩy đơn: " + (data.error || ""));
-        }
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Đẩy sang Thu tiền";
-      }
-    }
+  /* ---------- Biến động ---------- */
+  const txKey = h => `${h.time}|${h.amount}|${h.content}`;
+  function isMatched(h, manual) {
+    if (manual[txKey(h)]) return true;
+    if (h.matchedCode && h.matchedCode !== "-") return true;
+    const r = h.result.toLowerCase();
+    if (!r || r.includes("chưa khớp") || r.includes("không khớp")) return false;
+    return r.includes("khớp") || r.includes("thành công") || r.includes("chốt");
+  }
 
-    /* ==================== TAB 3: BIẾN ĐỘNG SEPAY ==================== */
-    function isHistoryMatched(h) {
-      const code = String(h.matchedCode || "").trim();
-      if (code && code !== "-") return true;
+  function renderHistory() {
+    const manual = store.json("bon_used_tx", {});
+    const un = state.history.filter(h => !isMatched(h, manual));
+    $("hisAll").textContent = state.history.length;
+    $("hisUn").textContent = un.length;
+    const list = state.hisFilter === "all" ? state.history : state.history.filter(h => isMatched(h, manual) === (state.hisFilter === "matched"));
+    $("hisTotal").textContent = "+" + fmt(sum(list, h => h.amount));
+    if (!list.length) { $("hisList").innerHTML = `<div class="empty">Không có giao dịch nào trong mục này.</div>`; return; }
 
-      const res = String(h.result || "").trim().toLowerCase();
-      if (!res || res.includes("chưa khớp") || res.includes("không khớp")) return false;
-      return res.includes("khớp") || res.includes("thành công") || res.includes("chốt");
-    }
+    $("hisList").innerHTML = list.map(h => {
+      const matched = isMatched(h, manual);
+      const mine = manual[txKey(h)];
+      const hasCode = h.matchedCode && h.matchedCode !== "-";
+      const badge = mine ? "Đã gán tay" : hasCode ? esc(h.matchedCode) : matched ? "Khớp tên" : "Chưa khớp";
+      const i = state.history.indexOf(h);
+      const title = mine ? `Gán cho ${mine}` : (matched ? h.result : h.content) || "Tiền vào tài khoản";
+      const detail = mine || matched ? h.content : /^chưa khớp$/i.test(h.result) ? "" : h.result;
+      return `<div class="row" ${matched ? "" : `data-act="match" data-i="${i}" role="button" tabindex="0"`}>
+        <div class="grow"><div class="title">${esc(title)}</div>${detail ? `<div class="sub wrap">${esc(detail)}</div>` : ""}<div class="sub">${esc(h.time)}</div></div>
+        <div class="end"><div class="amt num paid">+${fmt(h.amount)}</div><div class="st ${matched ? "paid" : "owe"}">${badge}</div></div>
+      </div>`;
+    }).join("");
+  }
 
-    function setHisFilter(f, el) {
-      state.hisFilter = f;
-      document.querySelectorAll("#view-his .seg-tab").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
+  let matchTx = null;
+  function openMatch(i) {
+    matchTx = state.history[i];
+    if (!matchTx) return;
+    $("mtTitle").textContent = `Gán +${fmt(matchTx.amount)}`;
+    $("mtSub").textContent = `${matchTx.content} (${matchTx.time})`;
+    const pending = state.orders.filter(o => !isDone(o))
+      .sort((a, b) => Math.abs(a.amount - matchTx.amount) - Math.abs(b.amount - matchTx.amount));
+    $("mtList").innerHTML = pending.length ? pending.map(o => `<div class="row">
+      <div class="grow"><div class="title">${esc(nameOf(o))}</div><div class="sub">${codePill(o)}${esc(o.note)}</div></div>
+      <div class="end"><div class="amt num">${fmt(o.amount)}</div>${o.amount === matchTx.amount ? `<div class="st paid">Đúng số tiền</div>` : ""}</div>
+      <button class="settle" data-act="assign" data-row="${o.rowIndex}">Gán</button>
+    </div>`).join("") : `<div class="empty">Không có khoản nào đang chờ.</div>`;
+    openSheet("sheetMatch");
+  }
+
+  async function assign(btn) {
+    const o = state.orders.find(x => String(x.rowIndex) === btn.dataset.row);
+    const tx = matchTx;
+    if (!o || !tx || !armed(btn, o.amount === tx.amount ? "Chắc chứ?" : `Ghi ${fmt(tx.amount)}?`)) return;
+    btn.disabled = true;
+    btn.textContent = "Đang ghi";
+    const item = { ...o };
+    const ok = await withLock(() => markPaid(item, tx.amount));
+    if (ok) {
+      const manual = store.json("bon_used_tx", {});
+      manual[txKey(tx)] = nameOf(item);
+      store.set("bon_used_tx", manual);
+      closeSheet("sheetMatch");
       renderHistory();
+      toast(`Đã ghi ${fmt(tx.amount)} cho ${nameOf(item)}`);
+    } else {
+      btn.disabled = false;
+      btn.classList.remove("arm");
+      btn.textContent = "Gán";
     }
+  }
 
-    function renderHistory() {
-      document.getElementById("hisAllCnt").textContent = state.history.length;
-      const sumIn = state.history.reduce((s, h) => s + h.amount, 0);
-      document.getElementById("hisTotalIn").textContent = "+" + fmt(sumIn);
+  /* ---------- Danh bạ & cài đặt ---------- */
+  function saveMembers() { store.set("bon_members_v2", state.members); renderMembers(); }
+  function renderMembers() {
+    $("memCount").textContent = state.members.length;
+    $("memBox").innerHTML = state.members.map((m, i) => `<button class="chip" data-act="delmember" data-i="${i}" aria-label="Xóa ${esc(m)} khỏi danh bạ">${esc(m)} <span aria-hidden="true">×</span></button>`).join("");
+  }
+  function addMember(name) {
+    if (name && !state.members.includes(name)) { state.members.push(name); saveMembers(); return true; }
+    return false;
+  }
+  function removeMember(i) {
+    const [name] = state.members.splice(i, 1);
+    saveMembers();
+    toast(`Đã xóa ${name}`, { label: "Hoàn tác", action: () => { state.members.splice(i, 0, name); saveMembers(); } });
+  }
 
-      let list = state.history;
-      if (state.hisFilter === "matched") list = list.filter(isHistoryMatched);
-      if (state.hisFilter === "unmatched") list = list.filter(h => !isHistoryMatched(h));
-
-      if (!list.length) {
-        document.getElementById("hisList").innerHTML = `<div class="empty-box">Không có giao dịch nào trong mục này</div>`;
-        return;
-      }
-
-      document.getElementById("hisList").innerHTML = list.map(h => {
-        const code = String(h.matchedCode || "").trim();
-        const hasCode = Boolean(code && code !== "-");
-        const matched = isHistoryMatched(h);
-        const badgeText = hasCode ? esc(code) : (matched ? "Khớp tên" : "Tự do");
-        const badgeColor = hasCode ? "var(--blue)" : (matched ? "var(--green-dark)" : "var(--ink-tertiary)");
-
-        return `
-          <div class="ios-row" style="cursor:default">
-            <div class="status-strip ${matched ? "done" : "unmatched"}"></div>
-            <div class="row-main">
-              <div class="row-title">${esc(h.result || "Tiền vào tài khoản")}</div>
-              <div class="row-sub" style="white-space:normal;line-height:1.35">${esc(h.content)}</div>
-              <div class="row-sub" style="font-size:11px;margin-top:2px">${esc(h.time)}</div>
-            </div>
-            <div class="row-right">
-              <div class="row-amt">
-                <div class="row-amt-val tabular" style="color:var(--green-dark)">+${fmt(h.amount)}</div>
-                <div class="row-amt-st" style="color:${badgeColor}">${badgeText}</div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+  function fillConfig() { $("cfgQrUrl").value = state.qrUrl; $("cfgClUrl").value = state.clUrl; }
+  function saveConfig() {
+    const q = str($("cfgQrUrl").value), c = str($("cfgClUrl").value);
+    if (q) { state.qrUrl = q; store.set("bon_qr_url", q); }
+    if (c) { state.clUrl = c; store.set("bon_cl_url", c); }
+    toast("Đã lưu kết nối");
+    Promise.resolve(refreshing).then(refreshAll);
+  }
+  function resetConfig() {
+    if (!confirm("Khôi phục URL script mặc định?")) return;
+    store.del("bon_qr_url");
+    store.del("bon_cl_url");
+    state.qrUrl = DEFAULT_QR_URL;
+    state.clUrl = DEFAULT_CL_URL;
+    fillConfig();
+    Promise.resolve(refreshing).then(refreshAll);
+  }
+  async function testNtfy() {
+    $("ntfyLbl").textContent = "Đang gửi";
+    try {
+      const data = await (await fetch(state.qrUrl + "?action=testNtfy", { redirect: "follow" })).json();
+      if (data.ok) toast(data.message || "Đã gửi thông báo thử");
+      else toast(data.message || data.error || "ntfy báo lỗi", { error: true });
+    } catch (e) {
+      toast("Mất kết nối, chưa gửi được", { error: true });
     }
+    $("ntfyLbl").textContent = "Gửi thử";
+  }
 
-    /* ==================== TAB 4: CÀI ĐẶT & DANH BẠ ==================== */
-    function renderManageMembers() {
-      document.getElementById("memCount").textContent = state.members.length;
-      document.getElementById("manageMembersBox").innerHTML = state.members.map((m, i) =>
-        `<div class="chip" onclick="removeSavedMember(${i})">${esc(m)} ×</div>`
-      ).join("");
+  /* ---------- Điều hướng & sự kiện ---------- */
+  const TITLES = { qr: "Thu tiền", cl: "Cầu lông", his: "Biến động", tools: "Cài đặt" };
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
+    $("pageTitle").textContent = TITLES[tab];
+    $("fab").hidden = tab !== "qr" && tab !== "cl";
+    $("fabText").textContent = tab === "cl" ? "Ghi buổi đánh" : "Tạo khoản thu";
+    window.scrollTo(0, 0);
+  }
+  function segment(id, value) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset.v === value));
+  }
+
+  const ACTIONS = {
+    refresh: () => refreshAll(),
+    tab: el => switchTab(el.dataset.v),
+    fab: () => state.tab === "cl" ? openSession() : openCreate(),
+    close: el => closeSheet(el.closest(".backdrop").id),
+    quickqr: () => { updateQuick(); openSheet("sheetQuick"); },
+    sharequick: () => share({ title: "QR chuyển khoản", url: state.quickUrl }, state.quickUrl, "Đã sao chép link ảnh QR"),
+    copyacc: () => copyText(state.acc, `Đã sao chép số tài khoản ${state.acc}`),
+    qrfilter: el => { state.qrFilter = el.dataset.v; segment("qrFilter", state.qrFilter); renderQr(); },
+    qrgroup: el => { state.qrGroup = el.dataset.v; store.set("bon_group", state.qrGroup); renderQr(); },
+    hisfilter: el => { state.hisFilter = el.dataset.v; segment("hisFilter", state.hisFilter); renderHistory(); },
+    order: el => { const o = state.orders.find(x => String(x.rowIndex) === el.dataset.row); if (o) openDetail([o]); },
+    person: el => openPerson(el.dataset.name),
+    quicksettle: quickSettle,
+    remindall: remindAll,
+    dtconfirm: el => confirmItems(detailInfo().pending, money($("dtAmt")) || detailInfo().pending[0].amount, el),
+    dtone: el => { if (armed(el, "Chắc chứ?")) confirmItems([detailInfo().pending[el.dataset.i]], undefined, el); },
+    dtall: el => { const p = detailInfo().pending; if (armed(el, `Chạm lần nữa để ghi ${fmt(sum(p, o => o.amount))}`)) confirmItems(p, undefined, el); },
+    dtdelete: deleteDetail,
+    dtremind: () => copyText(remindDetail(), "Đã sao chép lời nhắc"),
+    dtshare: shareDetail,
+    dtwatch: startWatch,
+    pickname: el => { $("inSender").value = el.dataset.name; memberChips(); },
+    picknote: el => { $("inNote").value = el.dataset.v; },
+    pickamt: el => { const t = $(el.parentElement.dataset.for); setMoney(t, Number(el.dataset.v)); if (t.id === "qAmt") updateQuick(); },
+    pickcourt: el => { $("clNote").value = el.dataset.v; },
+    day: el => { $("clDate").value = isoDay(Number(el.dataset.v)); },
+    stepn: el => { const t = $(el.dataset.t); const min = t.id === "clPlayers" ? 1 : 0; t.value = Math.max(min, (Number(t.value) || 0) + Number(el.dataset.v)); previewSession(); },
+    split: el => openSplit(el.dataset.row),
+    delsession: deleteSession,
+    spmode: el => { state.split.mode = el.dataset.v; renderSplit(); },
+    spname: el => togglePlayer(el.dataset.name),
+    splast: () => { state.split.list = store.json("bon_last_players", []).map(newPlayer); renderSplit(); },
+    spclear: () => { state.split.list = []; renderSplit(); },
+    spdelta: el => { const p = state.split.list[el.dataset.i]; p.custom = Math.max(0, (p.custom ?? baseAmount()) + Number(el.dataset.v)); renderSplit(); },
+    spreset: el => { state.split.list[el.dataset.i].custom = null; renderSplit(); },
+    spcopy: () => { const items = splitItems(); if (!items.length) return toast("Chưa chọn người chơi"); copyText(splitMessage(items), "Đã sao chép bảng chia tiền"); },
+    sppush: pushSplit,
+    msgcopy: () => copyText($("msgText").value, "Đã sao chép, dán vào nhóm nhé"),
+    msgshare: () => share({ text: $("msgText").value }, $("msgText").value, "Đã sao chép, dán vào nhóm nhé"),
+    match: el => openMatch(el.dataset.i),
+    assign,
+    delmember: el => removeMember(Number(el.dataset.i)),
+    saveconfig: saveConfig,
+    resetconfig: resetConfig,
+    ntfy: testNtfy
+  };
+
+  document.addEventListener("click", e => {
+    if (e.target.classList.contains("backdrop")) return closeSheet(e.target.id);
+    const el = e.target.closest("[data-act]");
+    if (el && !el.disabled) ACTIONS[el.dataset.act](el);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".backdrop.open").forEach(s => closeSheet(s.id));
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
+  });
+
+  // Ô tiền: tự chấm phân cách hàng nghìn, giữ nguyên vị trí con trỏ.
+  document.addEventListener("input", e => {
+    const el = e.target;
+    if (el.matches("[data-money]")) {
+      const before = el.value.slice(0, el.selectionStart).replace(/\D/g, "").length;
+      const digits = el.value.replace(/\D/g, "").slice(0, 10);
+      el.value = digits ? Number(digits).toLocaleString("vi-VN") : "";
+      let pos = 0, seen = 0;
+      while (pos < el.value.length && seen < before) if (/\d/.test(el.value[pos++])) seen++;
+      el.setSelectionRange(pos, pos);
     }
-
-    function addSavedMember() {
-      const inp = document.getElementById("newMemInp");
-      const name = inp.value.trim();
-      if (!name) return;
-      if (!state.members.includes(name)) {
-        state.members.push(name);
-        localStorage.setItem("bon_members_v2", JSON.stringify(state.members));
-        renderManageMembers();
-        toast("Đã thêm " + name);
-      }
-      inp.value = "";
+    if (el.dataset.split !== undefined) {
+      const i = Number(el.dataset.split);
+      state.split.list[i].custom = el.value === "" ? null : money(el);
+      const items = splitItems();
+      $("spNote" + i).innerHTML = splitNote(items[i]);
+      $("spReset" + i).hidden = !items[i].isCustom;
+      renderSplitTotals(items);
     }
+    if (el.id === "qrSearch") renderQr();
+    if (el.id === "inSender") memberChips();
+    if (el.id === "qAmt" || el.id === "qDes") updateQuick(350);
+    if (el.closest("#sessionForm")) previewSession();
+  });
 
-    function removeSavedMember(idx) {
-      const removed = state.members.splice(idx, 1)[0];
-      localStorage.setItem("bon_members_v2", JSON.stringify(state.members));
-      renderManageMembers();
-      toast("Đã xóa " + removed);
-    }
+  document.addEventListener("change", e => {
+    const el = e.target;
+    if (el.dataset.flag !== undefined) { state.split.list[el.dataset.flag].createQr = el.checked; renderSplit(); }
+    if (el.id === "spUseCode") renderSplit();
+    if (el.id === "spRoundUp") { store.set("bon_round_up", el.checked ? "1" : "0"); renderSplit(); }
+  });
 
-    function saveConfig() {
-      const q = document.getElementById("cfgQrUrl").value.trim();
-      const c = document.getElementById("cfgClUrl").value.trim();
-      if (q) { localStorage.setItem("bon_qr_url", q); state.qrUrl = q; }
-      if (c) { localStorage.setItem("bon_cl_url", c); state.clUrl = c; }
-      toast("Đã lưu cấu hình kết nối");
-      refreshAll();
-    }
+  $("createForm").addEventListener("submit", submitCreate);
+  $("sessionForm").addEventListener("submit", submitSession);
+  $("memForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = str($("newMem").value);
+    if (addMember(name)) toast(`Đã thêm ${name}`);
+    else if (name) toast("Tên này đã có trong danh bạ");
+    $("newMem").value = "";
+  });
+  $("guestForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = str($("spGuest").value);
+    if (!name) return;
+    addMember(name);
+    if (!state.split.list.some(p => p.name === name)) state.split.list.push(newPlayer(name));
+    $("spGuest").value = "";
+    renderSplit();
+  });
 
-    function resetConfig() {
-      localStorage.removeItem("bon_qr_url");
-      localStorage.removeItem("bon_cl_url");
-      state.qrUrl = DEFAULT_QR_URL;
-      state.clUrl = DEFAULT_CL_URL;
-      document.getElementById("cfgQrUrl").value = DEFAULT_QR_URL;
-      document.getElementById("cfgClUrl").value = DEFAULT_CL_URL;
-      toast("Đã khôi phục mặc định");
-      refreshAll();
-    }
+  // Quay lại app (ví dụ sau khi mở app ngân hàng) thì tự cập nhật.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - state.syncedAt > 30000) refreshAll();
+  });
 
-    async function testNtfy() {
-      const lbl = document.getElementById("ntfyTestLbl");
-      if (lbl) lbl.textContent = "Đang gửi...";
-      try {
-        const res = await fetch(state.qrUrl + "?action=testNtfy", { redirect: "follow" });
-        const data = await res.json();
-        toast(data.ok ? (data.message || "Đã gửi thông báo thử tới ntfy") : (data.message || data.error || "Lỗi ntfy"));
-      } catch (e) {
-        toast("Lỗi kết nối: " + e.message);
-      } finally {
-        if (lbl) lbl.textContent = "Gửi thử";
-      }
-    }
-
-    /* BOOT */
-    initIcons();
-    document.getElementById("cfgQrUrl").value = state.qrUrl;
-    document.getElementById("cfgClUrl").value = state.clUrl;
-    renderManageMembers();
-    refreshAll();
+  /* ---------- Khởi động ---------- */
+  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+  document.querySelectorAll(".chips[data-for]").forEach(box => {
+    const values = box.dataset.for === "qAmt" ? [0, 20000, 30000, 50000, 100000] : [25000, 30000, 40000, 50000, 100000];
+    box.innerHTML = values.map(v => `<button type="button" class="chip" data-act="pickamt" data-v="${v}">${v ? v / 1000 + "k" : "Tự nhập"}</button>`).join("");
+  });
+  fillConfig();
+  renderMembers();
+  // Hiện ngay dữ liệu lần trước trong lúc chờ Apps Script trả lời.
+  try {
+    const q = store.json("bon_cache_qr", null), c = store.json("bon_cache_cl", null);
+    if (q && q.url === state.qrUrl) applyQr(q.data);
+    if (c && c.url === state.clUrl) applyCl(c.data);
+  } catch (e) {}
+  refreshAll();
   </script>
 </body>
 </html>
