@@ -89,6 +89,7 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--ink-secondary);
+      cursor: pointer;
     }
 
     .sync-dot {
@@ -176,7 +177,7 @@
     .view.active { display: block; animation: fadeSlide 0.16s ease-out; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    /* Obsidian Wallet Card (Tab 1) */
+    /* Obsidian Wallet Card */
     .wallet-card {
       background: linear-gradient(145deg, #111827 0%, #1e293b 55%, #0f172a 100%);
       color: #ffffff;
@@ -631,7 +632,7 @@
       margin: 0;
     }
 
-    /* Form Controls (16px font prevents iOS Safari zoom) */
+    /* Form Controls */
     .field { margin-bottom: 11px; }
     .field label {
       display: block;
@@ -696,7 +697,7 @@
       border: 0.5px solid var(--border);
     }
 
-    /* Split Member Row */
+    /* Split Member Row & Custom Amount Input */
     .split-card {
       background: var(--surface-secondary);
       border: 0.5px solid var(--separator);
@@ -709,6 +710,24 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+    .amt-input {
+      width: 106px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 0.5px solid var(--separator);
+      background: var(--surface);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      outline: none;
+      flex-shrink: 0;
+    }
+    .amt-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue-soft);
     }
     .split-bar {
       display: flex;
@@ -1122,7 +1141,7 @@
         <button class="circle-btn" onclick="closeSheet('sheetAddCl')" id="xAddCl"></button>
       </div>
       <div class="grid-2">
-        <div class="field"><label>Ngày đánh</label><input id="clDate"></div>
+        <div class="field"><label>Ngày đánh (DD/MM/YYYY)</label><input id="clDate"></div>
         <div class="field"><label>Sân cầu lông</label><input id="clNote" placeholder="VD: US Trịnh Văn Bô"></div>
       </div>
       <div class="grid-2">
@@ -1288,6 +1307,43 @@
       return String(s || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    /* Format any date string/timestamp strictly into DD/MM/YYYY without time or timezone */
+    function formatDMY(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+
+      // Already DD/MM/YYYY or D/M/YYYY (possibly followed by time)
+      const dmyMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (dmyMatch) {
+        return `${dmyMatch[1].padStart(2, "0")}/${dmyMatch[2].padStart(2, "0")}/${dmyMatch[3]}`;
+      }
+
+      // Pure YYYY-MM-DD
+      const ymdPure = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (ymdPure) {
+        return `${ymdPure[3]}/${ymdPure[2]}/${ymdPure[1]}`;
+      }
+
+      // Full Date / ISO string (e.g. "Sun Dec 06 2026 00:00:00 GMT+0700 (Indochina Time)")
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        try {
+          return new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+          }).format(parsed);
+        } catch (e) {
+          const dd = String(parsed.getDate()).padStart(2, "0");
+          const mm = String(parsed.getMonth() + 1).padStart(2, "0");
+          return `${dd}/${mm}/${parsed.getFullYear()}`;
+        }
+      }
+
+      return s.replace(/\s*\d{1,2}:\d{2}(:\d{2})?.*$/, "").trim();
     }
 
     function copyText(txt, okMsg) {
@@ -1751,29 +1807,32 @@
         return;
       }
 
-      document.getElementById("clList").innerHTML = state.sessions.map(s => `
-        <div class="court-card">
-          <div class="court-top">
-            <div>
-              <div class="court-date-tag">${esc(s.date)} • ${s.players} người</div>
-              <div class="row-title">${esc(s.note || "Buổi đánh cầu lông")}</div>
+      document.getElementById("clList").innerHTML = state.sessions.map(s => {
+        const cleanDate = formatDMY(s.date);
+        return `
+          <div class="court-card">
+            <div class="court-top">
+              <div>
+                <div class="court-date-tag">${esc(cleanDate)} • ${s.players} người</div>
+                <div class="row-title">${esc(s.note || "Buổi đánh cầu lông")}</div>
+              </div>
+              <div class="row-amt">
+                <div class="row-amt-val tabular" style="color:var(--green-dark);font-size:17px">${fmt(s.perPerson)}</div>
+                <div class="row-sub">/ người</div>
+              </div>
             </div>
-            <div class="row-amt">
-              <div class="row-amt-val tabular" style="color:var(--green-dark);font-size:17px">${fmt(s.perPerson)}</div>
-              <div class="row-sub">/ người</div>
+            <div class="court-grid">
+              <div>Tiền sân<b class="tabular">${fmt(s.courtFee)}</b></div>
+              <div>Cầu (${s.shuttles} quả)<b class="tabular">${fmt(s.shuttleFee)}</b></div>
+              <div>Tổng buổi<b class="tabular">${fmt(s.totalCost)}</b></div>
+            </div>
+            <div class="court-footer">
+              <button class="btn btn-soft-green" style="flex:1" onclick="openSplitSheet(${s.rowIndex})">Chia tiền & Tạo đơn QR</button>
+              <button class="btn btn-red-soft" style="padding:10px 12px" onclick="deleteSessionRow(${s.rowIndex}, '${esc(cleanDate)}')">Xóa</button>
             </div>
           </div>
-          <div class="court-grid">
-            <div>Tiền sân<b class="tabular">${fmt(s.courtFee)}</b></div>
-            <div>Cầu (${s.shuttles} quả)<b class="tabular">${fmt(s.shuttleFee)}</b></div>
-            <div>Tổng buổi<b class="tabular">${fmt(s.totalCost)}</b></div>
-          </div>
-          <div class="court-footer">
-            <button class="btn btn-soft-green" style="flex:1" onclick="openSplitSheet(${s.rowIndex})">Chia tiền & Tạo đơn QR</button>
-            <button class="btn btn-red-soft" style="padding:10px 12px" onclick="deleteSessionRow(${s.rowIndex}, '${esc(s.date)}')">Xóa</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function openAddSession() {
@@ -1810,7 +1869,7 @@
           redirect: "follow",
           body: JSON.stringify({
             action: "addSession",
-            date: document.getElementById("clDate").value.trim(),
+            date: formatDMY(document.getElementById("clDate").value.trim()),
             note: document.getElementById("clNote").value.trim(),
             courtFee: Number(document.getElementById("clCourt").value),
             tubePrice: Number(document.getElementById("clTube").value),
@@ -1857,16 +1916,17 @@
       }
     }
 
-    /* SMART SPLIT */
+    /* SMART SPLIT WITH CUSTOM AMOUNT INPUT */
     function openSplitSheet(rowIndex) {
       const s = state.sessions.find(x => x.rowIndex === rowIndex);
       if (!s) return;
+      const cleanDate = formatDMY(s.date);
       state.splitSession = s;
       state.splitMode = "sheet";
       state.splitList = [];
       document.getElementById("spModeSheet").classList.add("active");
       document.getElementById("spModeSelected").classList.remove("active");
-      document.getElementById("spTitle").textContent = `${s.note || "Cầu lông"} (${s.date})`;
+      document.getElementById("spTitle").textContent = `${s.note || "Cầu lông"} (${cleanDate})`;
       document.getElementById("spSub").textContent = `Tổng ${fmt(s.totalCost)} • ${s.players} người (${fmt(s.perPerson)}/người)`;
       document.getElementById("spTotalSession").textContent = fmt(s.totalCost);
       renderSplitChips();
@@ -1896,7 +1956,7 @@
         state.splitList.splice(pos, 1);
       } else {
         const isSelf = name.toLowerCase().includes("phú bôn");
-        state.splitList.push({ name, extra: 0, createQr: !isSelf });
+        state.splitList.push({ name, customAmount: null, createQr: !isSelf });
       }
       renderSplitChips();
       renderSplitList();
@@ -1912,16 +1972,47 @@
         renderManageMembers();
       }
       if (!state.splitList.some(p => p.name === name)) {
-        state.splitList.push({ name, extra: 0, createQr: true });
+        state.splitList.push({ name, customAmount: null, createQr: true });
       }
       inp.value = "";
       renderSplitChips();
       renderSplitList();
     }
 
-    function adjustExtra(idx, delta) {
+    function getBaseSplitAmount() {
+      const s = state.splitSession;
+      if (!s) return 0;
+      const n = Math.max(state.splitList.length, 1);
+      const raw = state.splitMode === "selected" ? (s.totalCost / n) : s.perPerson;
+      return Math.round(raw / 1000) * 1000;
+    }
+
+    function onCustomAmountInput(idx, val) {
       if (!state.splitList[idx]) return;
-      state.splitList[idx].extra = Math.max(0, state.splitList[idx].extra + delta);
+      const clean = String(val).trim();
+      state.splitList[idx].customAmount = clean === "" ? null : Math.max(0, Number(clean) || 0);
+      const items = buildSplitItems();
+      const it = items[idx];
+      const noteEl = document.getElementById(`spNote_${idx}`);
+      if (noteEl && it) {
+        noteEl.innerHTML = `${esc(it.note)} ${it.code ? `<span class="mono-pill">${esc(it.code)}</span>` : ""}`;
+      }
+      const pushItems = items.filter(x => x.createQr);
+      document.getElementById("spPushCnt").textContent = pushItems.length;
+      document.getElementById("spTotalPush").textContent = fmt(pushItems.reduce((s, x) => s + x.amount, 0));
+    }
+
+    function addDeltaAmount(idx, delta) {
+      if (!state.splitList[idx]) return;
+      const base = getBaseSplitAmount();
+      const cur = state.splitList[idx].customAmount !== null ? state.splitList[idx].customAmount : base;
+      state.splitList[idx].customAmount = Math.max(0, cur + delta);
+      renderSplitList();
+    }
+
+    function resetCustomAmount(idx) {
+      if (!state.splitList[idx]) return;
+      state.splitList[idx].customAmount = null;
       renderSplitList();
     }
 
@@ -1935,22 +2026,27 @@
     function buildSplitItems() {
       const s = state.splitSession;
       if (!s) return [];
-      const n = Math.max(state.splitList.length, 1);
-      const base = state.splitMode === "selected" ? (s.totalCost / n) : s.perPerson;
-      const shortDate = s.date.slice(0, 5);
+      const base = getBaseSplitAmount();
+      const cleanDate = formatDMY(s.date);
+      const shortDate = cleanDate.slice(0, 5);
       const compactDate = shortDate.replace(/\D/g, "");
       const useCode = document.getElementById("spUseCode").checked;
 
       let codeSeq = 1;
       return state.splitList.map(p => {
-        const total = Math.round((base + p.extra) / 1000) * 1000;
-        const note = `Cầu lông ${shortDate}${p.extra ? ` + nước ${p.extra / 1000}k` : ""}`;
+        const total = p.customAmount !== null ? p.customAmount : base;
+        const diff = total - base;
+        let diffTag = "";
+        if (diff > 0) diffTag = ` + ${Math.round(diff / 1000)}k`;
+        else if (diff < 0) diffTag = ` - giảm ${Math.round(Math.abs(diff) / 1000)}k`;
+        const note = `Cầu lông ${shortDate}${diffTag}`;
         const code = (p.createQr && useCode) ? `CL${compactDate}${codeSeq++}` : "";
-        return { sender: p.name, amount: total, note, code, createQr: p.createQr };
+        return { sender: p.name, amount: total, note, code, createQr: p.createQr, isCustom: p.customAmount !== null };
       });
     }
 
     function renderSplitList() {
+      const base = getBaseSplitAmount();
       const items = buildSplitItems();
       const pushItems = items.filter(x => x.createQr);
       document.getElementById("spPushCnt").textContent = pushItems.length;
@@ -1964,17 +2060,25 @@
       document.getElementById("spPlayerList").innerHTML = items.map((it, idx) => `
         <div class="split-card">
           <div class="split-top">
-            <div>
+            <div style="flex:1;min-width:0;">
               <div class="row-title">${esc(it.sender)}</div>
-              <div class="row-sub">${esc(it.note)} ${it.code ? `<span class="mono-pill">${esc(it.code)}</span>` : ""}</div>
+              <div class="row-sub" id="spNote_${idx}">${esc(it.note)} ${it.code ? `<span class="mono-pill">${esc(it.code)}</span>` : ""}</div>
             </div>
-            <div class="row-amt-val tabular" style="color:${it.createQr ? "var(--green-dark)" : "var(--ink-tertiary)"}">${fmt(it.amount)}</div>
+            <input
+              class="amt-input tabular"
+              type="number"
+              inputmode="numeric"
+              placeholder="${base}"
+              value="${it.isCustom ? it.amount : ""}"
+              oninput="onCustomAmountInput(${idx}, this.value)"
+              onchange="renderSplitList()"
+            >
           </div>
           <div class="split-bar">
             <div class="step-group">
-              <button class="step-btn" onclick="adjustExtra(${idx}, -5000)">-5k</button>
-              <button class="step-btn" onclick="adjustExtra(${idx}, 5000)">+5k nước</button>
-              <button class="step-btn" onclick="adjustExtra(${idx}, 10000)">+10k</button>
+              <button class="step-btn" onclick="addDeltaAmount(${idx}, 5000)">+5k</button>
+              <button class="step-btn" onclick="addDeltaAmount(${idx}, 10000)">+10k</button>
+              ${it.isCustom ? `<button class="step-btn" style="color:var(--blue)" onclick="resetCustomAmount(${idx})">Đặt lại</button>` : ""}
             </div>
             <label class="check-row">
               <input type="checkbox" ${it.createQr ? "checked" : ""} onchange="toggleQrFlag(${idx}, this.checked)">
@@ -1989,10 +2093,11 @@
       const items = buildSplitItems();
       if (!items.length) return toast("Chưa chọn người chơi nào");
       const s = state.splitSession;
+      const cleanDate = formatDMY(s.date);
       const lines = items.map((i, idx) =>
         `${idx + 1}. ${i.sender}: ${fmt(i.amount)} (${i.note})${i.createQr ? (i.code ? " - ND: " + i.code : "") : " [Chủ quỹ / Tiền mặt]"}`
       );
-      copyText(`Tiền cầu lông ${s.note || ""} (${s.date}):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`, "Đã copy bảng chia tiền gửi nhóm");
+      copyText(`Tiền cầu lông ${s.note || ""} (${cleanDate}):\n${lines.join("\n")}\n\nSTK: ${state.acc} (${state.bank})`, "Đã copy bảng chia tiền gửi nhóm");
     }
 
     async function pushSplitOrders() {
@@ -2033,6 +2138,15 @@
     }
 
     /* ==================== TAB 3: BIẾN ĐỘNG SEPAY ==================== */
+    function isHistoryMatched(h) {
+      const code = String(h.matchedCode || "").trim();
+      if (code && code !== "-") return true;
+
+      const res = String(h.result || "").trim().toLowerCase();
+      if (!res || res.includes("chưa khớp") || res.includes("không khớp")) return false;
+      return res.includes("khớp") || res.includes("thành công") || res.includes("chốt");
+    }
+
     function setHisFilter(f, el) {
       state.hisFilter = f;
       document.querySelectorAll("#view-his .seg-tab").forEach(x => x.classList.remove("active"));
@@ -2046,8 +2160,8 @@
       document.getElementById("hisTotalIn").textContent = "+" + fmt(sumIn);
 
       let list = state.history;
-      if (state.hisFilter === "matched") list = list.filter(h => h.matchedCode && h.matchedCode !== "-");
-      if (state.hisFilter === "unmatched") list = list.filter(h => !h.matchedCode || h.matchedCode === "-");
+      if (state.hisFilter === "matched") list = list.filter(isHistoryMatched);
+      if (state.hisFilter === "unmatched") list = list.filter(h => !isHistoryMatched(h));
 
       if (!list.length) {
         document.getElementById("hisList").innerHTML = `<div class="empty-box">Không có giao dịch nào trong mục này</div>`;
@@ -2055,7 +2169,12 @@
       }
 
       document.getElementById("hisList").innerHTML = list.map(h => {
-        const matched = h.matchedCode && h.matchedCode !== "-";
+        const code = String(h.matchedCode || "").trim();
+        const hasCode = Boolean(code && code !== "-");
+        const matched = isHistoryMatched(h);
+        const badgeText = hasCode ? esc(code) : (matched ? "Khớp tên" : "Tự do");
+        const badgeColor = hasCode ? "var(--blue)" : (matched ? "var(--green-dark)" : "var(--ink-tertiary)");
+
         return `
           <div class="ios-row" style="cursor:default">
             <div class="status-strip ${matched ? "done" : "unmatched"}"></div>
@@ -2067,7 +2186,7 @@
             <div class="row-right">
               <div class="row-amt">
                 <div class="row-amt-val tabular" style="color:var(--green-dark)">+${fmt(h.amount)}</div>
-                <div class="row-amt-st" style="color:${matched ? "var(--blue)" : "var(--ink-tertiary)"}">${matched ? esc(h.matchedCode) : "Tự do"}</div>
+                <div class="row-amt-st" style="color:${badgeColor}">${badgeText}</div>
               </div>
             </div>
           </div>
