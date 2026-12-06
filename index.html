@@ -17,14 +17,14 @@
       --bg: #eef4fb;
       --bg-glow-1: rgba(29, 111, 232, .10);
       --bg-glow-2: rgba(56, 152, 255, .09);
-      --surface: rgba(255, 255, 255, .88);
+      --surface: rgba(255, 255, 255, .90);
       --surface-solid: #ffffff;
-      --surface-2: rgba(226, 237, 249, .78);
+      --surface-2: rgba(226, 237, 249, .82);
       --fill: rgba(15, 35, 66, .065);
-      --ink: #091426;
-      --ink-2: #2d4263;
-      --ink-3: #53698a;
-      --line: rgba(15, 35, 66, .085);
+      --ink: #050b14;
+      --ink-2: #243856;
+      --ink-3: #4b6182;
+      --line: rgba(15, 35, 66, .10);
       --court: #0f4fb8;
       --court-2: #1d6fe8;
       --accent: #1665dc;
@@ -35,11 +35,12 @@
       --danger: #c42b24;
       --danger-soft: rgba(220, 38, 38, .13);
 
-      /* Header - Light (không làm mờ vùng gần tai thỏ) */
+      /* Header - Light (sắc nét, không mờ vùng gần tai thỏ) */
       --glass-top: transparent;
       --glass-top-line: transparent;
-      --pill-bg: rgba(255, 255, 255, .86);
-      --pill-rim: rgba(15, 35, 66, .12);
+      --pill-bg: rgba(255, 255, 255, .95);
+      --pill-rim: rgba(15, 35, 66, .18);
+      --pill-shadow: 0 2px 8px rgba(15, 45, 92, .08);
 
       /* Threads-style Liquid Glass Dock - Light */
       --dock-bg: rgba(255, 255, 255, .24);
@@ -63,10 +64,10 @@
       --surface-solid: #101724;
       --surface-2: rgba(24, 34, 52, .78);
       --fill: rgba(255, 255, 255, .07);
-      --ink: #f5f9ff;
-      --ink-2: #c2d2e8;
-      --ink-3: #889cb8;
-      --line: rgba(255, 255, 255, .09);
+      --ink: #f7faff;
+      --ink-2: #c6d6ec;
+      --ink-3: #8fa3c0;
+      --line: rgba(255, 255, 255, .10);
       --court: #0d3f96;
       --court-2: #195ec9;
       --accent: #4da1ff;
@@ -77,11 +78,12 @@
       --danger: #f5716b;
       --danger-soft: rgba(245, 113, 107, .18);
 
-      /* Header - Dark (không làm mờ vùng gần tai thỏ) */
+      /* Header - Dark (sắc nét, không mờ vùng gần tai thỏ) */
       --glass-top: transparent;
       --glass-top-line: transparent;
-      --pill-bg: rgba(20, 30, 48, .88);
-      --pill-rim: rgba(255, 255, 255, .16);
+      --pill-bg: rgba(22, 33, 53, .94);
+      --pill-rim: rgba(255, 255, 255, .18);
+      --pill-shadow: 0 2px 8px rgba(0, 0, 0, .32);
 
       /* Threads-style Liquid Glass Dock - Dark */
       --dock-bg: rgba(22, 29, 42, .28);
@@ -194,13 +196,25 @@
       border-bottom: 1px solid var(--glass-top-line);
     }
     .top-in { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 7px; min-height: 38px; }
-    .top h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.5px; flex: 1; color: var(--ink); }
+    .top h1 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -.6px;
+      flex: 1;
+      color: var(--ink);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, .75);
+    }
+    html[data-theme="dark"] .top h1 {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .65);
+    }
     .sync {
       display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px;
       border-radius: 99px;
       background: var(--pill-bg);
       border: 1px solid var(--pill-rim);
-      font-size: 12.5px; font-weight: 600; color: var(--ink);
+      box-shadow: var(--pill-shadow);
+      font-size: 12.5px; font-weight: 700; color: var(--ink);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
     .dot.loading { background: #e0a030; animation: pulse 1s infinite; }
@@ -210,6 +224,7 @@
       width: 38px; height: 38px; border-radius: 50%;
       background: var(--pill-bg);
       border: 1px solid var(--pill-rim);
+      box-shadow: var(--pill-shadow);
       color: var(--ink);
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
@@ -252,7 +267,7 @@
     .court {
       position: relative; overflow: hidden;
       background: linear-gradient(155deg, var(--court-2) 0%, var(--court) 100%);
-      color: #fff;
+      color: #ffffff;
       border-radius: 18px;
       padding: 14px 18px 11px;
       margin-bottom: 8px;
@@ -262,14 +277,14 @@
       box-shadow: 0 8px 22px rgba(22, 101, 220, .24), inset 0 1px 0 rgba(255, 255, 255, .28);
     }
     .court svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; }
-    .court svg * { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .court svg * { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
     .court > div { position: relative; flex: 1; display: flex; flex-direction: column; }
-    .court .lbl { font-size: 12.5px; font-weight: 600; opacity: .9; }
-    .court .big { font-size: 34px; font-weight: 800; letter-spacing: -.9px; line-height: 1.12; margin: 2px 0; }
-    .court .who { font-size: 13px; opacity: .9; margin-bottom: 8px; }
-    .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.24); margin-top: auto; margin-bottom: 5px; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: #fff; border-radius: 99px; transition: width .4s ease; }
-    .bar-txt { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; }
+    .court .lbl { font-size: 13px; font-weight: 700; color: #ffffff; opacity: 1; text-shadow: 0 1px 2px rgba(5, 25, 70, .35); }
+    .court .big { font-size: 34px; font-weight: 800; letter-spacing: -.9px; line-height: 1.12; margin: 2px 0; color: #ffffff; text-shadow: 0 1px 3px rgba(5, 25, 70, .3); }
+    .court .who { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.95); margin-bottom: 8px; }
+    .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.26); margin-top: auto; margin-bottom: 5px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #ffffff; border-radius: 99px; transition: width .4s ease; }
+    .bar-txt { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: #ffffff; }
 
     /* ---------- Controls ---------- */
     .search { position: relative; margin-bottom: 8px; }
