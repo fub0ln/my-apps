@@ -23,6 +23,7 @@
       --ink-3: #64756e;
       --line: rgba(19, 32, 27, .09);
       --court: #0e6b50;
+      --court-2: #11785a;
       --accent: #0e6b50;
       --on-accent: #ffffff;
       --accent-soft: #def2ea;
@@ -30,13 +31,42 @@
       --owe-soft: #fdecd6;
       --danger: #b82c26;
       --danger-soft: #fce7e6;
-      --glass: rgba(242, 245, 243, .76);
-      --tab-glass: rgba(255, 255, 255, .05);
-      --tab-border: rgba(255, 255, 255, .68);
-      --tab-pill: rgba(255, 255, 255, .08);
+      --glass: rgba(242, 245, 243, .68);
+      --pill-bg: rgba(255, 255, 255, .72);
+      --tab-glass: rgba(255, 255, 255, .015);
+      --tab-rim: rgba(255, 255, 255, .52);
+      --tab-active: rgba(255, 255, 255, .04);
+      --tab-active-rim: rgba(255, 255, 255, .72);
       --top-h: calc(58px + env(safe-area-inset-top));
       --bot-h: calc(74px + env(safe-area-inset-bottom));
       --num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c120f;
+      --surface: #151e1a;
+      --surface-2: #1d2924;
+      --fill: rgba(255, 255, 255, .06);
+      --ink: #eef4f1;
+      --ink-2: #b4c4bd;
+      --ink-3: #7f928a;
+      --line: rgba(255, 255, 255, .09);
+      --court: #0b5c44;
+      --court-2: #107558;
+      --accent: #22b586;
+      --on-accent: #062118;
+      --accent-soft: rgba(34, 181, 134, .16);
+      --owe: #f2a94b;
+      --owe-soft: rgba(242, 169, 75, .16);
+      --danger: #f06b65;
+      --danger-soft: rgba(240, 107, 101, .16);
+      --glass: rgba(12, 18, 15, .68);
+      --pill-bg: rgba(21, 30, 26, .74);
+      --tab-glass: rgba(16, 24, 20, .03);
+      --tab-rim: rgba(255, 255, 255, .22);
+      --tab-active: rgba(255, 255, 255, .04);
+      --tab-active-rim: rgba(255, 255, 255, .36);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,6 +81,7 @@
       height: 100dvh;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
     }
     body.locked { overflow: hidden; }
     button, input, textarea { font: inherit; color: inherit; }
@@ -69,14 +100,14 @@
       backdrop-filter: saturate(160%) blur(14px);
       -webkit-backdrop-filter: saturate(160%) blur(14px);
     }
-    .top-in { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 8px; min-height: 38px; }
+    .top-in { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 7px; min-height: 38px; }
     .top h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.5px; flex: 1; color: var(--ink); }
-    .sync { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px; border-radius: 99px; background: rgba(255,255,255,.82); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .sync { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px; border-radius: 99px; background: var(--pill-bg); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
     .dot.loading { background: #e0a030; animation: pulse 1s infinite; }
     .dot.err { background: var(--danger); }
     @keyframes pulse { 50% { opacity: .3; } }
-    .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.82); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--pill-bg); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     /* ---------- Khung chính & các view giữ đầu mục cố định ---------- */
     main {
@@ -117,7 +148,7 @@
     /* ---------- Court hero ---------- */
     .court {
       position: relative; overflow: hidden;
-      background: linear-gradient(155deg, #11785a 0%, var(--court) 100%);
+      background: linear-gradient(155deg, var(--court-2) 0%, var(--court) 100%);
       color: #fff;
       border-radius: 18px;
       padding: 14px 18px 11px;
@@ -125,7 +156,7 @@
       min-height: 134px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 18px rgba(14, 107, 80, .14);
+      box-shadow: 0 6px 18px rgba(14, 107, 80, .16);
     }
     .court svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; }
     .court svg * { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -148,7 +179,7 @@
     .input:focus, .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .seg { display: flex; background: var(--surface-2); padding: 3px; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--line); }
     .seg button { flex: 1; min-height: 34px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-    .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(19,32,27,.08); }
+    .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
     .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 2px 6px; min-height: 34px; }
     .list-head h2, .sec { font-size: 14.5px; font-weight: 700; margin: 0; }
     .sec { margin: 14px 2px 8px; }
@@ -207,9 +238,9 @@
     .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .chip small { font-size: 11px; opacity: .8; }
 
-    /* ---------- Floating action + Ultra-clear Liquid Glass tab bar ---------- */
+    /* ---------- Floating action + Xuyên thấu Glass tab bar ---------- */
     .fab-wrap { position: fixed; z-index: 35; left: 0; right: 0; bottom: calc(78px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: flex; justify-content: flex-end; padding: 0 16px; pointer-events: none; }
-    .fab { pointer-events: auto; min-height: 48px; padding: 0 18px 0 15px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 8px 20px rgba(14, 107, 80, .26); }
+    .fab { pointer-events: auto; min-height: 48px; padding: 0 18px 0 15px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 8px 20px rgba(14, 107, 80, .28); }
     .tabs {
       position: fixed; z-index: 40;
       left: 14px; right: 14px;
@@ -217,24 +248,13 @@
       max-width: 532px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       background: var(--tab-glass);
-      border: 1px solid rgba(255, 255, 255, .45);
+      border: 1px solid var(--tab-rim);
       border-radius: 28px;
       padding: 4px;
-      backdrop-filter: blur(18px) saturate(210%);
-      -webkit-backdrop-filter: blur(18px) saturate(210%);
-      box-shadow:
-        0 10px 26px rgba(19, 32, 27, .12),
-        0 0 0 1px var(--tab-border) inset,
-        0 1.5px 4px rgba(255, 255, 255, .65) inset;
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12), 0 0 0 .5px var(--tab-rim) inset;
       overflow: hidden;
-    }
-    .tabs::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(135deg, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, .14) 100%);
-      pointer-events: none;
     }
     .tabs button {
       position: relative; z-index: 1;
@@ -242,23 +262,19 @@
       min-height: 48px; justify-content: center;
       font-size: 11px; font-weight: 600; color: var(--ink);
       border-radius: 22px;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, .75);
-      transition: background .18s ease, color .18s ease, transform .14s ease, box-shadow .18s ease;
+      transition: background .16s ease, color .16s ease, transform .14s ease, box-shadow .16s ease;
     }
     .tabs button.on {
       color: var(--accent); font-weight: 700;
-      background: var(--tab-pill);
-      box-shadow:
-        0 2px 8px rgba(19, 32, 27, .07),
-        0 0 0 1px rgba(255, 255, 255, .82) inset,
-        0 1px 2px rgba(255, 255, 255, .65) inset;
+      background: var(--tab-active);
+      box-shadow: 0 0 0 1px var(--tab-active-rim) inset;
     }
     .tabs button:active { transform: scale(.95); }
-    .tabs button svg { width: 21px; height: 21px; filter: drop-shadow(0 1px 1px rgba(255, 255, 255, .65)); }
+    .tabs button svg { width: 21px; height: 21px; }
     .badge { position: absolute; top: 3px; left: calc(50% + 7px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--owe); color: #ffffff; font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 2px 6px rgba(156, 83, 0, .28); }
 
     /* ---------- Bottom sheets ---------- */
-    .backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(19, 32, 27, .42); align-items: flex-end; justify-content: center; }
+    .backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .46); align-items: flex-end; justify-content: center; }
     .backdrop.open { display: flex; }
     .sheet { width: 100%; max-width: 560px; max-height: 93vh; max-height: 93dvh; display: flex; flex-direction: column; background: var(--bg); border-radius: 22px 22px 0 0; animation: up .22s cubic-bezier(.22,1,.36,1); }
     @keyframes up { from { transform: translateY(40%); opacity: .4; } }
@@ -303,7 +319,7 @@
     details[open] { padding-bottom: 14px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
 
-    .toast { position: fixed; z-index: 100; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: none; align-items: center; gap: 12px; background: #13201b; color: #fff; padding: 11px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(19,32,27,.24); }
+    .toast { position: fixed; z-index: 100; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: none; align-items: center; gap: 12px; background: #13201b; color: #fff; padding: 11px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
     .toast.show { display: flex; }
     .toast.err { background: #a32823; }
     .toast button { color: #8ff0cb; font-weight: 800; flex-shrink: 0; min-height: 28px; }
@@ -318,6 +334,7 @@
     <div class="top-in">
       <h1 id="pageTitle">Thu tiền</h1>
       <button class="sync" data-act="refresh" aria-label="Làm mới dữ liệu"><span class="dot loading" id="syncDot"></span><span id="syncText">Đang tải</span></button>
+      <button class="icon-btn" id="themeBtn" data-act="theme" aria-label="Đổi giao diện sáng tối" data-icon="moon"></button>
       <button class="icon-btn" data-act="quickqr" aria-label="QR nhận nhanh" data-icon="qr"></button>
     </div>
   </header>
@@ -578,6 +595,8 @@
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
     share: '<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>',
     check: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/>',
+    moon: '<path d="M12 3a6.364 6.364 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
     wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     shuttle: '<ellipse cx="8" cy="16" rx="2.6" ry="2.2" transform="rotate(-45 8 16)"/><path d="M9.8 14.2 18.5 3.5c.4-.5 1.1-.4 1.3.2L20.5 7M11.8 12.2 21.5 8.5c.5-.2.9.4.6.9L19.5 12M6.2 14.2l3.6 3.6"/><path d="M12.2 9.2l2.6 2.6M15.4 6.2l2.4 2.4"/>',
     receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM8 8h8M8 12h8M8 16h4"/>',
@@ -625,6 +644,22 @@
 
   const qrImage = (amount, des) => `https://qr.sepay.vn/img?acc=${encodeURIComponent(state.acc)}&bank=${encodeURIComponent(state.bank)}&amount=${amount}${des ? `&des=${encodeURIComponent(des)}` : ""}&template=compact`;
   const orderQr = o => o.qrUrl || qrImage(o.amount, o.code);
+
+  /* ---------- Giao diện Sáng / Tối ---------- */
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    $("themeBtn").innerHTML = icon(dark ? "sun" : "moon");
+    $("themeBtn").setAttribute("aria-label", dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#0c120f" : "#f2f5f3";
+  }
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    store.set("bon_theme", next);
+    applyTheme(next);
+  }
+  applyTheme(store.get("bon_theme", "light"));
 
   /* ---------- Trạng thái ---------- */
   const savedMembers = store.json("bon_members_v2", null);
@@ -1511,6 +1546,7 @@
 
   const ACTIONS = {
     refresh: () => refreshAll(),
+    theme: toggleTheme,
     tab: el => switchTab(el.dataset.v),
     fab: () => state.tab === "cl" ? openSession() : openCreate(),
     close: el => closeSheet(el.closest(".backdrop").id),
@@ -1623,7 +1659,9 @@
   });
 
   /* ---------- Khởi động ---------- */
-  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    if (!el.innerHTML.trim()) el.innerHTML = icon(el.dataset.icon);
+  });
   document.querySelectorAll(".chips[data-for]").forEach(box => {
     const values = box.dataset.for === "qAmt" ? [0, 20000, 30000, 50000, 100000] : [25000, 30000, 40000, 50000, 100000];
     box.innerHTML = values.map(v => `<button type="button" class="chip" data-act="pickamt" data-v="${v}">${v ? v / 1000 + "k" : "Tự nhập"}</button>`).join("");
