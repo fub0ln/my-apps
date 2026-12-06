@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bôn Pay">
   <meta name="theme-color" content="#eef4fb">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/pV0YHjGd/IMG-1073.jpg">
@@ -36,7 +36,7 @@
       --danger-soft: rgba(220, 38, 38, .13);
 
       /* Header - Light (sắc nét, không mờ vùng gần tai thỏ) */
-      --glass-top: transparent;
+      --glass-top: var(--bg);
       --glass-top-line: transparent;
       --pill-bg: rgba(255, 255, 255, .95);
       --pill-rim: rgba(15, 35, 66, .18);
@@ -79,7 +79,7 @@
       --danger-soft: rgba(245, 113, 107, .18);
 
       /* Header - Dark (sắc nét, không mờ vùng gần tai thỏ) */
-      --glass-top: transparent;
+      --glass-top: var(--bg);
       --glass-top-line: transparent;
       --pill-bg: rgba(22, 33, 53, .94);
       --pill-rim: rgba(255, 255, 255, .18);
@@ -102,9 +102,7 @@
       font-size: 15px;
       line-height: 1.35;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 46%),
-        radial-gradient(circle at 88% 88%, var(--bg-glow-2), transparent 50%);
+      background-image: none;
       color: var(--ink);
       height: 100dvh;
       overflow: hidden;
