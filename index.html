@@ -15,8 +15,6 @@
     :root {
       color-scheme: light;
       --bg: #eef4fb;
-      --bg-glow-1: rgba(29, 111, 232, .10);
-      --bg-glow-2: rgba(56, 152, 255, .09);
       --surface: rgba(255, 255, 255, .90);
       --surface-solid: #ffffff;
       --surface-2: rgba(226, 237, 249, .82);
@@ -35,7 +33,7 @@
       --danger: #c42b24;
       --danger-soft: rgba(220, 38, 38, .13);
 
-      /* Header - Light (sắc nét, không mờ vùng gần tai thỏ) */
+      /* Header - Light */
       --glass-top: var(--bg);
       --glass-top-line: transparent;
       --pill-bg: rgba(255, 255, 255, .95);
@@ -58,8 +56,6 @@
     html[data-theme="dark"] {
       color-scheme: dark;
       --bg: #070b12;
-      --bg-glow-1: rgba(59, 130, 246, .14);
-      --bg-glow-2: rgba(29, 111, 232, .10);
       --surface: rgba(16, 23, 36, .84);
       --surface-solid: #101724;
       --surface-2: rgba(24, 34, 52, .78);
@@ -78,7 +74,7 @@
       --danger: #f5716b;
       --danger-soft: rgba(245, 113, 107, .18);
 
-      /* Header - Dark (sắc nét, không mờ vùng gần tai thỏ) */
+      /* Header - Dark */
       --glass-top: var(--bg);
       --glass-top-line: transparent;
       --pill-bg: rgba(22, 33, 53, .94);
@@ -186,7 +182,7 @@
       50% { transform: translateY(-4px); }
     }
 
-    /* ---------- Header (không blur để chữ sát tai thỏ luôn sắc nét) ---------- */
+    /* ---------- Header ---------- */
     .top {
       position: fixed; top: 0; left: 0; right: 0; z-index: 30;
       padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
@@ -248,6 +244,7 @@
     .view.active { display: flex; }
     .sticky-head { flex-shrink: 0; position: relative; z-index: 5; }
     .scroll-area {
+      position: relative;
       flex: 1;
       min-height: 0;
       overflow-y: auto;
@@ -257,6 +254,24 @@
     }
     #view-tools.scroll-area { display: none; }
     #view-tools.scroll-area.active { display: block; overflow-y: auto; padding-bottom: calc(var(--bot-h) + 24px); }
+
+    /* Pull-to-refresh indicator */
+    .ptr-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 0;
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      transition: height .2s ease, opacity .2s ease;
+      opacity: 0;
+    }
+    .ptr-indicator.active {
+      opacity: 1;
+    }
 
     .banner { flex-shrink: 0; display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--owe-soft); color: var(--owe); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
     .banner button { font-weight: 700; text-decoration: underline; flex-shrink: 0; min-height: 30px; }
@@ -285,13 +300,18 @@
     .bar-txt { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: #ffffff; }
 
     /* ---------- Controls ---------- */
-    .search { position: relative; margin-bottom: 8px; }
-    .search svg { position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
+    .search { position: relative; margin-bottom: 8px; display: flex; align-items: center; }
+    .search svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--ink-3); pointer-events: none; }
     .input, .search input {
       width: 100%; height: 42px; padding: 0 12px; border-radius: 12px;
       border: 1px solid var(--line); background: var(--surface); font-size: 16px; outline: none; min-width: 0;
     }
-    .search input { padding-left: 38px; height: 42px; }
+    .search input { padding-left: 38px; padding-right: 34px; height: 42px; }
+    .search-clear {
+      position: absolute; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3);
+      background: var(--fill); font-size: 13px; font-weight: 700;
+    }
     .input:focus, .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .seg { display: flex; background: var(--surface-2); padding: 3px; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--line); }
     .seg button { flex: 1; min-height: 34px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
@@ -309,7 +329,6 @@
     .row[data-act]:active { background: var(--surface-2); }
     .ava { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; background: var(--owe-soft); color: var(--owe); }
     .ava.done { background: var(--accent-soft); color: var(--accent); }
-    .ava.idle { background: var(--fill); color: var(--ink-2); }
     .grow { flex: 1; min-width: 0; }
     .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .sub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -335,9 +354,10 @@
     .session-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
     .session .per { font-size: 19px; font-weight: 800; }
     .costs { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 4px 14px; }
-    .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 7px; margin-top: 9px; background: var(--surface-2); color: var(--ink-2); }
+    .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 7px; margin-top: 9px; background: var(--surface-2); color: var(--ink-2); }
     .tag.owe { background: var(--owe-soft); color: var(--owe); }
     .tag.paid { background: var(--accent-soft); color: var(--accent); }
+    .tag[data-act]:active { transform: scale(.97); }
     .actions { display: flex; gap: 8px; margin-top: 10px; }
 
     /* ---------- Buttons, chips ---------- */
@@ -354,7 +374,7 @@
     .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .chip small { font-size: 11px; opacity: .8; }
 
-    /* ---------- Floating action + Threads-style Liquid Glass Dock + Scroll Hide/Show ---------- */
+    /* ---------- Floating action + Threads-style Liquid Glass Dock + Scroll/Keyboard Hide ---------- */
     .fab-wrap {
       position: fixed; z-index: 35; left: 0; right: 0;
       bottom: calc(80px + env(safe-area-inset-bottom));
@@ -363,9 +383,11 @@
       pointer-events: none;
       transition: transform .34s cubic-bezier(.22, 1.15, .36, 1), opacity .24s ease;
     }
-    body.dock-hidden .fab-wrap {
+    body.dock-hidden .fab-wrap,
+    body.kbd-open .fab-wrap {
       transform: translateY(calc(100% + 90px));
       opacity: 0;
+      pointer-events: none;
     }
     .fab { pointer-events: auto; min-height: 48px; padding: 0 18px 0 15px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 8px 22px rgba(22, 101, 220, .32), inset 0 1px 0 rgba(255, 255, 255, .35); }
 
@@ -388,7 +410,8 @@
       opacity: 1;
       transition: transform .36s cubic-bezier(.22, 1.15, .36, 1), opacity .24s ease;
     }
-    body.dock-hidden .tabs {
+    body.dock-hidden .tabs,
+    body.kbd-open .tabs {
       transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom)));
       opacity: 0;
       pointer-events: none;
@@ -475,7 +498,7 @@
     .sheet-foot { padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface-solid); }
     .sheet-body:last-child { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
     .field { margin-bottom: 14px; }
-    .field > label, .field > .label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+    .field > label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
     .input.money { font-size: 22px; font-weight: 700; height: 50px; font-family: var(--num); }
     .stepper { display: flex; align-items: center; gap: 6px; }
     .stepper button { width: 46px; height: 46px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 22px; font-weight: 600; flex-shrink: 0; }
@@ -559,7 +582,11 @@
           </div>
         </div>
 
-        <div class="search"><span data-icon="search"></span><input id="qrSearch" type="search" placeholder="Tìm tên, mã, ghi chú (không cần dấu)" aria-label="Tìm khoản thu"></div>
+        <div class="search">
+          <span data-icon="search"></span>
+          <input id="qrSearch" type="search" placeholder="Tìm tên, mã, ghi chú (không cần dấu)" aria-label="Tìm khoản thu">
+          <button type="button" class="search-clear" id="qrSearchClear" data-act="clearsearch" aria-label="Xóa từ khóa tìm kiếm" hidden>×</button>
+        </div>
         <div class="seg" id="qrFilter">
           <button class="on" data-act="qrfilter" data-v="wait">Chờ thu (<span id="cntWait">0</span>)</button>
           <button data-act="qrfilter" data-v="done">Đã thu (<span id="cntDone">0</span>)</button>
@@ -574,7 +601,8 @@
         </div>
       </div>
 
-      <div class="scroll-area" id="qrScroll">
+      <div class="scroll-area" id="qrScroll" data-ptr>
+        <div class="ptr-indicator" id="ptr-qr"><span class="dot"></span><span>Kéo xuống để làm mới</span></div>
         <div class="group" id="qrList"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       </div>
     </section>
@@ -589,7 +617,8 @@
         </div>
         <h2 class="sec">Các buổi gần đây</h2>
       </div>
-      <div class="scroll-area" id="clScroll">
+      <div class="scroll-area" id="clScroll" data-ptr>
+        <div class="ptr-indicator" id="ptr-cl"><span class="dot"></span><span>Kéo xuống để làm mới</span></div>
         <div id="clList"><div class="group"><div class="skel"></div><div class="skel"></div></div></div>
       </div>
     </section>
@@ -605,7 +634,8 @@
         <div class="list-head"><h2>Tiền vào gần đây</h2><b class="num paid" id="hisTotal">+0 đ</b></div>
         <p class="note">Chạm vào giao dịch chưa khớp để gán cho một khoản đang chờ.</p>
       </div>
-      <div class="scroll-area" id="hisScroll">
+      <div class="scroll-area" id="hisScroll" data-ptr>
+        <div class="ptr-indicator" id="ptr-his"><span class="dot"></span><span>Kéo xuống để làm mới</span></div>
         <div class="group" id="hisList"><div class="skel"></div><div class="skel"></div></div>
       </div>
     </section>
@@ -736,12 +766,22 @@
           <button data-act="spmode" data-v="sheet">Theo giá trong Sheet</button>
           <button data-act="spmode" data-v="selected">Chia đều người chọn</button>
         </div>
-        <div class="list-head"><h2>Ai đánh buổi này?</h2><span><button class="link" data-act="splast" id="spLast" style="margin-right:14px">Như lần trước</button><button class="link" data-act="spclear">Bỏ chọn</button></span></div>
+        <div class="list-head">
+          <h2>Ai đánh buổi này?</h2>
+          <span>
+            <button class="link" data-act="splast" id="spLast" style="margin-right:12px">Như lần trước</button>
+            <button class="link" data-act="spclear">Bỏ chọn</button>
+          </span>
+        </div>
         <div class="chips" id="spChips" style="margin:0 0 10px"></div>
         <form id="guestForm" style="display:flex;gap:8px;margin-bottom:12px">
           <input class="input" id="spGuest" placeholder="Người ngoài danh bạ" aria-label="Tên người ngoài danh bạ" enterkeyhint="done">
           <button class="btn" type="submit" style="min-height:42px">Thêm</button>
         </form>
+        <div class="list-head" style="margin-bottom:4px" id="spToolbar" hidden>
+          <span class="note" style="margin:0">Chỉnh tay hoặc tự chia đều người đang bật</span>
+          <button class="link" data-act="spevenall">Chia đều người chọn</button>
+        </div>
         <div id="spPlayers"></div>
         <label class="check"><input type="checkbox" id="spRoundUp">Làm tròn lên 1.000 đ (không bị thiếu quỹ)</label>
         <label class="check"><input type="checkbox" id="spUseCode" checked>Gắn mã CL để SePay tự khớp</label>
@@ -770,7 +810,7 @@
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtTitle">
       <div class="sheet-head"><div class="grow"><h3 id="mtTitle"></h3><div class="sub wrap" id="mtSub"></div></div><button class="icon-btn" data-act="close" aria-label="Đóng" data-icon="close"></button></div>
       <div class="sheet-body">
-        <p class="note">Chọn khoản được trả bằng giao dịch này. Sheet chỉ đổi trạng thái khoản thu, còn dấu "đã gán" được nhớ trên máy này.</p>
+        <p class="note">Chọn khoản được trả bằng giao dịch này. Hệ thống sẽ báo rõ nếu số tiền chênh lệch.</p>
         <div class="group" id="mtList"></div>
       </div>
     </div>
@@ -881,7 +921,7 @@
     busy: false
   };
 
-  /* ---------- Ẩn/hiện thanh bar theo chiều cuộn ---------- */
+  /* ---------- Ẩn/hiện thanh bar theo cuộn & bàn phím iOS ---------- */
   function setDockHidden(hidden) {
     document.body.classList.toggle("dock-hidden", !!hidden);
   }
@@ -898,6 +938,71 @@
         if (delta > 8 && y > 48) setDockHidden(true);
         else if (delta < -8) setDockHidden(false);
       }, { passive: true });
+    });
+
+    document.addEventListener("focusin", e => {
+      if (e.target.matches("input, textarea") && !e.target.closest(".backdrop")) {
+        document.body.classList.add("kbd-open");
+      }
+    });
+    document.addEventListener("focusout", () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || !active.matches("input, textarea") || active.closest(".backdrop")) {
+          document.body.classList.remove("kbd-open");
+        }
+      }, 120);
+    });
+  })();
+
+  /* ---------- Kéo xuống để làm mới (Pull-to-refresh) ---------- */
+  (() => {
+    document.querySelectorAll(".scroll-area[data-ptr]").forEach(area => {
+      const ind = area.querySelector(".ptr-indicator");
+      let startY = 0, pulling = false, dist = 0;
+      area.addEventListener("touchstart", e => {
+        if (area.scrollTop <= 0 && !state.busy) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+          dist = 0;
+        }
+      }, { passive: true });
+      area.addEventListener("touchmove", e => {
+        if (!pulling) return;
+        dist = e.touches[0].clientY - startY;
+        if (dist > 6 && area.scrollTop <= 0) {
+          const h = Math.min(54, Math.round(dist * 0.42));
+          if (ind) {
+            ind.style.height = h + "px";
+            ind.classList.add("active");
+            ind.querySelector("span:last-child").textContent = dist > 95 ? "Thả để làm mới" : "Kéo xuống để làm mới";
+          }
+        } else {
+          dist = 0;
+        }
+      }, { passive: true });
+      const endPtr = () => {
+        if (!pulling) return;
+        pulling = false;
+        const shouldRefresh = dist > 95;
+        if (ind) {
+          ind.style.height = shouldRefresh ? "38px" : "0px";
+          if (shouldRefresh) ind.querySelector("span:last-child").textContent = "Đang đồng bộ...";
+        }
+        if (shouldRefresh) {
+          refreshAll().finally(() => {
+            if (ind) {
+              ind.style.height = "0px";
+              ind.classList.remove("active");
+            }
+          });
+        } else if (ind) {
+          ind.classList.remove("active");
+        }
+        dist = 0;
+      };
+      area.addEventListener("touchend", endPtr);
+      area.addEventListener("touchcancel", endPtr);
     });
   })();
 
@@ -1071,7 +1176,9 @@
     $("badgeQr").hidden = !wait.length;
     document.querySelectorAll("#qrGroup button").forEach(b => b.classList.toggle("on", b.dataset.v === state.qrGroup));
 
-    const q = plain($("qrSearch").value);
+    const rawQ = $("qrSearch").value;
+    $("qrSearchClear").hidden = !rawQ;
+    const q = plain(rawQ);
     let list = state.qrFilter === "wait" ? wait : state.qrFilter === "done" ? done : state.orders;
     if (q) list = list.filter(o => plain(`${o.sender} ${o.note} ${o.code}`).includes(q));
 
@@ -1345,7 +1452,9 @@
   function openCreate() {
     memberChips();
     const today = formatDMY(new Date().toISOString()).slice(0, 5);
-    $("noteChips").innerHTML = [`Cầu lông ${today}`, "Tiền nước"].map(n => `<button type="button" class="chip" data-act="picknote" data-v="${n}">${n}</button>`).join("");
+    const recentNotes = [...new Set(state.orders.map(o => str(o.note)).filter(Boolean))].slice(0, 3);
+    const suggestions = [...new Set([`Cầu lông ${today}`, "Tiền nước", ...recentNotes])].slice(0, 5);
+    $("noteChips").innerHTML = suggestions.map(n => `<button type="button" class="chip" data-act="picknote" data-v="${esc(n)}">${esc(n)}</button>`).join("");
     openSheet("sheetCreate");
   }
 
@@ -1398,13 +1507,14 @@
       return;
     }
     $("clList").innerHTML = state.sessions.map(s => {
-      const orders = ordersOfDay(sessionDay(s));
+      const day = sessionDay(s);
+      const orders = ordersOfDay(day);
       const paid = orders.filter(isDone).length;
       const tag = !state.hasQr ? "" : !orders.length
-        ? `<span class="tag">Chưa tạo khoản thu</span>`
+        ? `<button type="button" class="tag" data-act="jumpday" data-day="${esc(day)}" title="Xem khoản thu ngày ${esc(day)}">Chưa tạo khoản thu</button>`
         : paid === orders.length
-          ? `<span class="tag paid">Ngày ${esc(sessionDay(s))}: đã thu đủ ${paid} khoản</span>`
-          : `<span class="tag owe">Ngày ${esc(sessionDay(s))}: đã thu ${paid}/${orders.length} khoản</span>`;
+          ? `<button type="button" class="tag paid" data-act="jumpday" data-day="${esc(day)}" title="Xem khoản thu ngày ${esc(day)}">Ngày ${esc(day)}: đã thu đủ ${paid} khoản</button>`
+          : `<button type="button" class="tag owe" data-act="jumpday" data-day="${esc(day)}" title="Xem khoản thu ngày ${esc(day)}">Ngày ${esc(day)}: đã thu ${paid}/${orders.length} khoản</button>`;
       return `<article class="session">
         <div class="session-top">
           <div class="grow"><div class="title">${esc(s.note || "Buổi cầu lông")}</div><div class="sub">${esc(formatDMY(s.date))}, ${esc(s.players)} người</div></div>
@@ -1418,6 +1528,15 @@
         </div>
       </article>`;
     }).join("");
+  }
+
+  function jumpToDayOrders(day) {
+    if (!day) return switchTab("qr", 0);
+    state.qrFilter = "all";
+    segment("qrFilter", "all");
+    $("qrSearch").value = `Cầu lông ${day}`;
+    switchTab("qr", 0);
+    renderQr();
   }
 
   const isoDay = back => {
@@ -1502,7 +1621,7 @@
   function openSplit(rowIndex) {
     const s = state.sessions.find(x => String(x.rowIndex) === String(rowIndex));
     if (!s) return;
-    state.split = { session: { ...s }, mode: "sheet", list: [] };
+    state.split = { session: { ...s }, mode: "selected", list: [] };
     $("spTitle").textContent = `Chia tiền ${sessionDay(s)}`;
     $("spSub").textContent = `${s.note || "Cầu lông"}: tổng ${fmt(s.totalCost)}, ${s.players} người, ${fmt(s.perPerson)} mỗi người`;
     $("spRoundUp").checked = store.get("bon_round_up") === "1";
@@ -1521,9 +1640,17 @@
     renderSplit();
   }
 
+  function evenSelectedAmount() {
+    const { session, list } = state.split;
+    if (!list.length) return 0;
+    const raw = Math.round(session.totalCost / list.length);
+    return ($("spRoundUp").checked ? Math.ceil(raw / 1000) : Math.round(raw / 1000)) * 1000;
+  }
+
   function baseAmount() {
     const { session, mode, list } = state.split;
-    const raw = Math.round(mode === "selected" ? session.totalCost / Math.max(list.length, 1) : session.perPerson);
+    if (mode === "selected" && list.length) return evenSelectedAmount();
+    const raw = Math.round(session.perPerson);
     return ($("spRoundUp").checked ? Math.ceil(raw / 1000) : Math.round(raw / 1000)) * 1000;
   }
 
@@ -1569,6 +1696,7 @@
       return `<button type="button" class="chip ${on ? "on" : ""}" aria-pressed="${on}" data-act="spname" data-name="${esc(m)}">${esc(shortName(m))}${has.has(m) ? " <small>đã có</small>" : ""}</button>`;
     }).join("");
 
+    $("spToolbar").hidden = !list.length;
     const items = splitItems();
     const base = baseAmount();
     $("spPlayers").innerHTML = items.length ? items.map((it, i) => `
@@ -1595,7 +1723,7 @@
     let check = "Chưa chọn ai";
     let cls = "";
     if (items.length) {
-      check = diff < 0 ? `Thiếu ${fmt(-diff)} so với chi phí` : diff > 0 ? `Dư ${fmt(diff)} so với chi phí` : "Khớp đúng chi phí";
+      check = diff < 0 ? `Thiếu ${fmt(-diff)} so với chi phí` : diff > 0 ? `Dư ${fmt(diff)} so với chi phí` : `Khớp đúng chi phí (${list.length} người)`;
       cls = diff < 0 ? "owe" : "paid";
       if (mode === "sheet" && list.length !== Number(session.players)) check += ` (đang chọn ${list.length}/${session.players} người)`;
     }
@@ -1683,18 +1811,33 @@
     $("mtSub").textContent = `${matchTx.content} (${matchTx.time})`;
     const pending = state.orders.filter(o => !isDone(o))
       .sort((a, b) => Math.abs(a.amount - matchTx.amount) - Math.abs(b.amount - matchTx.amount));
-    $("mtList").innerHTML = pending.length ? pending.map(o => `<div class="row">
-      <div class="grow"><div class="title">${esc(nameOf(o))}</div><div class="sub">${codePill(o)}${esc(o.note)}</div></div>
-      <div class="end"><div class="amt num">${fmt(o.amount)}</div>${o.amount === matchTx.amount ? `<div class="st paid">Đúng số tiền</div>` : ""}</div>
-      <button class="settle" data-act="assign" data-row="${o.rowIndex}">Gán</button>
-    </div>`).join("") : `<div class="empty">Không có khoản nào đang chờ.</div>`;
+    $("mtList").innerHTML = pending.length ? pending.map(o => {
+      const diff = matchTx.amount - o.amount;
+      const diffHtml = diff === 0
+        ? `<div class="st paid">Khớp đúng số tiền</div>`
+        : diff < 0
+          ? `<div class="st owe">Lệch: thiếu ${fmt(-diff)}</div>`
+          : `<div class="st owe">Lệch: dư ${fmt(diff)}</div>`;
+      return `<div class="row">
+        <div class="grow"><div class="title">${esc(nameOf(o))}</div><div class="sub">${codePill(o)}${esc(o.note)}</div></div>
+        <div class="end"><div class="amt num">${fmt(o.amount)}</div>${diffHtml}</div>
+        <button class="settle" data-act="assign" data-row="${o.rowIndex}">Gán</button>
+      </div>`;
+    }).join("") : `<div class="empty">Không có khoản nào đang chờ.</div>`;
     openSheet("sheetMatch");
   }
 
   async function assign(btn) {
     const o = state.orders.find(x => String(x.rowIndex) === btn.dataset.row);
     const tx = matchTx;
-    if (!o || !tx || !armed(btn, o.amount === tx.amount ? "Chắc chứ?" : `Ghi ${fmt(tx.amount)}?`)) return;
+    if (!o || !tx) return;
+    const diff = tx.amount - o.amount;
+    const warnLabel = diff === 0
+      ? "Chắc chứ?"
+      : diff < 0
+        ? `Thiếu ${fmt(-diff)} — Gán?`
+        : `Dư ${fmt(diff)} — Gán?`;
+    if (!armed(btn, warnLabel)) return;
     btn.disabled = true;
     btn.textContent = "Đang ghi";
     const item = { ...o };
@@ -1828,6 +1971,7 @@
     quickqr: () => { updateQuick(); openSheet("sheetQuick"); },
     sharequick: () => share({ title: "QR chuyển khoản", url: state.quickUrl }, state.quickUrl, "Đã sao chép link ảnh QR"),
     copyacc: () => copyText(state.acc, `Đã sao chép số tài khoản ${state.acc}`),
+    clearsearch: () => { $("qrSearch").value = ""; renderQr(); },
     qrfilter: el => { state.qrFilter = el.dataset.v; segment("qrFilter", state.qrFilter); renderQr(); },
     qrgroup: el => { state.qrGroup = el.dataset.v; store.set("bon_group", state.qrGroup); renderQr(); },
     hisfilter: el => { state.hisFilter = el.dataset.v; segment("hisFilter", state.hisFilter); renderHistory(); },
@@ -1848,9 +1992,11 @@
     pickcourt: el => { $("clNote").value = el.dataset.v; },
     day: el => { $("clDate").value = isoDay(Number(el.dataset.v)); },
     stepn: el => { const t = $(el.dataset.t); const min = t.id === "clPlayers" ? 1 : 0; t.value = Math.max(min, (Number(t.value) || 0) + Number(el.dataset.v)); previewSession(); },
+    jumpday: el => jumpToDayOrders(el.dataset.day),
     split: el => openSplit(el.dataset.row),
     delsession: deleteSession,
-    spmode: el => { state.split.mode = el.dataset.v; renderSplit(); },
+    spmode: el => { state.split.mode = el.dataset.v; if (el.dataset.v === "selected") state.split.list.forEach(p => { p.custom = null; }); renderSplit(); },
+    spevenall: () => { state.split.mode = "selected"; state.split.list.forEach(p => { p.custom = null; }); renderSplit(); toast("Đã chia đều cho người đang chọn"); },
     spname: el => togglePlayer(el.dataset.name),
     splast: () => { state.split.list = store.json("bon_last_players", []).map(newPlayer); renderSplit(); },
     spclear: () => { state.split.list = []; renderSplit(); },
